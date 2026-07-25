@@ -945,15 +945,13 @@ def run_system_update(current_user: User = Depends(check_admin)):
         raise HTTPException(status_code=500, detail=f"Không thể khởi tạo tệp log cập nhật: {str(e)}")
 
     try:
-        # Tự động chuyển CRLF -> LF cho update.sh trước khi chạy (fix lỗi Windows line endings)
-        fix_crlf_cmd = (
-            f"python3 -c \""
-            f"f=open('{update_script}','rb'); data=f.read(); f.close(); "
-            f"data=data.replace(b'\\r\\n', b'\\n').replace(b'\\r', b'\\n'); "
-            f"f=open('{update_script}','wb'); f.write(data); f.close()"
-            f"\""
-        )
-        subprocess.run(fix_crlf_cmd, shell=True, cwd=str(project_root))
+        # Tự động chuyển CRLF -> LF cho update.sh trước khi chạy (fix lỗi Windows line endings trực tiếp trong Python)
+        if update_script.exists():
+            with open(update_script, 'rb') as f:
+                data = f.read()
+            data = data.replace(b'\r\n', b'\n').replace(b'\r', b'\n')
+            with open(update_script, 'wb') as f:
+                f.write(data)
     except Exception:
         pass  # Nếu không fix được CRLF, vẫn tiếp tục
 

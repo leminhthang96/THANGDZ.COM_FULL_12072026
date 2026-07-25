@@ -145,3 +145,21 @@ class Payment(Base):
     # Relationships
     order = relationship("Order", back_populates="payments")
     user = relationship("User", back_populates="payments")
+
+
+class Booking(Base):
+    __tablename__ = "bookings"
+
+    id = Column(Integer, primary_key=True, index=True)
+    full_name = Column(String, nullable=False)
+    email = Column(String, nullable=False)
+    phone = Column(String, nullable=False)
+    meeting_type = Column(String, default="online")  # online, offline
+    topic = Column(String, nullable=False)
+    meet_date = Column(String, nullable=False)
+    meet_time = Column(String, nullable=False)
+    note = Column(Text, nullable=True)
+    status = Column(String, default="pending")  # pending, confirmed, cancelled
+    created_at = Column(DateTime, default=utcnow)
+    updated_at = Column(DateTime, default=utcnow, onupdate=utcnow)
+

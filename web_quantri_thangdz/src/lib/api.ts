@@ -152,6 +152,21 @@ export const api = {
   refundPayment: (id: number, reason?: string) =>
     apiFetch(`/admin/payments/${id}/refund`, { method: 'POST', body: JSON.stringify({ reason }) }),
 
+  // Bookings
+  getBookings: (params: { page?: number; limit?: number; search?: string; status?: string; meeting_type?: string } = {}) => {
+    const qs = new URLSearchParams();
+    if (params.page) qs.set('page', String(params.page));
+    if (params.limit) qs.set('limit', String(params.limit));
+    if (params.search) qs.set('search', params.search);
+    if (params.status) qs.set('status', params.status);
+    if (params.meeting_type) qs.set('meeting_type', params.meeting_type);
+    return apiFetch(`/bookings/admin/all?${qs}`);
+  },
+  updateBookingStatus: (id: number, status: string) =>
+    apiFetch(`/bookings/${id}/status`, { method: 'PUT', body: JSON.stringify({ status }) }),
+  deleteBooking: (id: number) =>
+    apiFetch(`/bookings/${id}`, { method: 'DELETE' }),
+
   // Media
   uploadMedia: (file: File) => {
     const formData = new FormData();

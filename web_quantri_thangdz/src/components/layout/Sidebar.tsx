@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation';
 import {
   LayoutDashboard, Users, FileText, BookOpen, Layers,
   ShoppingCart, CreditCard, Image, Settings, BarChart3,
-  Shield, ScrollText, ChevronRight
+  Shield, ScrollText, ChevronRight, Calendar
 } from 'lucide-react';
 
 const menuGroups = [
@@ -27,6 +27,7 @@ const menuGroups = [
     title: 'Kinh doanh',
     items: [
       { label: 'Đơn hàng', href: '/orders', icon: ShoppingCart },
+      { label: 'Lịch hẹn', href: '/bookings', icon: Calendar },
       { label: 'Thanh toán', href: '/payments', icon: CreditCard },
     ],
   },

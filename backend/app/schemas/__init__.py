@@ -5,5 +5,6 @@ from app.schemas.schemas import (
     GuideBase, GuideCreate, GuideUpdate, GuideOut,
     ServiceBase, ServiceCreate, ServiceUpdate, ServiceOut,
     OrderItemCreate, OrderItemOut, OrderCreate, OrderOut, OrderStatusUpdate,
-    PaymentCreate, PaymentOut, PaymentConfirm
+    PaymentCreate, PaymentOut, PaymentConfirm,
+    BookingCreate, BookingOut, BookingStatusUpdate
 )

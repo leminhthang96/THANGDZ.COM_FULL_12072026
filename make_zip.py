@@ -49,13 +49,14 @@ def make_zip():
                 _, ext = os.path.splitext(file)
                 if ext.lower() in TEXT_EXTENSIONS:
                     try:
-                        with open(file_path, 'r', encoding='utf-8') as f:
-                            content = f.read()
-                        content_lf = content.replace('\r\n', '\n').replace('\r', '\n')
-                        zipf.writestr(arc_name, content_lf.encode('utf-8'))
-                        if content != content_lf:
+                        with open(file_path, 'rb') as f:
+                            content_bytes = f.read()
+                        # Chuyển đổi triệt để b'\r\n' và b'\r' sang b'\n'
+                        content_lf = content_bytes.replace(b'\r\n', b'\n').replace(b'\r', b'\n')
+                        zipf.writestr(arc_name, content_lf)
+                        if content_bytes != content_lf:
                             converted += 1
-                    except (UnicodeDecodeError, PermissionError):
+                    except PermissionError:
                         zipf.write(file_path, arc_name)
                 else:
                     zipf.write(file_path, arc_name)

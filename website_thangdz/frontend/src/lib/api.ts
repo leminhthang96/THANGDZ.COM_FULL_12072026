@@ -215,6 +215,12 @@ export const api = {
   getOrder: (id: number) => apiFetch(`/orders/${id}`),
   cancelOrder: (id: number) => apiFetch(`/orders/${id}/cancel`, { method: 'POST' }),
   
+  // Bookings
+  createBooking: (data: any) => apiFetch('/bookings', {
+    method: 'POST',
+    body: JSON.stringify(data)
+  }, false),
+  
   // Payments
   createPayment: (orderId: number, method = 'bank_transfer') => apiFetch('/payments/create', {
     method: 'POST',

@@ -34,6 +34,11 @@ echo "BẮT ĐẦU CẬP NHẬT HỆ THỐNG - $(date)"
 echo "Thư mục dự án: $PROJECT_DIR"
 echo "========================================="
 
+# Tự động sửa quyền sở hữu toàn bộ thư mục về user hiện tại để tránh lỗi Permission Denied
+CURRENT_USER=$(whoami)
+echo "Đang cấu hình quyền sở hữu thư mục cho user: $CURRENT_USER..."
+sudo chown -R $CURRENT_USER:$CURRENT_USER "$PROJECT_DIR" 2>/dev/null || echo "CẢNH BÁO: Không thể chown thư mục dự án, tiếp tục..."
+
 # 1. Đọc version.json cục bộ
 if [ ! -f "version.json" ]; then
     echo "Lỗi: Không tìm thấy file version.json cục bộ!"
@@ -70,13 +75,18 @@ echo "Tải file update.zip thành công ($(du -h /tmp/update.zip | cut -f1))"
 
 # 4. Giải nén file cập nhật
 echo "Đang giải nén file cập nhật..."
-rm -rf /tmp/update_extract
-mkdir -p /tmp/update_extract
-python3 -m zipfile -e /tmp/update.zip /tmp/update_extract
+EXTRACT_DIR="/tmp/update_extract_$(date +%s)"
+rm -rf "$EXTRACT_DIR"
+mkdir -p "$EXTRACT_DIR"
+python3 -m zipfile -e /tmp/update.zip "$EXTRACT_DIR"
 
-# 5. Sao chép đè mã nguồn mới vào thư mục dự án
+# 5. Sao chép đè mã nguồn mới vào thư mục dự án (loại trừ update.sh để tránh lỗi tự ghi đè khi đang chạy)
 echo "Đang cập nhật mã nguồn mới..."
-cp -rf /tmp/update_extract/* "$PROJECT_DIR/"
+for item in "$EXTRACT_DIR"/*; do
+    if [ "$(basename "$item")" != "update.sh" ]; then
+        cp -rf "$item" "$PROJECT_DIR/"
+    fi
+done
 echo "Sao chép mã nguồn hoàn tất."
 
 # 5b. Tạo file .env.local cho Frontend nếu chưa có
@@ -105,7 +115,7 @@ fi
 echo "Cập nhật và Build Frontend Website..."
 cd "$PROJECT_DIR/website_thangdz/frontend"
 echo "Xóa build cũ (.next) để build sạch..."
-rm -rf .next
+rm -rf .next || sudo rm -rf .next 2>/dev/null || true
 npm install --legacy-peer-deps 2>&1 || echo "CẢNH BÁO: npm install frontend có lỗi nhưng tiếp tục..."
 NODE_OPTIONS="--max-old-space-size=1536" npm run build 2>&1
 echo "Build Frontend Website hoàn tất."
@@ -114,7 +124,7 @@ echo "Build Frontend Website hoàn tất."
 echo "Cập nhật và Build Frontend Admin..."
 cd "$PROJECT_DIR/web_quantri_thangdz"
 echo "Xóa build cũ (.next) để build sạch..."
-rm -rf .next
+rm -rf .next || sudo rm -rf .next 2>/dev/null || true
 npm install --legacy-peer-deps 2>&1 || echo "CẢNH BÁO: npm install admin có lỗi nhưng tiếp tục..."
 NODE_OPTIONS="--max-old-space-size=1536" npm run build 2>&1
 echo "Build Frontend Admin hoàn tất."
@@ -125,16 +135,23 @@ echo "Khởi động lại các dịch vụ..."
 CURRENT_USER=$(whoami)
 echo "User đang chạy tiến trình cập nhật: $CURRENT_USER"
 
-# Restart backend - thử systemctl trước (chỉ khả dụng nếu chạy bằng root), fallback sang PM2 trực tiếp
-if systemctl is-active --quiet thangdz-backend 2>/dev/null || systemctl list-units --full --all 2>/dev/null | grep -q thangdz-backend; then
+# Restart backend - thử systemctl trước, nếu thất bại hoặc không có quyền thì tự động fallback sang PM2 trực tiếp
+RESTARTED_BACKEND=false
+if systemctl list-units --full --all 2>/dev/null | grep -q thangdz-backend; then
     echo "Restart backend qua systemctl..."
-    systemctl restart thangdz-backend 2>&1 || echo "CẢNH BÁO: systemctl restart thất bại"
-    sleep 3
-else
-    echo "Không dùng systemd service, restart backend qua PM2 trực tiếp..."
-    pm2 restart thangdz-backend 2>&1 || echo "CẢNH BÁO: Không thể restart thangdz-backend trực tiếp, thử lại..."
-    sleep 3
+    if systemctl restart thangdz-backend 2>&1; then
+        echo "Restart backend qua systemctl thành công."
+        RESTARTED_BACKEND=true
+    else
+        echo "CẢNH BÁO: systemctl restart thất bại, thử chuyển sang PM2..."
+    fi
 fi
+
+if [ "$RESTARTED_BACKEND" = false ]; then
+    echo "Không dùng systemd hoặc systemctl thất bại, tiến hành restart backend qua PM2 trực tiếp..."
+    pm2 restart thangdz-backend 2>&1 || echo "CẢNH BÁO: Không thể restart thangdz-backend trực tiếp qua PM2."
+fi
+sleep 3
 
 curl -fsS http://127.0.0.1:8000/health >/dev/null 2>&1 && echo "Backend health check: OK" || echo "CẢNH BÁO: Backend health check thất bại"
 
@@ -143,6 +160,10 @@ echo "Restart frontend và admin qua PM2..."
 pm2 restart thangdz-frontend 2>&1 || echo "CẢNH BÁO: Không thể restart thangdz-frontend"
 pm2 restart thangdz-admin 2>&1 || echo "CẢNH BÁO: Không thể restart thangdz-admin"
 
+
+# Cập nhật chính file update.sh ở bước cuối cùng
+cp -f "$EXTRACT_DIR/update.sh" "$PROJECT_DIR/update.sh" 2>/dev/null || true
+rm -rf "$EXTRACT_DIR"
 
 echo ""
 echo "========================================="

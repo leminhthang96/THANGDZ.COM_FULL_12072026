@@ -155,3 +155,20 @@ export interface RevenueChartData {
   revenue: number;
   order_count: number;
 }
+
+// ============================================================
+// Booking
+// ============================================================
+export interface Booking {
+  id: number;
+  full_name: string;
+  email: string;
+  phone: string;
+  meeting_type: 'online' | 'offline';
+  topic: string;
+  meet_date: string;
+  meet_time: string;
+  note: string | null;
+  status: 'pending' | 'confirmed' | 'cancelled';
+  created_at: string;
+}

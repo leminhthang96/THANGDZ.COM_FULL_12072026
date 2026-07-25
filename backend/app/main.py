@@ -5,7 +5,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from pathlib import Path
-from app.api import auth, posts, guides, services, orders, payments, admin
+from app.api import auth, posts, guides, services, orders, payments, admin, bookings
 from app.core.database import init_db
 
 @asynccontextmanager
@@ -59,6 +59,7 @@ app.include_router(services.router)
 app.include_router(orders.router)
 app.include_router(payments.router)
 app.include_router(admin.router)
+app.include_router(bookings.router)
 
 @app.get("/health", tags=["System"])
 def health_check():

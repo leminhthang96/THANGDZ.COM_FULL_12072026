@@ -46,12 +46,27 @@ export default function Navbar() {
     router.refresh();
   };
 
+  const handleScrollToMeet = (e: React.MouseEvent) => {
+    e.preventDefault();
+    if (pathname === '/') {
+      const element = document.getElementById('dat-lich-meet');
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth' });
+      }
+    } else {
+      router.push('/#dat-lich-meet');
+    }
+    setIsOpen(false);
+  };
+
   const navLinks = [
-    { name: 'Trang chủ', path: '/' },
-    { name: 'Giới thiệu', path: '/gioi-thieu' },
-    { name: 'Dịch vụ', path: '/giai-phap' },
-    { name: 'Bài viết', path: '/tin-tuc' },
+    { name: 'Giới thiệu về Thắng', path: '/gioi-thieu' },
+    { name: 'Giải pháp cung cấp', path: '/giai-phap' },
+    { name: 'Quy trình', path: '/#quy-trinh', isScroll: true },
+    { name: 'FAQ', path: '/#faq', isScroll: true },
+    { name: 'Liên hệ', path: '/#dat-lich-meet', isScroll: true },
     { name: 'Hướng dẫn', path: '/huong-dan' },
+    { name: 'Tin tức', path: '/tin-tuc' },
   ];
 
   return (
@@ -62,10 +77,18 @@ export default function Navbar() {
     }`}>
       <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
         {/* Logo */}
-        <Link href="/" className="flex items-center gap-2">
-          <span className="font-extrabold text-2xl tracking-tight text-gradient font-sans">
-            Lê Minh Thắng
-          </span>
+        <Link href="/" className="flex items-center gap-2.5 group">
+          <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-purple-500 to-indigo-600 flex items-center justify-center font-bold text-white text-lg shadow-lg shadow-purple-500/25 group-hover:scale-105 transition-transform duration-300">
+            T
+          </div>
+          <div className="flex flex-col">
+            <span className="font-extrabold text-base tracking-tight text-white leading-none">
+              Thắng AI
+            </span>
+            <span className="text-[9px] tracking-widest text-slate-400 uppercase font-semibold mt-1">
+              Automation
+            </span>
+          </div>
         </Link>
 
         {/* Desktop Navigation */}
@@ -73,10 +96,22 @@ export default function Navbar() {
           <div className="flex items-center gap-6">
             {navLinks.map((link) => {
               const isActive = pathname === link.path;
+              const handleLinkClick = (e: React.MouseEvent) => {
+                if (link.isScroll && pathname === '/') {
+                  e.preventDefault();
+                  const targetId = link.path.replace('/#', '');
+                  const element = document.getElementById(targetId);
+                  if (element) {
+                    element.scrollIntoView({ behavior: 'smooth' });
+                  }
+                  setIsOpen(false);
+                }
+              };
               return (
                 <Link 
                   key={link.path} 
                   href={link.path}
+                  onClick={handleLinkClick}
                   className={`text-sm font-medium tracking-wide transition-colors hover:text-cyan-400 ${
                     isActive ? 'text-cyan-400 font-semibold' : 'text-slate-300'
                   }`}
@@ -88,6 +123,12 @@ export default function Navbar() {
           </div>
 
           <div className="flex items-center gap-4 border-l border-white/10 pl-6">
+            <button 
+              onClick={handleScrollToMeet}
+              className="text-xs bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600 text-white font-medium py-2 px-5 rounded-full shadow-lg shadow-cyan-500/25 transition-all duration-300 hover:scale-105 cursor-pointer"
+            >
+              Đặt lịch Meet
+            </button>
             {isLoggedIn ? (
               <div className="flex items-center gap-4">
                 {userRole === 'admin' && (
@@ -136,11 +177,22 @@ export default function Navbar() {
           <div className="flex flex-col gap-4">
             {navLinks.map((link) => {
               const isActive = pathname === link.path;
+              const handleLinkClick = (e: React.MouseEvent) => {
+                setIsOpen(false);
+                if (link.isScroll && pathname === '/') {
+                  e.preventDefault();
+                  const targetId = link.path.replace('/#', '');
+                  const element = document.getElementById(targetId);
+                  if (element) {
+                    element.scrollIntoView({ behavior: 'smooth' });
+                  }
+                }
+              };
               return (
                 <Link 
                   key={link.path} 
                   href={link.path}
-                  onClick={() => setIsOpen(false)}
+                  onClick={handleLinkClick}
                   className={`text-lg font-medium transition-colors ${
                     isActive ? 'text-cyan-400' : 'text-slate-300'
                   }`}
@@ -152,6 +204,12 @@ export default function Navbar() {
           </div>
 
           <div className="border-t border-white/5 pt-6 flex flex-col gap-4">
+            <button 
+              onClick={handleScrollToMeet}
+              className="w-full text-center py-3 bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600 text-white font-medium rounded-full shadow-lg shadow-cyan-500/25 transition-all duration-300 cursor-pointer"
+            >
+              Đặt lịch Meet
+            </button>
             {isLoggedIn ? (
               <div className="flex flex-col gap-4">
                 {userRole === 'admin' && (

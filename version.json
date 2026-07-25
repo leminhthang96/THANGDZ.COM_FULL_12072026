@@ -1,5 +1,5 @@
 {
-  "version": "1.0.13",
+  "version": "1.2.3",
   "update_url": "https://pub-0465623ce76c44d1b5c3be680aaf56f7.r2.dev/thangdz_update",
-  "changelog": "Đồng bộ database config 127.0.0.1 tránh lỗi IPv6 conflict"
+  "changelog": "Sửa lỗi không tự động restart backend khi chạy cập nhật qua tài khoản www trên VPS."
 }

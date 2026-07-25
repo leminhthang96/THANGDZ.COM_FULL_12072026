@@ -220,3 +220,27 @@ class PaymentOut(BaseModel):
 class PaymentConfirm(BaseModel):
     status: str  # success, failed
     provider_transaction_id: Optional[str] = None
+
+
+# --- BOOKING SCHEMAS ---
+class BookingCreate(BaseModel):
+    full_name: str
+    email: EmailStr
+    phone: str
+    meeting_type: str = "online"  # online, offline
+    topic: str
+    meet_date: str
+    meet_time: str
+    note: Optional[str] = None
+
+class BookingOut(BookingCreate):
+    id: int
+    status: str
+    created_at: datetime
+
+    class Config:
+        from_attributes = True
+
+class BookingStatusUpdate(BaseModel):
+    status: str  # pending, confirmed, cancelled
+

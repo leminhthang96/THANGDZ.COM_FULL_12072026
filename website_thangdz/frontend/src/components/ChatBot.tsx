@@ -24,8 +24,6 @@ type AuthSnapshot = {
   role: string | null;
 };
 
-const serverAuthSnapshot = JSON.stringify({ isLoggedIn: false, email: null, role: null });
-
 const welcomeMessage: ChatMessage = {
   id: "welcome",
   role: "bot",
@@ -58,34 +56,9 @@ function getOrCreateSessionId() {
   return sessionId;
 }
 
-function getAuthSnapshot() {
-  if (typeof window === "undefined") {
-    return serverAuthSnapshot;
-  }
-
-  return JSON.stringify({
-    isLoggedIn: Boolean(localStorage.getItem("token")),
-    email: localStorage.getItem("email"),
-    role: localStorage.getItem("role"),
-  });
-}
-
-function subscribeToAuthChanges(callback: () => void) {
-  window.addEventListener("storage", callback);
-  window.addEventListener("authchange", callback);
-  window.addEventListener("focus", callback);
-
-  return () => {
-    window.removeEventListener("storage", callback);
-    window.removeEventListener("authchange", callback);
-    window.removeEventListener("focus", callback);
-  };
-}
-
 export default function ChatBot() {
   const pathname = usePathname();
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
-  const authSnapshot = useSyncExternalStore(subscribeToAuthChanges, getAuthSnapshot, () => serverAuthSnapshot);
 
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([welcomeMessage]);
@@ -94,7 +67,40 @@ export default function ChatBot() {
   const [isSending, setIsSending] = useState(false);
   const [error, setError] = useState("");
 
-  const auth = useMemo<AuthSnapshot>(() => JSON.parse(authSnapshot), [authSnapshot]);
+  const [isMounted, setIsMounted] = useState(false);
+  const [auth, setAuth] = useState<AuthSnapshot>({
+    isLoggedIn: false,
+    email: null,
+    role: null,
+  });
+
+  useEffect(() => {
+    setIsMounted(true);
+    setAuth({
+      isLoggedIn: Boolean(localStorage.getItem("token")),
+      email: localStorage.getItem("email"),
+      role: localStorage.getItem("role"),
+    });
+
+    const handleAuthChange = () => {
+      setAuth({
+        isLoggedIn: Boolean(localStorage.getItem("token")),
+        email: localStorage.getItem("email"),
+        role: localStorage.getItem("role"),
+      });
+    };
+
+    window.addEventListener("storage", handleAuthChange);
+    window.addEventListener("authchange", handleAuthChange);
+    window.addEventListener("focus", handleAuthChange);
+
+    return () => {
+      window.removeEventListener("storage", handleAuthChange);
+      window.removeEventListener("authchange", handleAuthChange);
+      window.removeEventListener("focus", handleAuthChange);
+    };
+  }, []);
+
   const user = useMemo<ChatUser>(
     () => ({
       type: auth.isLoggedIn ? "member" : "guest",
@@ -190,6 +196,20 @@ export default function ChatBot() {
       setIsSending(false);
     }
   };
+
+  if (!isMounted) {
+    return (
+      <div className="fixed bottom-5 right-5 z-[60] flex flex-col items-end gap-3 sm:bottom-6 sm:right-6">
+        <button
+          type="button"
+          aria-label="Mở khung chat AI"
+          className="grid h-14 w-14 place-items-center rounded-full bg-cyan-400 text-slate-950 shadow-lg shadow-cyan-500/25"
+        >
+          <MessageCircle className="h-6 w-6" />
+        </button>
+      </div>
+    );
+  }
 
   return (
     <div className="fixed bottom-5 right-5 z-[60] flex flex-col items-end gap-3 sm:bottom-6 sm:right-6">

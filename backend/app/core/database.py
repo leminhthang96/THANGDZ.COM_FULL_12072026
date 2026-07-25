@@ -94,7 +94,7 @@ def init_db():
     # 2. Verify connection with the final DATABASE_URL, create tables if not exists
     try:
         # Import all models so they are registered on Base
-        from app.models import User, Post, Guide, Service, Order, OrderItem, Payment
+        from app.models import User, Post, Guide, Service, Order, OrderItem, Payment, Booking
         print("Creating all tables via SQLAlchemy...")
         Base.metadata.create_all(bind=engine)
         print("Database tables verified/created successfully.")
