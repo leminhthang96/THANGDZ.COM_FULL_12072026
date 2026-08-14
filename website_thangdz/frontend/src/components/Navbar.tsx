@@ -60,11 +60,10 @@ export default function Navbar() {
   };
 
   const navLinks = [
-    { name: 'Giới thiệu về Thắng', path: '/gioi-thieu' },
-    { name: 'Giải pháp cung cấp', path: '/giai-phap' },
+    { name: 'Giới thiệu', path: '/gioi-thieu' },
+    { name: 'Giải pháp', path: '/giai-phap' },
     { name: 'Quy trình', path: '/#quy-trinh', isScroll: true },
     { name: 'FAQ', path: '/#faq', isScroll: true },
-    { name: 'Liên hệ', path: '/#dat-lich-meet', isScroll: true },
     { name: 'Hướng dẫn', path: '/huong-dan' },
     { name: 'Tin tức', path: '/tin-tuc' },
   ];
@@ -72,21 +71,21 @@ export default function Navbar() {
   return (
     <nav className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
       isScrolled 
-        ? 'py-4 bg-slate-950/80 backdrop-blur-md border-b border-white/5 shadow-lg shadow-black/20' 
-        : 'py-6 bg-transparent'
+        ? 'py-3 bg-white/90 backdrop-blur-md border-b border-slate-200/60 shadow-sm shadow-blue-100/30' 
+        : 'py-5 bg-white/60 backdrop-blur-sm'
     }`}>
       <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2.5 group">
-          <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-purple-500 to-indigo-600 flex items-center justify-center font-bold text-white text-lg shadow-lg shadow-purple-500/25 group-hover:scale-105 transition-transform duration-300">
+          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center font-bold text-white text-lg shadow-md shadow-blue-500/20 group-hover:scale-105 transition-transform duration-300">
             T
           </div>
           <div className="flex flex-col">
-            <span className="font-extrabold text-base tracking-tight text-white leading-none">
-              Thắng AI
+            <span className="font-extrabold text-base tracking-tight text-slate-800 leading-none">
+              ThangDz
             </span>
-            <span className="text-[9px] tracking-widest text-slate-400 uppercase font-semibold mt-1">
-              Automation
+            <span className="text-[9px] tracking-widest text-blue-500 uppercase font-semibold mt-0.5">
+              AI Solutions
             </span>
           </div>
         </Link>
@@ -112,8 +111,8 @@ export default function Navbar() {
                   key={link.path} 
                   href={link.path}
                   onClick={handleLinkClick}
-                  className={`text-sm font-medium tracking-wide transition-colors hover:text-cyan-400 ${
-                    isActive ? 'text-cyan-400 font-semibold' : 'text-slate-300'
+                  className={`text-sm font-medium tracking-wide transition-colors hover:text-blue-600 ${
+                    isActive ? 'text-blue-600 font-semibold' : 'text-slate-500'
                   }`}
                 >
                   {link.name}
@@ -122,19 +121,19 @@ export default function Navbar() {
             })}
           </div>
 
-          <div className="flex items-center gap-4 border-l border-white/10 pl-6">
+          <div className="flex items-center gap-3 border-l border-slate-200 pl-6">
             <button 
               onClick={handleScrollToMeet}
-              className="text-xs bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600 text-white font-medium py-2 px-5 rounded-full shadow-lg shadow-cyan-500/25 transition-all duration-300 hover:scale-105 cursor-pointer"
+              className="text-xs bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-medium py-2.5 px-5 rounded-full shadow-md shadow-blue-500/20 transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-blue-500/25 cursor-pointer"
             >
-              Đặt lịch Meet
+              Liên hệ tư vấn
             </button>
             {isLoggedIn ? (
-              <div className="flex items-center gap-4">
+              <div className="flex items-center gap-3">
                 {userRole === 'admin' && (
                   <Link 
                     href="/admin"
-                    className="flex items-center gap-1.5 text-xs bg-purple-500/20 text-purple-300 border border-purple-500/30 px-3 py-1.5 rounded-full hover:bg-purple-500/30 transition-colors"
+                    className="flex items-center gap-1.5 text-xs bg-blue-50 text-blue-600 border border-blue-200 px-3 py-1.5 rounded-full hover:bg-blue-100 transition-colors"
                   >
                     <Shield className="w-3.5 h-3.5" />
                     <span>Admin</span>
@@ -142,20 +141,20 @@ export default function Navbar() {
                 )}
                 <Link 
                   href="/tai-khoan"
-                  className="flex items-center gap-1.5 text-sm text-slate-300 hover:text-cyan-400"
+                  className="flex items-center gap-1.5 text-sm text-slate-500 hover:text-blue-600 transition-colors"
                 >
                   <User className="w-4 h-4" />
                   <span>Hồ sơ</span>
                 </Link>
                 <button 
                   onClick={handleLogout}
-                  className="flex items-center gap-1 text-sm text-rose-400 hover:text-rose-300 cursor-pointer bg-transparent border-none"
+                  className="flex items-center gap-1 text-sm text-red-400 hover:text-red-500 cursor-pointer bg-transparent border-none"
                 >
                   <LogOut className="w-4 h-4" />
                 </button>
               </div>
             ) : (
-              <Link href="/tai-khoan?tab=login" className="glow-btn text-xs py-2 px-6">
+              <Link href="/tai-khoan?tab=login" className="glow-btn text-xs py-2 px-5">
                 Đăng nhập
               </Link>
             )}
@@ -165,7 +164,7 @@ export default function Navbar() {
         {/* Mobile Menu Button */}
         <button 
           onClick={() => setIsOpen(!isOpen)}
-          className="md:hidden text-slate-300 hover:text-white focus:outline-none cursor-pointer bg-transparent border-none"
+          className="md:hidden text-slate-600 hover:text-blue-600 focus:outline-none cursor-pointer bg-transparent border-none"
         >
           {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
         </button>
@@ -173,7 +172,7 @@ export default function Navbar() {
 
       {/* Mobile Menu Dropdown */}
       {isOpen && (
-        <div className="md:hidden absolute top-full left-0 w-full bg-slate-950/95 border-b border-white/5 backdrop-blur-lg px-6 py-6 flex flex-col gap-6 shadow-2xl">
+        <div className="md:hidden absolute top-full left-0 w-full bg-white/98 border-b border-slate-200 backdrop-blur-lg px-6 py-6 flex flex-col gap-6 shadow-xl shadow-blue-100/20">
           <div className="flex flex-col gap-4">
             {navLinks.map((link) => {
               const isActive = pathname === link.path;
@@ -194,7 +193,7 @@ export default function Navbar() {
                   href={link.path}
                   onClick={handleLinkClick}
                   className={`text-lg font-medium transition-colors ${
-                    isActive ? 'text-cyan-400' : 'text-slate-300'
+                    isActive ? 'text-blue-600' : 'text-slate-600'
                   }`}
                 >
                   {link.name}
@@ -203,12 +202,12 @@ export default function Navbar() {
             })}
           </div>
 
-          <div className="border-t border-white/5 pt-6 flex flex-col gap-4">
+          <div className="border-t border-slate-100 pt-6 flex flex-col gap-4">
             <button 
               onClick={handleScrollToMeet}
-              className="w-full text-center py-3 bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600 text-white font-medium rounded-full shadow-lg shadow-cyan-500/25 transition-all duration-300 cursor-pointer"
+              className="w-full text-center py-3 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-medium rounded-full shadow-md shadow-blue-500/20 transition-all duration-300 cursor-pointer"
             >
-              Đặt lịch Meet
+              Liên hệ tư vấn
             </button>
             {isLoggedIn ? (
               <div className="flex flex-col gap-4">
@@ -216,7 +215,7 @@ export default function Navbar() {
                   <Link 
                     href="/admin"
                     onClick={() => setIsOpen(false)}
-                    className="flex items-center gap-2 text-purple-300"
+                    className="flex items-center gap-2 text-blue-600"
                   >
                     <Shield className="w-5 h-5" />
                     <span>Admin Dashboard</span>
@@ -225,14 +224,14 @@ export default function Navbar() {
                 <Link 
                   href="/tai-khoan"
                   onClick={() => setIsOpen(false)}
-                  className="flex items-center gap-2 text-slate-300"
+                  className="flex items-center gap-2 text-slate-600"
                 >
                   <User className="w-5 h-5" />
                   <span>Trang cá nhân</span>
                 </Link>
                 <button 
                   onClick={handleLogout}
-                  className="flex items-center gap-2 text-rose-400 w-full text-left bg-transparent border-none text-lg cursor-pointer"
+                  className="flex items-center gap-2 text-red-400 w-full text-left bg-transparent border-none text-lg cursor-pointer"
                 >
                   <LogOut className="w-5 h-5" />
                   <span>Đăng xuất</span>

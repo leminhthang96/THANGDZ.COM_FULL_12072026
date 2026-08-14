@@ -143,7 +143,7 @@ function AccountContent() {
       case 'pending':
         return 'text-amber-300 bg-amber-500/10 border-amber-500/20';
       case 'cancelled':
-        return 'text-slate-400 bg-white/5 border-white/5';
+        return 'text-slate-400 bg-slate-50 border-slate-100';
       default:
         return 'text-rose-300 bg-rose-500/10 border-rose-500/20';
     }
@@ -153,16 +153,16 @@ function AccountContent() {
   if (isLoggedIn && currentUser) {
     return (
       <div className="max-w-6xl mx-auto px-6 py-12 flex flex-col gap-12">
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 border-b border-white/5 pb-8">
+        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 border-b border-slate-100 pb-8">
           <div>
-            <h1 className="text-3xl font-extrabold text-white">Xin chào, {currentUser.full_name || currentUser.email}</h1>
+            <h1 className="text-3xl font-extrabold text-slate-900">Xin chào, {currentUser.full_name || currentUser.email}</h1>
             <p className="text-slate-400 text-sm mt-1">Quản lý hồ sơ cá nhân và theo dõi dịch vụ đã đăng ký.</p>
           </div>
           <div className="flex gap-3">
             {currentUser.role === 'admin' && (
               <button 
                 onClick={() => router.push('/admin')}
-                className="secondary-btn bg-purple-500/10 hover:bg-purple-500/20 border-purple-500/30 text-purple-300"
+                className="secondary-btn bg-indigo-50 hover:bg-purple-500/20 border-indigo-200 text-indigo-600"
               >
                 <Shield className="w-4 h-4" />
                 <span>Trang quản trị</span>
@@ -179,8 +179,8 @@ function AccountContent() {
           {/* Column 1: Profile Form */}
           <div className="md:col-span-1 flex flex-col gap-6">
             <div className="glass-panel p-6">
-              <h2 className="text-lg font-bold text-white mb-6 flex items-center gap-2">
-                <UserIcon className="w-5 h-5 text-cyan-400" />
+              <h2 className="text-lg font-bold text-slate-900 mb-6 flex items-center gap-2">
+                <UserIcon className="w-5 h-5 text-blue-500" />
                 <span>Thông tin tài khoản</span>
               </h2>
 
@@ -191,7 +191,7 @@ function AccountContent() {
                     type="email" 
                     value={currentUser.email} 
                     disabled 
-                    className="form-input bg-slate-900/50 text-slate-500 cursor-not-allowed" 
+                    className="form-input bg-slate-100 text-slate-500 cursor-not-allowed" 
                   />
                 </div>
 
@@ -233,8 +233,8 @@ function AccountContent() {
           {/* Column 2 & 3: Order History */}
           <div className="md:col-span-2 flex flex-col gap-6">
             <div className="glass-panel p-6">
-              <h2 className="text-lg font-bold text-white mb-6 flex items-center gap-2">
-                <ShoppingBag className="w-5 h-5 text-purple-400" />
+              <h2 className="text-lg font-bold text-slate-900 mb-6 flex items-center gap-2">
+                <ShoppingBag className="w-5 h-5 text-indigo-500" />
                 <span>Lịch sử đơn hàng</span>
               </h2>
 
@@ -250,10 +250,10 @@ function AccountContent() {
               ) : (
                 <div className="flex flex-col gap-4">
                   {myOrders.map((order) => (
-                    <div key={order.id} className="border border-white/5 bg-slate-900/10 p-4 rounded-xl flex flex-col gap-4 hover:border-white/10 transition-colors">
-                      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/5 pb-3">
+                    <div key={order.id} className="border border-slate-100 bg-white p-4 rounded-xl flex flex-col gap-4 hover:border-slate-200 transition-colors">
+                      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
                         <div className="flex flex-col">
-                          <span className="font-bold text-white text-sm">{order.order_code}</span>
+                          <span className="font-bold text-slate-900 text-sm">{order.order_code}</span>
                           <span className="text-[10px] text-slate-500 mt-0.5">Đặt lúc: {new Date(order.created_at).toLocaleString('vi-VN')}</span>
                         </div>
                         <span className={`text-xs px-2.5 py-0.5 rounded-full border font-semibold ${getStatusBadge(order.status)}`}>
@@ -265,17 +265,17 @@ function AccountContent() {
                       <div className="flex flex-col gap-2.5">
                         {order.items.map((item) => (
                           <div key={item.id} className="flex justify-between items-center text-xs">
-                            <span className="text-slate-300 font-medium">{item.service?.name} (x{item.quantity})</span>
-                            <span className="text-white font-bold">{formatPrice(item.total_price)}</span>
+                            <span className="text-slate-600 font-medium">{item.service?.name} (x{item.quantity})</span>
+                            <span className="text-slate-900 font-bold">{formatPrice(item.total_price)}</span>
                           </div>
                         ))}
                       </div>
 
                       {/* Footer */}
-                      <div className="flex items-center justify-between border-t border-white/5 pt-3 mt-1">
+                      <div className="flex items-center justify-between border-t border-slate-100 pt-3 mt-1">
                         <div>
                           <span className="text-[10px] text-slate-500">Tổng thanh toán</span>
-                          <div className="font-extrabold text-white text-sm">{formatPrice(order.total_amount)}</div>
+                          <div className="font-extrabold text-slate-900 text-sm">{formatPrice(order.total_amount)}</div>
                         </div>
 
                         {order.status === 'pending' && (
@@ -304,13 +304,13 @@ function AccountContent() {
     <div className="max-w-md mx-auto px-6 py-12">
       <div className="glass-panel p-8">
         {/* Tab Selector */}
-        <div className="flex border-b border-white/5 mb-8">
+        <div className="flex border-b border-slate-100 mb-8">
           <button
             onClick={() => { setActiveTab('login'); setLoginError(''); }}
             className={`flex-1 pb-4 text-sm font-semibold tracking-wider transition-colors cursor-pointer border-b-2 bg-transparent ${
               activeTab === 'login' 
-                ? 'border-cyan-400 text-cyan-400' 
-                : 'border-transparent text-slate-400 hover:text-slate-200'
+                ? 'border-blue-500 text-blue-500' 
+                : 'border-transparent text-slate-400 hover:text-slate-700'
             }`}
           >
             Đăng nhập
@@ -319,8 +319,8 @@ function AccountContent() {
             onClick={() => { setActiveTab('register'); setRegError(''); }}
             className={`flex-1 pb-4 text-sm font-semibold tracking-wider transition-colors cursor-pointer border-b-2 bg-transparent ${
               activeTab === 'register' 
-                ? 'border-cyan-400 text-cyan-400' 
-                : 'border-transparent text-slate-400 hover:text-slate-200'
+                ? 'border-blue-500 text-blue-500' 
+                : 'border-transparent text-slate-400 hover:text-slate-700'
             }`}
           >
             Đăng ký

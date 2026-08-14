@@ -190,7 +190,7 @@ export default function AdminDashboard() {
   if (!isAdmin || loading) {
     return (
       <div className="min-h-[60vh] flex items-center justify-center">
-        <Loader2 className="w-8 h-8 text-cyan-400 animate-spin" />
+        <Loader2 className="w-8 h-8 text-blue-500 animate-spin" />
       </div>
     );
   }
@@ -208,9 +208,9 @@ export default function AdminDashboard() {
       {/* Sidebar Navigation */}
       <aside className="w-full md:w-64 flex flex-col gap-4">
         <div className="glass-panel p-6 flex items-center gap-3">
-          <Shield className="w-6 h-6 text-purple-400" />
+          <Shield className="w-6 h-6 text-indigo-500" />
           <div>
-            <h2 className="text-white font-bold text-sm">Quản trị Admin</h2>
+            <h2 className="text-slate-900 font-bold text-sm">Quản trị Admin</h2>
             <p className="text-[10px] text-slate-500 mt-0.5">Thương hiệu ThangDz</p>
           </div>
         </div>
@@ -222,8 +222,8 @@ export default function AdminDashboard() {
               onClick={() => setActiveSubTab(item.id)}
               className={`flex items-center gap-3 w-full px-4 py-3 rounded-xl text-left text-xs font-semibold cursor-pointer transition-colors border-none ${
                 activeSubTab === item.id 
-                  ? 'bg-cyan-500 text-slate-950 font-bold' 
-                  : 'bg-transparent text-slate-300 hover:bg-white/5'
+                  ? 'bg-blue-600 text-slate-950 font-bold' 
+                  : 'bg-white text-slate-600 hover:bg-slate-50'
               }`}
             >
               {item.icon}
@@ -238,35 +238,35 @@ export default function AdminDashboard() {
         {/* TAB 1: OVERVIEW STATS */}
         {activeSubTab === 'stats' && stats && (
           <div className="flex flex-col gap-8">
-            <h2 className="text-2xl font-bold text-white">Số liệu thống kê</h2>
+            <h2 className="text-2xl font-bold text-slate-900">Số liệu thống kê</h2>
             
             {/* Stat Cards */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               <div className="glass-panel p-5">
                 <span className="text-[10px] text-slate-500 font-bold uppercase tracking-wider">Tổng doanh thu</span>
-                <div className="text-lg font-extrabold text-white mt-1.5">{formatPrice(stats.total_revenue)}</div>
+                <div className="text-lg font-extrabold text-slate-900 mt-1.5">{formatPrice(stats.total_revenue)}</div>
               </div>
               <div className="glass-panel p-5">
                 <span className="text-[10px] text-slate-500 font-bold uppercase tracking-wider">Đơn hàng</span>
-                <div className="text-lg font-extrabold text-white mt-1.5">{stats.total_orders} đơn</div>
+                <div className="text-lg font-extrabold text-slate-900 mt-1.5">{stats.total_orders} đơn</div>
               </div>
               <div className="glass-panel p-5">
                 <span className="text-[10px] text-slate-500 font-bold uppercase tracking-wider">Thành viên</span>
-                <div className="text-lg font-extrabold text-white mt-1.5">{stats.total_users} users</div>
+                <div className="text-lg font-extrabold text-slate-900 mt-1.5">{stats.total_users} users</div>
               </div>
               <div className="glass-panel p-5">
                 <span className="text-[10px] text-slate-500 font-bold uppercase tracking-wider">Tài liệu đăng tải</span>
-                <div className="text-lg font-extrabold text-white mt-1.5">{stats.total_posts + stats.total_guides} bài</div>
+                <div className="text-lg font-extrabold text-slate-900 mt-1.5">{stats.total_posts + stats.total_guides} bài</div>
               </div>
             </div>
 
             {/* Recent orders */}
             <div className="glass-panel p-6 mt-4">
-              <h3 className="text-white font-bold text-base mb-4">Danh sách Đơn hàng gần đây</h3>
+              <h3 className="text-slate-900 font-bold text-base mb-4">Danh sách Đơn hàng gần đây</h3>
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs border-collapse">
                   <thead>
-                    <tr className="border-b border-white/5 text-slate-500">
+                    <tr className="border-b border-slate-100 text-slate-500">
                       <th className="pb-3">Mã đơn</th>
                       <th className="pb-3">Khách hàng</th>
                       <th className="pb-3 text-right">Tổng tiền</th>
@@ -275,10 +275,10 @@ export default function AdminDashboard() {
                   </thead>
                   <tbody>
                     {stats.recent_orders.map((o: any) => (
-                      <tr key={o.id} className="border-b border-white/5">
-                        <td className="py-3 text-white font-bold">{o.order_code}</td>
+                      <tr key={o.id} className="border-b border-slate-100">
+                        <td className="py-3 text-slate-900 font-bold">{o.order_code}</td>
                         <td className="py-3 text-slate-400">{o.user_email}</td>
-                        <td className="py-3 text-right text-white font-semibold">{formatPrice(o.total_amount)}</td>
+                        <td className="py-3 text-right text-slate-900 font-semibold">{formatPrice(o.total_amount)}</td>
                         <td className="py-3 text-center">
                           <span className={`px-2 py-0.5 rounded-full text-[9px] font-semibold border ${
                             o.status === 'paid' ? 'text-emerald-300 border-emerald-500/20 bg-emerald-500/10' : 'text-amber-300 border-amber-500/20 bg-amber-500/10'
@@ -298,7 +298,7 @@ export default function AdminDashboard() {
         {/* TAB 2: MANUAL PAYMENT CONFIRMATIONS */}
         {activeSubTab === 'payments' && (
           <div className="flex flex-col gap-6">
-            <h2 className="text-2xl font-bold text-white">Duyệt giao dịch chuyển khoản</h2>
+            <h2 className="text-2xl font-bold text-slate-900">Duyệt giao dịch chuyển khoản</h2>
             <div className="flex flex-col gap-4">
               {payments.filter(p => p.status === 'pending').length === 0 ? (
                 <div className="text-slate-500 text-center py-12 glass-panel">Không có giao dịch chuyển khoản nào cần xử lý duyệt.</div>
@@ -307,11 +307,11 @@ export default function AdminDashboard() {
                   <div key={p.id} className="glass-panel p-5 flex flex-col md:flex-row justify-between items-start md:items-center gap-6 border-l-4 border-amber-400">
                     <div className="flex flex-col gap-1 text-xs">
                       <div className="flex items-center gap-2">
-                        <span className="font-bold text-white text-sm">Giao dịch #{p.id}</span>
+                        <span className="font-bold text-slate-900 text-sm">Giao dịch #{p.id}</span>
                         <span className="bg-amber-500/10 text-amber-300 px-2 py-0.5 rounded border border-amber-500/20 font-bold uppercase tracking-wider text-[9px]">PENDING</span>
                       </div>
-                      <p className="text-slate-400 mt-1">Đơn hàng tương ứng: <span className="text-white font-bold">{p.order_id}</span></p>
-                      <p className="text-slate-400">Số tiền cần nhận: <span className="text-white font-bold">{formatPrice(p.amount)}</span></p>
+                      <p className="text-slate-400 mt-1">Đơn hàng tương ứng: <span className="text-slate-900 font-bold">{p.order_id}</span></p>
+                      <p className="text-slate-400">Số tiền cần nhận: <span className="text-slate-900 font-bold">{formatPrice(p.amount)}</span></p>
                       <p className="text-slate-500 mt-1">Giao dịch lúc: {new Date(p.created_at).toLocaleString('vi-VN')}</p>
                     </div>
 
@@ -342,12 +342,12 @@ export default function AdminDashboard() {
         {activeSubTab === 'services' && (
           <div className="flex flex-col gap-8">
             <div className="flex items-center justify-between">
-              <h2 className="text-2xl font-bold text-white">Quản lý Dịch vụ & Khóa học</h2>
+              <h2 className="text-2xl font-bold text-slate-900">Quản lý Dịch vụ & Khóa học</h2>
             </div>
 
             {/* Create form */}
             <div className="glass-panel p-6">
-              <h3 className="text-white font-bold mb-4 text-sm flex items-center gap-1.5"><Plus className="w-4 h-4" /><span>Tạo dịch vụ mới</span></h3>
+              <h3 className="text-slate-900 font-bold mb-4 text-sm flex items-center gap-1.5"><Plus className="w-4 h-4" /><span>Tạo dịch vụ mới</span></h3>
               <form onSubmit={handleCreateService} className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="flex flex-col gap-1">
                   <label className="text-xs text-slate-400">Tên dịch vụ</label>
@@ -375,11 +375,11 @@ export default function AdminDashboard() {
 
             {/* Services list */}
             <div className="flex flex-col gap-4">
-              <h3 className="text-white font-bold text-sm">Danh sách Dịch vụ hiện có</h3>
+              <h3 className="text-slate-900 font-bold text-sm">Danh sách Dịch vụ hiện có</h3>
               {services.map((s) => (
                 <div key={s.id} className="glass-panel p-4 flex items-center justify-between text-xs gap-4">
                   <div className="flex flex-col gap-1">
-                    <span className="font-bold text-white text-sm">{s.name}</span>
+                    <span className="font-bold text-slate-900 text-sm">{s.name}</span>
                     <span className="text-slate-500 uppercase tracking-widest text-[9px]">{s.service_type} &bull; {formatPrice(s.price)}</span>
                   </div>
                   <button onClick={() => handleDeleteService(s.id)} className="text-rose-400 hover:text-rose-300 cursor-pointer bg-transparent border-none">
@@ -394,10 +394,10 @@ export default function AdminDashboard() {
         {/* TAB 4: POSTS BACKOFFICE */}
         {activeSubTab === 'posts' && (
           <div className="flex flex-col gap-8">
-            <h2 className="text-2xl font-bold text-white">Đăng bài tin tức công nghệ</h2>
+            <h2 className="text-2xl font-bold text-slate-900">Đăng bài tin tức công nghệ</h2>
             
             <div className="glass-panel p-6">
-              <h3 className="text-white font-bold mb-4 text-sm flex items-center gap-1.5"><Plus className="w-4 h-4" /><span>Tạo bài viết mới</span></h3>
+              <h3 className="text-slate-900 font-bold mb-4 text-sm flex items-center gap-1.5"><Plus className="w-4 h-4" /><span>Tạo bài viết mới</span></h3>
               <form onSubmit={handleCreatePost} className="flex flex-col gap-4">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="flex flex-col gap-1">
@@ -423,11 +423,11 @@ export default function AdminDashboard() {
 
             {/* Posts list */}
             <div className="flex flex-col gap-4">
-              <h3 className="text-white font-bold text-sm">Bài viết đã đăng</h3>
+              <h3 className="text-slate-900 font-bold text-sm">Bài viết đã đăng</h3>
               {posts.map((p) => (
                 <div key={p.id} className="glass-panel p-4 flex items-center justify-between text-xs gap-4">
                   <div className="flex flex-col gap-1">
-                    <span className="font-bold text-white text-sm">{p.title}</span>
+                    <span className="font-bold text-slate-900 text-sm">{p.title}</span>
                     <span className="text-slate-500 uppercase tracking-widest text-[9px]">{p.category} &bull; {new Date(p.created_at).toLocaleDateString('vi-VN')}</span>
                   </div>
                   <button onClick={() => handleDeletePost(p.id)} className="text-rose-400 hover:text-rose-300 cursor-pointer bg-transparent border-none">
@@ -442,10 +442,10 @@ export default function AdminDashboard() {
         {/* TAB 5: GUIDES BACKOFFICE */}
         {activeSubTab === 'guides' && (
           <div className="flex flex-col gap-8">
-            <h2 className="text-2xl font-bold text-white">Đăng tài liệu & hướng dẫn lập trình</h2>
+            <h2 className="text-2xl font-bold text-slate-900">Đăng tài liệu & hướng dẫn lập trình</h2>
             
             <div className="glass-panel p-6">
-              <h3 className="text-white font-bold mb-4 text-sm flex items-center gap-1.5"><Plus className="w-4 h-4" /><span>Tạo tài liệu hướng dẫn mới</span></h3>
+              <h3 className="text-slate-900 font-bold mb-4 text-sm flex items-center gap-1.5"><Plus className="w-4 h-4" /><span>Tạo tài liệu hướng dẫn mới</span></h3>
               <form onSubmit={handleCreateGuide} className="flex flex-col gap-4">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   <div className="flex flex-col gap-1 md:col-span-2">
@@ -481,11 +481,11 @@ export default function AdminDashboard() {
 
             {/* Guides list */}
             <div className="flex flex-col gap-4">
-              <h3 className="text-white font-bold text-sm">Hướng dẫn hiện có</h3>
+              <h3 className="text-slate-900 font-bold text-sm">Hướng dẫn hiện có</h3>
               {guides.map((g) => (
                 <div key={g.id} className="glass-panel p-4 flex items-center justify-between text-xs gap-4">
                   <div className="flex flex-col gap-1">
-                    <span className="font-bold text-white text-sm">{g.title}</span>
+                    <span className="font-bold text-slate-900 text-sm">{g.title}</span>
                     <span className="text-slate-500 uppercase tracking-widest text-[9px]">{g.category} &bull; {g.level.toUpperCase()} &bull; {new Date(g.created_at).toLocaleDateString('vi-VN')}</span>
                   </div>
                   <button onClick={() => handleDeleteGuide(g.id)} className="text-rose-400 hover:text-rose-300 cursor-pointer bg-transparent border-none">

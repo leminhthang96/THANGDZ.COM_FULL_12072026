@@ -322,7 +322,8 @@ textarea.input {
    ============================================================ */
 .sidebar {
   width: var(--sidebar-width);
-  min-height: 100vh;
+  height: 100vh;
+  max-height: 100vh;
   background-color: var(--bg-card);
   border-right: 1px solid var(--border);
   display: flex;
@@ -344,6 +345,7 @@ textarea.input {
 
 .sidebar-nav {
   flex: 1;
+  min-height: 0;
   padding: 1rem 0.75rem;
   overflow-y: auto;
 }
@@ -402,6 +404,7 @@ textarea.input {
 }
 
 .sidebar-footer {
+  flex-shrink: 0;
   padding: 1rem 1.5rem;
   border-top: 1px solid var(--border);
 }

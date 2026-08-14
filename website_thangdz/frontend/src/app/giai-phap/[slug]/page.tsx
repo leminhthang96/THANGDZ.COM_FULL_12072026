@@ -66,7 +66,7 @@ export default function ServiceDetail() {
   if (loading) {
     return (
       <div className="min-h-[60vh] flex items-center justify-center">
-        <Loader2 className="w-8 h-8 text-cyan-400 animate-spin" />
+        <Loader2 className="w-8 h-8 text-blue-500 animate-spin" />
       </div>
     );
   }
@@ -95,7 +95,7 @@ export default function ServiceDetail() {
     <div className="max-w-5xl mx-auto px-6 py-12 flex flex-col gap-8">
       {/* Back link */}
       <div>
-        <Link href="/giai-phap" className="inline-flex items-center gap-1.5 text-sm text-slate-400 hover:text-cyan-400 transition-colors">
+        <Link href="/giai-phap" className="inline-flex items-center gap-1.5 text-sm text-slate-400 hover:text-blue-500 transition-colors">
           <ArrowLeft className="w-4 h-4" />
           <span>Quay lại tất cả dịch vụ</span>
         </Link>
@@ -105,21 +105,21 @@ export default function ServiceDetail() {
         {/* Main Content Column */}
         <div className="md:col-span-2 flex flex-col gap-8">
           <div className="flex flex-col gap-3">
-            <span className="text-xs text-purple-400 font-bold uppercase tracking-widest">{service.service_type}</span>
-            <h1 className="text-3xl md:text-4xl font-extrabold text-white">{service.name}</h1>
+            <span className="text-xs text-indigo-500 font-bold uppercase tracking-widest">{service.service_type}</span>
+            <h1 className="text-3xl md:text-4xl font-extrabold text-slate-900">{service.name}</h1>
           </div>
 
-          <div className="glass-panel p-6 leading-relaxed text-slate-300 text-sm flex flex-col gap-6">
-            <h3 className="text-white font-bold text-base border-b border-white/5 pb-2">Mô tả chi tiết dịch vụ</h3>
+          <div className="glass-panel p-6 leading-relaxed text-slate-600 text-sm flex flex-col gap-6">
+            <h3 className="text-slate-900 font-bold text-base border-b border-slate-100 pb-2">Mô tả chi tiết dịch vụ</h3>
             <PostContent content={service.description || service.short_description || ''} />
           </div>
 
           <div className="flex flex-col gap-4">
-            <h3 className="text-white font-bold text-lg">Bạn sẽ nhận được gì?</h3>
+            <h3 className="text-slate-900 font-bold text-lg">Bạn sẽ nhận được gì?</h3>
             <div className="grid grid-cols-1 gap-3">
               {benefits.map((b, i) => (
                 <div key={i} className="flex items-start gap-3 text-sm text-slate-400 leading-relaxed">
-                  <CheckCircle2 className="w-5 h-5 text-cyan-400 shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-5 h-5 text-blue-500 shrink-0 mt-0.5" />
                   <span>{b}</span>
                 </div>
               ))}
@@ -129,26 +129,26 @@ export default function ServiceDetail() {
 
         {/* Sticky Pricing / Order Card */}
         <div className="flex flex-col gap-6">
-          <div className="glass-panel p-6 border-cyan-500/20 sticky top-28 flex flex-col gap-6">
+          <div className="glass-panel p-6 border-blue-200 sticky top-28 flex flex-col gap-6">
             <div>
               <span className="text-xs text-slate-500 font-medium">Giá gói trọn gói</span>
-              <div className="text-3xl font-extrabold text-white mt-1">
+              <div className="text-3xl font-extrabold text-slate-900 mt-1">
                 {formatPrice(service.price)}
               </div>
             </div>
 
-            <div className="border-t border-white/5 pt-6 flex flex-col gap-4 text-xs text-slate-400">
+            <div className="border-t border-slate-100 pt-6 flex flex-col gap-4 text-xs text-slate-400">
               <div className="flex justify-between">
                 <span>Loại tài nguyên:</span>
-                <span className="text-white font-semibold capitalize">{service.service_type}</span>
+                <span className="text-slate-900 font-semibold capitalize">{service.service_type}</span>
               </div>
               <div className="flex justify-between">
                 <span>Hỗ trợ trọn gói:</span>
-                <span className="text-white font-semibold">3 tháng</span>
+                <span className="text-slate-900 font-semibold">3 tháng</span>
               </div>
               <div className="flex justify-between">
                 <span>Thời gian triển khai:</span>
-                <span className="text-white font-semibold">3 - 7 ngày</span>
+                <span className="text-slate-900 font-semibold">3 - 7 ngày</span>
               </div>
             </div>
 

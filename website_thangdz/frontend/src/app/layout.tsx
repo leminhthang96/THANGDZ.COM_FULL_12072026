@@ -6,10 +6,10 @@ import Footer from "@/components/Footer";
 import ChatBot from "@/components/ChatBot";
 
 export const metadata: Metadata = {
-  title: "Lê Minh Thắng | Thương hiệu & Giải pháp Lập trình",
-  description: "Website cá nhân thương hiệu của ThangDz, chuyên cung cấp các giải pháp lập trình Next.js, FastAPI, viết blog tin tức công nghệ và chia sẻ tài liệu học tập lập trình.",
-  keywords: ["Next.js", "FastAPI", "Lap trinh", "Web ca nhan", "VietQR", "Thanh toan", "Blog lap trinh", "Mentoring"],
-  authors: [{ name: "Le Minh Thang" }],
+  title: "Lê Minh Thắng (ThangDz) | Chuyên gia AI, Chatbot & Web App",
+  description: "Chuyên gia tư vấn và triển khai giải pháp AI, Chatbot thông minh, Web App & tự động hóa quy trình cho doanh nghiệp, tổ chức và cá nhân. Liên hệ tư vấn miễn phí ngay!",
+  keywords: ["AI", "Chatbot", "Web App", "Tự động hóa", "Chuyển đổi số", "GPT-4o", "Claude", "n8n", "ThangDz", "Lê Minh Thắng", "Giải pháp AI", "AI cho doanh nghiệp"],
+  authors: [{ name: "Lê Minh Thắng" }],
 };
 
 export default function RootLayout({
@@ -21,7 +21,7 @@ export default function RootLayout({
     <html lang="vi">
       <body className="flex flex-col min-h-screen">
         <Navbar />
-        <main className="flex-grow pt-28 pb-16">
+        <main className="flex-grow pt-20 pb-0">
           {children}
         </main>
         <ChatBot />

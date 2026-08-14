@@ -33,7 +33,7 @@ export default function GuideDetail() {
   if (loading) {
     return (
       <div className="min-h-[60vh] flex items-center justify-center">
-        <Loader2 className="w-8 h-8 text-cyan-400 animate-spin" />
+        <Loader2 className="w-8 h-8 text-blue-500 animate-spin" />
       </div>
     );
   }
@@ -55,11 +55,11 @@ export default function GuideDetail() {
       case 'beginner':
         return 'text-emerald-300 bg-emerald-500/10 border-emerald-500/20';
       case 'intermediate':
-        return 'text-cyan-300 bg-cyan-500/10 border-cyan-500/20';
+        return 'text-blue-600 bg-blue-600/10 border-blue-200';
       case 'advanced':
         return 'text-rose-300 bg-rose-500/10 border-rose-500/20';
       default:
-        return 'text-slate-300 bg-white/5 border-white/5';
+        return 'text-slate-600 bg-slate-50 border-slate-100';
     }
   };
 
@@ -67,7 +67,7 @@ export default function GuideDetail() {
     <div className="max-w-3xl mx-auto px-6 py-12 flex flex-col gap-8">
       {/* Back link */}
       <div>
-        <Link href="/huong-dan" className="inline-flex items-center gap-1.5 text-sm text-slate-400 hover:text-cyan-400 transition-colors">
+        <Link href="/huong-dan" className="inline-flex items-center gap-1.5 text-sm text-slate-400 hover:text-blue-500 transition-colors">
           <ArrowLeft className="w-4 h-4" />
           <span>Quay lại tất cả hướng dẫn</span>
         </Link>
@@ -76,7 +76,7 @@ export default function GuideDetail() {
       {/* Guide Header */}
       <div className="flex flex-col gap-4">
         <div className="flex items-center gap-3">
-          <span className="text-xs text-purple-400 font-bold uppercase tracking-widest px-3 py-1 bg-purple-500/10 border border-purple-500/20 rounded-full">
+          <span className="text-xs text-indigo-500 font-bold uppercase tracking-widest px-3 py-1 bg-indigo-50 border border-indigo-100 rounded-full">
             {guide.category}
           </span>
           <span className={`text-xs font-semibold px-3 py-1 rounded-full border ${getLevelBadge(guide.level)}`}>
@@ -84,11 +84,11 @@ export default function GuideDetail() {
           </span>
         </div>
         
-        <h1 className="text-3xl md:text-5xl font-extrabold text-white leading-tight">
+        <h1 className="text-3xl md:text-5xl font-extrabold text-slate-900 leading-tight">
           {guide.title}
         </h1>
 
-        <div className="flex flex-wrap items-center gap-6 text-sm text-slate-500 border-b border-white/5 pb-6">
+        <div className="flex flex-wrap items-center gap-6 text-sm text-slate-500 border-b border-slate-100 pb-6">
           <div className="flex items-center gap-1.5">
             <BookOpen className="w-4 h-4" />
             <span>Tài liệu thực hành</span>
@@ -105,7 +105,7 @@ export default function GuideDetail() {
       </div>
 
       {guide.thumbnail_url && (
-        <div className="overflow-hidden rounded-2xl border border-white/10 bg-slate-950/60">
+        <div className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-50">
           <img
             src={guide.thumbnail_url}
             alt={guide.title}
@@ -120,13 +120,13 @@ export default function GuideDetail() {
 
       {/* Summary Box */}
       {guide.summary && (
-        <div className="glass-panel p-6 border-l-4 border-cyan-400 bg-slate-900/40 text-slate-300 font-medium italic text-base leading-relaxed">
+        <div className="glass-panel p-6 border-l-4 border-blue-500 bg-white text-slate-600 font-medium italic text-base leading-relaxed">
           {guide.summary}
         </div>
       )}
 
       {/* Content */}
-      <article className="prose prose-invert max-w-none text-sm leading-relaxed">
+      <article className="prose prose max-w-none text-sm leading-relaxed">
         <PostContent content={guide.content} />
       </article>
     </div>

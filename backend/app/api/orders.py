@@ -2,7 +2,7 @@
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 from datetime import datetime, timezone
-import random
+import secrets
 
 from app.core.database import get_db
 from app.schemas import OrderCreate, OrderOut, OrderStatusUpdate
@@ -12,8 +12,8 @@ from app.api.deps import get_current_user, check_admin
 router = APIRouter(prefix="/orders", tags=["Orders"])
 
 def generate_order_code() -> str:
-    now_str = datetime.now(timezone.utc).strftime("%Y%m%d")
-    rand_val = random.randint(1000, 9999)
+    now_str = datetime.now(timezone.utc).strftime("%Y%m%d%H%M%S")
+    rand_val = secrets.token_hex(3).upper()
     return f"ORD-{now_str}-{rand_val}"
 
 @router.post("", response_model=OrderOut, status_code=status.HTTP_201_CREATED)
@@ -28,10 +28,18 @@ def create_order(
             detail="Don hang phai co it nhat mot dich vu."
         )
         
-    order_code = generate_order_code()
-    # Kiem tra tranh trung lap order_code
-    while db.query(Order).filter(Order.order_code == order_code).first():
-        order_code = generate_order_code()
+    # Kiem tra tranh trung lap order_code, nhung khong de vong lap chay vo han.
+    order_code = None
+    for _ in range(20):
+        candidate = generate_order_code()
+        if not db.query(Order).filter(Order.order_code == candidate).first():
+            order_code = candidate
+            break
+    if order_code is None:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Khong the tao ma don hang duy nhat. Vui long thu lai."
+        )
         
     total_amount = 0.0
     db_items = []

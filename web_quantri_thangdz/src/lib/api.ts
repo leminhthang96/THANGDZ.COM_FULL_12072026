@@ -178,5 +178,6 @@ export const api = {
   checkUpdate: () => apiFetch('/admin/update/check'),
   runUpdate: () => apiFetch('/admin/update/run', { method: 'POST' }),
   getUpdateStatus: () => apiFetch('/admin/update/status'),
+  cancelUpdate: () => apiFetch('/admin/update/cancel', { method: 'POST' }),
 };
 

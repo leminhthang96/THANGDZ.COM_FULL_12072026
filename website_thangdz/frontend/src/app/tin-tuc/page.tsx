@@ -34,7 +34,7 @@ export default function Blog() {
     <div className="max-w-7xl mx-auto px-6 flex flex-col gap-12 py-12">
       {/* Page header */}
       <div className="text-center max-w-2xl mx-auto flex flex-col gap-4">
-        <h1 className="text-4xl md:text-5xl font-extrabold text-white">Tin Tức Công Nghệ</h1>
+        <h1 className="text-4xl md:text-5xl font-extrabold text-slate-900">Tin Tức Công Nghệ</h1>
         <p className="text-slate-400 text-sm">
           Cập nhật những xu hướng lập trình mới, chia sẻ góc nhìn DevOps và các quan điểm xây dựng thương hiệu cá nhân.
         </p>
@@ -48,8 +48,8 @@ export default function Blog() {
             onClick={() => setActiveCategory(cat)}
             className={`px-5 py-2.5 rounded-full text-xs font-semibold tracking-wide cursor-pointer transition-colors ${
               activeCategory === cat
-                ? 'bg-cyan-500 text-slate-950 font-bold shadow-lg shadow-cyan-500/25'
-                : 'bg-white/5 border border-white/5 text-slate-300 hover:bg-white/10'
+                ? 'bg-blue-600 text-white font-bold shadow-lg shadow-blue-500/25'
+                : 'bg-slate-50 border border-slate-100 text-slate-600 hover:bg-slate-100'
             }`}
           >
             {cat}
@@ -60,7 +60,7 @@ export default function Blog() {
       {loading ? (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-6">
           {[1, 2].map((n) => (
-            <div key={n} className="glass-panel h-80 animate-pulse bg-slate-900/30"></div>
+            <div key={n} className="glass-panel h-80 animate-pulse bg-slate-100"></div>
           ))}
         </div>
       ) : error ? (
@@ -76,7 +76,7 @@ export default function Blog() {
           {posts.map((post) => (
             <div key={post.id} className="glass-panel overflow-hidden flex flex-col justify-between min-h-[360px]">
               {post.thumbnail_url && (
-                <Link href={`/tin-tuc/${post.slug}`} className="block aspect-[16/9] overflow-hidden bg-slate-950/60">
+                <Link href={`/tin-tuc/${post.slug}`} className="block aspect-[16/9] overflow-hidden bg-slate-50">
                   <img
                     src={post.thumbnail_url}
                     alt={post.title}
@@ -92,14 +92,14 @@ export default function Blog() {
               <div className="flex flex-1 flex-col justify-between p-6">
               <div className="flex flex-col gap-4">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs text-purple-400 font-semibold uppercase tracking-wider">{post.category}</span>
+                  <span className="text-xs text-indigo-500 font-semibold uppercase tracking-wider">{post.category}</span>
                   <div className="flex items-center gap-1 text-slate-500 text-xs">
                     <Calendar className="w-3.5 h-3.5" />
                     <span>{new Date(post.created_at).toLocaleDateString('vi-VN')}</span>
                   </div>
                 </div>
                 
-                <h3 className="text-2xl font-bold text-white hover:text-cyan-300 transition-colors leading-snug">
+                <h3 className="text-2xl font-bold text-slate-900 hover:text-blue-600 transition-colors leading-snug">
                   <Link href={`/tin-tuc/${post.slug}`}>{post.title}</Link>
                 </h3>
                 
@@ -108,15 +108,15 @@ export default function Blog() {
                 </p>
               </div>
 
-              <div className="mt-8 pt-4 border-t border-white/5 flex items-center justify-between">
+              <div className="mt-8 pt-4 border-t border-slate-100 flex items-center justify-between">
                 <div className="flex items-center gap-2 text-xs text-slate-400">
-                  <div className="w-7 h-7 bg-white/10 rounded-full flex items-center justify-center font-bold text-cyan-300 text-xs">
+                  <div className="w-7 h-7 bg-slate-100 rounded-full flex items-center justify-center font-bold text-blue-600 text-xs">
                     LT
                   </div>
                   <span>Lê Minh Thắng</span>
                 </div>
                 
-                <Link href={`/tin-tuc/${post.slug}`} className="text-cyan-400 text-sm font-semibold hover:underline flex items-center gap-1">
+                <Link href={`/tin-tuc/${post.slug}`} className="text-blue-500 text-sm font-semibold hover:underline flex items-center gap-1">
                   <span>Đọc tiếp</span>
                   <Clock className="w-4 h-4" />
                 </Link>

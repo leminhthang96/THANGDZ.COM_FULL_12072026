@@ -35,11 +35,11 @@ export default function Guides() {
       case 'beginner':
         return 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20';
       case 'intermediate':
-        return 'text-cyan-400 bg-cyan-500/10 border-cyan-500/20';
+        return 'text-blue-500 bg-blue-600/10 border-blue-200';
       case 'advanced':
         return 'text-rose-400 bg-rose-500/10 border-rose-500/20';
       default:
-        return 'text-slate-400 bg-white/5 border-white/5';
+        return 'text-slate-400 bg-slate-50 border-slate-100';
     }
   };
 
@@ -47,7 +47,7 @@ export default function Guides() {
     <div className="max-w-7xl mx-auto px-6 flex flex-col gap-12 py-12">
       {/* Header */}
       <div className="text-center max-w-2xl mx-auto flex flex-col gap-4">
-        <h1 className="text-4xl md:text-5xl font-extrabold text-white">Hướng Dẫn Thực Hành</h1>
+        <h1 className="text-4xl md:text-5xl font-extrabold text-slate-900">Hướng Dẫn Thực Hành</h1>
         <p className="text-slate-400 text-sm">
           Kho bài học lập trình thực chiến, hướng dẫn chi tiết cách tích hợp API, triển khai hạ tầng VPS và tối ưu mã nguồn.
         </p>
@@ -61,8 +61,8 @@ export default function Guides() {
             onClick={() => setActiveLevel(lvl)}
             className={`px-5 py-2.5 rounded-full text-xs font-semibold tracking-wide cursor-pointer transition-colors ${
               activeLevel === lvl
-                ? 'bg-cyan-500 text-slate-950 font-bold shadow-lg shadow-cyan-500/25'
-                : 'bg-white/5 border border-white/5 text-slate-300 hover:bg-white/10'
+                ? 'bg-blue-600 text-white font-bold shadow-lg shadow-blue-500/25'
+                : 'bg-slate-50 border border-slate-100 text-slate-600 hover:bg-slate-100'
             }`}
           >
             {lvl === 'All' ? 'Tất cả cấp độ' : lvl.toUpperCase()}
@@ -73,7 +73,7 @@ export default function Guides() {
       {loading ? (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-6">
           {[1, 2].map((n) => (
-            <div key={n} className="glass-panel h-80 animate-pulse bg-slate-900/30"></div>
+            <div key={n} className="glass-panel h-80 animate-pulse bg-slate-100"></div>
           ))}
         </div>
       ) : error ? (
@@ -89,7 +89,7 @@ export default function Guides() {
           {guides.map((guide) => (
             <div key={guide.id} className="glass-panel overflow-hidden flex flex-col justify-between min-h-[360px]">
               {guide.thumbnail_url && (
-                <Link href={`/huong-dan/${guide.slug}`} className="block aspect-[16/9] overflow-hidden bg-slate-950/60">
+                <Link href={`/huong-dan/${guide.slug}`} className="block aspect-[16/9] overflow-hidden bg-slate-50">
                   <img
                     src={guide.thumbnail_url}
                     alt={guide.title}
@@ -105,13 +105,13 @@ export default function Guides() {
               <div className="flex flex-1 flex-col justify-between p-6">
               <div className="flex flex-col gap-4">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs text-purple-400 font-semibold uppercase tracking-wider">{guide.category}</span>
+                  <span className="text-xs text-indigo-500 font-semibold uppercase tracking-wider">{guide.category}</span>
                   <span className={`text-xs px-2.5 py-0.5 rounded-full border font-semibold ${getLevelColor(guide.level)}`}>
                     {guide.level.toUpperCase()}
                   </span>
                 </div>
                 
-                <h3 className="text-2xl font-bold text-white hover:text-cyan-300 transition-colors leading-snug">
+                <h3 className="text-2xl font-bold text-slate-900 hover:text-blue-600 transition-colors leading-snug">
                   <Link href={`/huong-dan/${guide.slug}`}>{guide.title}</Link>
                 </h3>
                 
@@ -120,13 +120,13 @@ export default function Guides() {
                 </p>
               </div>
 
-              <div className="mt-8 pt-4 border-t border-white/5 flex items-center justify-between">
+              <div className="mt-8 pt-4 border-t border-slate-100 flex items-center justify-between">
                 <div className="flex items-center gap-1.5 text-xs text-slate-500">
                   <Calendar className="w-3.5 h-3.5" />
                   <span>{new Date(guide.created_at).toLocaleDateString('vi-VN')}</span>
                 </div>
                 
-                <Link href={`/huong-dan/${guide.slug}`} className="text-cyan-400 text-sm font-semibold hover:underline flex items-center gap-1">
+                <Link href={`/huong-dan/${guide.slug}`} className="text-blue-500 text-sm font-semibold hover:underline flex items-center gap-1">
                   <span>Bắt đầu học</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>

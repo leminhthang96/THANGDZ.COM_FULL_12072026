@@ -17,7 +17,7 @@ function renderInlineText(text: string) {
 
     if ((part.startsWith('**') && part.endsWith('**')) || (part.startsWith('__') && part.endsWith('__'))) {
       return (
-        <strong key={`${part}-${index}`} className="font-extrabold text-white">
+        <strong key={`${part}-${index}`} className="font-extrabold text-slate-900">
           {part.slice(2, -2)}
         </strong>
       );
@@ -25,7 +25,7 @@ function renderInlineText(text: string) {
 
     if ((part.startsWith('*') && part.endsWith('*')) || (part.startsWith('_') && part.endsWith('_'))) {
       return (
-        <em key={`${part}-${index}`} className="text-slate-200">
+        <em key={`${part}-${index}`} className="text-slate-700">
           {part.slice(1, -1)}
         </em>
       );
@@ -33,7 +33,7 @@ function renderInlineText(text: string) {
 
     if (part.startsWith('`') && part.endsWith('`')) {
       return (
-        <code key={`${part}-${index}`} className="rounded bg-white/10 px-1.5 py-0.5 text-cyan-200">
+        <code key={`${part}-${index}`} className="rounded bg-slate-100 px-1.5 py-0.5 text-blue-700">
           {part.slice(1, -1)}
         </code>
       );
@@ -47,7 +47,7 @@ function renderInlineText(text: string) {
           href={markdownLink[2]}
           target="_blank"
           rel="noreferrer"
-          className="text-cyan-300 underline decoration-cyan-400/40 underline-offset-4 hover:text-cyan-200"
+          className="text-blue-600 underline decoration-cyan-400/40 underline-offset-4 hover:text-blue-700"
         >
           {markdownLink[1]}
         </a>
@@ -61,7 +61,7 @@ function renderInlineText(text: string) {
           href={part}
           target="_blank"
           rel="noreferrer"
-          className="text-cyan-300 underline decoration-cyan-400/40 underline-offset-4 hover:text-cyan-200"
+          className="text-blue-600 underline decoration-cyan-400/40 underline-offset-4 hover:text-blue-700"
         >
           {part}
         </a>
@@ -116,12 +116,12 @@ export default function PostContent({ content }: { content: string }) {
         }
 
         if (/^(-{3,}|\*{3,}|_{3,})$/.test(line)) {
-          return <hr key={index} className="my-4 border-white/10" />;
+          return <hr key={index} className="my-4 border-slate-200" />;
         }
 
         if (line.startsWith('### ')) {
           return (
-            <h3 key={index} className="pt-3 text-2xl font-extrabold leading-snug text-white">
+            <h3 key={index} className="pt-3 text-2xl font-extrabold leading-snug text-slate-900">
               {renderInlineText(line.slice(4))}
             </h3>
           );
@@ -129,7 +129,7 @@ export default function PostContent({ content }: { content: string }) {
 
         if (line.startsWith('## ')) {
           return (
-            <h2 key={index} className="pt-5 text-3xl font-extrabold leading-tight text-white md:text-4xl">
+            <h2 key={index} className="pt-5 text-3xl font-extrabold leading-tight text-slate-900 md:text-4xl">
               {renderInlineText(line.slice(3))}
             </h2>
           );
@@ -137,7 +137,7 @@ export default function PostContent({ content }: { content: string }) {
 
         if (line.startsWith('# ')) {
           return (
-            <h2 key={index} className="pt-6 text-4xl font-extrabold leading-tight text-white md:text-5xl">
+            <h2 key={index} className="pt-6 text-4xl font-extrabold leading-tight text-slate-900 md:text-5xl">
               {renderInlineText(line.slice(2))}
             </h2>
           );
@@ -145,7 +145,7 @@ export default function PostContent({ content }: { content: string }) {
 
         if (line.startsWith('- ') || line.startsWith('* ')) {
           return (
-            <div key={index} className="flex gap-3 text-slate-300">
+            <div key={index} className="flex gap-3 text-slate-600">
               <span className="mt-3 h-2 w-2 flex-none rounded-full bg-cyan-300" />
               <p className="flex-1">{renderInlineText(line.slice(2))}</p>
             </div>
@@ -155,15 +155,15 @@ export default function PostContent({ content }: { content: string }) {
         const numberedItem = line.match(/^(\d+)\.\s+(.+)$/);
         if (numberedItem) {
           return (
-            <div key={index} className="flex gap-3 text-slate-300">
-              <span className="min-w-7 flex-none font-extrabold text-cyan-300">{numberedItem[1]}.</span>
+            <div key={index} className="flex gap-3 text-slate-600">
+              <span className="min-w-7 flex-none font-extrabold text-blue-600">{numberedItem[1]}.</span>
               <p className="flex-1">{renderInlineText(numberedItem[2])}</p>
             </div>
           );
         }
 
         return (
-          <p key={index} className="text-slate-300">
+          <p key={index} className="text-slate-600">
             {renderInlineText(line)}
           </p>
         );

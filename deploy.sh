@@ -16,6 +16,33 @@ YELLOW='\033[1;33m'
 BLUE='\033[0;34m'
 NC='\033[0m' # No Color
 
+run_light_as_user() {
+  local cpu_count=1
+  local cpu_limit="${BUILD_CPU_CORES:-2}"
+  if command -v nproc >/dev/null 2>&1; then
+    cpu_count=$(nproc)
+  fi
+  if [ "$cpu_count" -gt 1 ] && command -v taskset >/dev/null 2>&1; then
+    if [ "$cpu_limit" -gt "$cpu_count" ]; then
+      cpu_limit="$cpu_count"
+    fi
+    local last_core=$((cpu_limit - 1))
+    if command -v ionice >/dev/null 2>&1; then
+      sudo -u "$REAL_USER" env NEXT_TELEMETRY_DISABLED=1 NODE_OPTIONS="${NODE_OPTIONS:-}" taskset -c "0-$last_core" ionice -c2 -n7 nice -n 10 "$@"
+    else
+      sudo -u "$REAL_USER" env NEXT_TELEMETRY_DISABLED=1 NODE_OPTIONS="${NODE_OPTIONS:-}" taskset -c "0-$last_core" nice -n 10 "$@"
+    fi
+  elif command -v ionice >/dev/null 2>&1; then
+    sudo -u "$REAL_USER" env NEXT_TELEMETRY_DISABLED=1 NODE_OPTIONS="${NODE_OPTIONS:-}" ionice -c2 -n7 nice -n 10 "$@"
+  else
+    sudo -u "$REAL_USER" env NEXT_TELEMETRY_DISABLED=1 NODE_OPTIONS="${NODE_OPTIONS:-}" nice -n 10 "$@"
+  fi
+}
+
+build_next_as_user() {
+  NODE_OPTIONS="--max-old-space-size=1536" run_light_as_user npm run build
+}
+
 echo -e "${BLUE}======================================================================${NC}"
 echo -e "${BLUE}          TỰ ĐỘNG TRIỂN KHAI DỰ ÁN THANGDZ.COM TRÊN UBUNTU 22.04      ${NC}"
 echo -e "${BLUE}======================================================================${NC}"
@@ -199,15 +226,21 @@ fi
 # 8. Cấu hình và Chạy Backend (FastAPI)
 echo -e "\n${YELLOW}--- CẤU HÌNH & KHỞI CHẠY BACKEND (FASTAPI) ---${NC}"
 cd "$PROJECT_DIR/backend"
+BACKEND_DATABASE_URL="postgresql://postgresql:Thang123456@127.0.0.1:5432/thangdz_web"
 
 # Viết file .env cho Backend
 if [ -f ".env" ]; then
+  if grep -q "postgres:postgres@localhost\|ENV=development" .env; then
+    echo -e "${YELLOW}File .env dang la cau hinh development, tu dong ghi cau hinh production de backend khong bi 502.${NC}"
+    WRITE_ENV=true
+  else
   echo -e "${YELLOW}Phát hiện file .env của backend đã tồn tại.${NC}"
   read -p "Bạn có muốn ghi đè cấu hình file .env này không? (y/N): " OVERWRITE_ENV
   if [ "$OVERWRITE_ENV" = "y" ] || [ "$OVERWRITE_ENV" = "Y" ]; then
     WRITE_ENV=true
   else
     WRITE_ENV=false
+  fi
   fi
 else
   WRITE_ENV=true
@@ -216,7 +249,7 @@ fi
 if [ "$WRITE_ENV" = "true" ]; then
   echo -e "Đang ghi cấu hình .env mới cho backend..."
   cat <<EOF > .env
-DATABASE_URL=postgresql://postgresql:Thang123456@127.0.0.1:5432/thangdz_web
+DATABASE_URL=$BACKEND_DATABASE_URL
 SECRET_KEY=b9000a6e744d2d48bf5b27376c9a997092928502db1bc6c1ec0c1285bf8a48b8
 ACCESS_TOKEN_EXPIRE_MINUTES=60
 REFRESH_TOKEN_EXPIRE_DAYS=7
@@ -257,7 +290,7 @@ elif command -v lsof >/dev/null 2>&1; then
 fi
 
 sudo -u $REAL_USER pm2 delete "thangdz-backend" 2>/dev/null || true
-sudo -u $REAL_USER pm2 start "$PROJECT_DIR/backend/venv/bin/uvicorn" --name "thangdz-backend" --interpreter none --cwd "$PROJECT_DIR/backend" -- app.main:app --host 127.0.0.1 --port 8000 --root-path /api
+sudo -u $REAL_USER env PYTHONUNBUFFERED=1 pm2 start "$PROJECT_DIR/backend/venv/bin/uvicorn" --name "thangdz-backend" --interpreter none --cwd "$PROJECT_DIR/backend" --max-memory-restart 512M --restart-delay 5000 --max-restarts 10 -- app.main:app --host 127.0.0.1 --port 8000 --root-path /api
 echo -e "${GREEN}Dịch vụ backend đã khởi chạy thành công trên cổng 8000 bằng PM2!${NC}"
 
 # 9. Cấu hình và Khởi chạy Website chính (Next.js Frontend)
@@ -274,9 +307,8 @@ chown $REAL_USER:$REAL_USER .env.local
 
 # Cài đặt dependency & Build
 echo -e "Đang cài đặt thư viện & build Next.js (có thể mất 1-2 phút)..."
-rm -rf node_modules
-sudo -u $REAL_USER npm install --legacy-peer-deps
-sudo -u $REAL_USER NODE_OPTIONS="--max-old-space-size=1536" npm run build
+run_light_as_user npm install --legacy-peer-deps --prefer-offline --no-audit
+build_next_as_user
 
 
 # Chạy PM2 dưới quyền REAL_USER
@@ -287,7 +319,7 @@ elif command -v lsof >/dev/null 2>&1; then
   kill -9 $(lsof -t -i:3000) 2>/dev/null || true
 fi
 sudo -u $REAL_USER pm2 delete "thangdz-frontend" 2>/dev/null || true
-sudo -u $REAL_USER pm2 start node_modules/next/dist/bin/next --name "thangdz-frontend" --interpreter node --cwd "$PROJECT_DIR/website_thangdz/frontend" -- start -p 3000
+sudo -u $REAL_USER env NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 pm2 start node_modules/next/dist/bin/next --name "thangdz-frontend" --interpreter node --cwd "$PROJECT_DIR/website_thangdz/frontend" --max-memory-restart 512M --restart-delay 5000 --max-restarts 10 -- start -p 3000
 
 # 10. Cấu hình và Khởi chạy Trang Quản Trị (Admin Frontend)
 echo -e "\n${YELLOW}--- KHỞI CHẠY TRANG QUẢN TRỊ (ADMIN) ---${NC}"
@@ -302,9 +334,8 @@ chown $REAL_USER:$REAL_USER .env.local
 
 # Cài đặt dependency & Build
 echo -e "Đang cài đặt thư viện & build trang quản trị (có thể mất 1-2 phút)..."
-rm -rf node_modules
-sudo -u $REAL_USER npm install --legacy-peer-deps
-sudo -u $REAL_USER NODE_OPTIONS="--max-old-space-size=1536" npm run build
+run_light_as_user npm install --legacy-peer-deps --prefer-offline --no-audit
+build_next_as_user
 
 # Chạy PM2 dưới quyền REAL_USER
 echo -e "Khởi chạy Admin Frontend bằng PM2..."
@@ -314,7 +345,7 @@ elif command -v lsof >/dev/null 2>&1; then
   kill -9 $(lsof -t -i:3001) 2>/dev/null || true
 fi
 sudo -u $REAL_USER pm2 delete "thangdz-admin" 2>/dev/null || true
-sudo -u $REAL_USER pm2 start node_modules/next/dist/bin/next --name "thangdz-admin" --interpreter node --cwd "$PROJECT_DIR/web_quantri_thangdz" -- start -p 3001
+sudo -u $REAL_USER env NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 pm2 start node_modules/next/dist/bin/next --name "thangdz-admin" --interpreter node --cwd "$PROJECT_DIR/web_quantri_thangdz" --max-memory-restart 512M --restart-delay 5000 --max-restarts 10 -- start -p 3001
 
 # Lưu trạng thái PM2 và cấu hình startup để tự chạy lại khi VPS reboot
 echo -e "Thiết lập PM2 khởi động cùng hệ thống..."

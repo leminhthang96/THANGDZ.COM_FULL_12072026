@@ -35,8 +35,8 @@ const menuGroups = [
     title: 'Hệ thống',
     items: [
       { label: 'Người dùng', href: '/users', icon: Users },
-      { label: 'Media', href: '/media', icon: Image },
       { label: 'Cài đặt', href: '/settings', icon: Settings },
+      { label: 'Media', href: '/media', icon: Image },
     ],
   },
 ];

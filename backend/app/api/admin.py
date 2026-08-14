@@ -23,6 +23,8 @@ from app.api.deps import check_admin
 router = APIRouter(prefix="/admin", tags=["Admin Dashboard"])
 UPLOAD_DIR = Path(__file__).resolve().parents[1] / "uploads"
 ALLOWED_IMAGE_TYPES = {"image/jpeg", "image/png", "image/webp", "image/gif", "image/avif"}
+UPDATE_LOG_TAIL_BYTES = 200_000
+UPDATE_LOCK_STALE_SECONDS = 2 * 60 * 60
 
 # --- HELPERS ---
 
@@ -48,6 +50,70 @@ def ok_response(data: Any, message: str = None):
     if message:
         resp["message"] = message
     return resp
+
+
+def process_is_running(pid: int) -> bool:
+    import os
+
+    try:
+        os.kill(pid, 0)
+        return True
+    except ProcessLookupError:
+        return False
+    except PermissionError:
+        return True
+    except Exception:
+        return False
+
+
+def update_lock_is_active(lock_file: Path) -> bool:
+    import time
+
+    if not lock_file.exists():
+        return False
+
+    try:
+        age_seconds = time.time() - lock_file.stat().st_mtime
+    except OSError:
+        age_seconds = 0
+
+    if lock_file.is_dir():
+        pid_file = lock_file / "pid"
+        if pid_file.exists():
+            try:
+                pid = int(pid_file.read_text(encoding="utf-8").strip())
+                if process_is_running(pid):
+                    return True
+            except Exception:
+                if age_seconds <= UPDATE_LOCK_STALE_SECONDS:
+                    return True
+            shutil.rmtree(lock_file, ignore_errors=True)
+            return False
+
+    if age_seconds > UPDATE_LOCK_STALE_SECONDS:
+        if lock_file.is_dir():
+            shutil.rmtree(lock_file, ignore_errors=True)
+        else:
+            try:
+                lock_file.unlink()
+            except OSError:
+                pass
+        return False
+
+    return True
+
+
+def read_log_tail(log_file: Path, max_bytes: int = UPDATE_LOG_TAIL_BYTES) -> str:
+    try:
+        size = log_file.stat().st_size
+        with log_file.open("rb") as f:
+            if size > max_bytes:
+                f.seek(-max_bytes, 2)
+                chunk = f.read().decode("utf-8", errors="replace")
+                return "[Log da duoc cat ngan, chi hien thi phan cuoi.]\n" + chunk
+            return f.read().decode("utf-8", errors="replace")
+    except Exception:
+        return "Loi khi doc file log."
 
 
 @router.post("/media/upload")
@@ -917,8 +983,12 @@ def check_system_update(current_user: User = Depends(check_admin)):
 
 @router.post("/update/run")
 def run_system_update(current_user: User = Depends(check_admin)):
+    import io
+    import json
     import os
     import subprocess
+    import urllib.request
+    import zipfile
     from pathlib import Path
 
     project_root = Path(__file__).resolve().parents[3]
@@ -935,14 +1005,54 @@ def run_system_update(current_user: User = Depends(check_admin)):
     if not update_script.exists():
         raise HTTPException(status_code=404, detail="Không tìm thấy file kịch bản update.sh trên VPS.")
 
-    if lock_file.exists():
+    if update_lock_is_active(lock_file):
         raise HTTPException(status_code=400, detail="Hệ thống đã đang trong quá trình cập nhật.")
+
+    lock_acquired = False
+    try:
+        lock_file.mkdir()
+        lock_acquired = True
+    except FileExistsError:
+        raise HTTPException(status_code=400, detail="He thong dang trong qua trinh cap nhat.")
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Khong the tao khoa cap nhat: {str(e)}")
 
     try:
         with open(log_file, "w", encoding="utf-8") as f:
             f.write("Khởi động quá trình cập nhật hệ thống...\n")
     except Exception as e:
+        if lock_acquired and lock_file.exists():
+            shutil.rmtree(lock_file, ignore_errors=True)
         raise HTTPException(status_code=500, detail=f"Không thể khởi tạo tệp log cập nhật: {str(e)}")
+
+    try:
+        version_file = project_root / "version.json"
+        if version_file.exists():
+            with version_file.open("r", encoding="utf-8") as f:
+                local_version_data = json.load(f)
+            update_url = local_version_data.get("update_url")
+            if update_url:
+                remote_zip_url = f"{update_url.rstrip('/')}/update.zip"
+                req = urllib.request.Request(
+                    remote_zip_url,
+                    headers={'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'}
+                )
+                with urllib.request.urlopen(req, timeout=30) as response:
+                    zip_bytes = response.read()
+                with zipfile.ZipFile(io.BytesIO(zip_bytes)) as zipf:
+                    runtime_script_bytes = zipf.read("update.sh")
+                runtime_script_bytes = runtime_script_bytes.replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+                runtime_update_script = project_root / ".update_runtime.sh"
+                runtime_update_script.write_bytes(runtime_script_bytes)
+                update_script = runtime_update_script
+                with log_file.open("a", encoding="utf-8", errors="replace") as f:
+                    f.write("Da tai update.sh moi nhat tu goi cap nhat tren R2 de chay phien ban updater moi.\n")
+    except Exception as e:
+        try:
+            with log_file.open("a", encoding="utf-8", errors="replace") as f:
+                f.write(f"CANH BAO: Khong tai duoc update.sh moi tu R2, su dung update.sh local. Loi: {str(e)}\n")
+        except Exception:
+            pass
 
     try:
         # Tự động chuyển CRLF -> LF cho update.sh trước khi chạy (fix lỗi Windows line endings trực tiếp trong Python)
@@ -962,11 +1072,29 @@ def run_system_update(current_user: User = Depends(check_admin)):
         pass  # Bỏ qua nếu không có quyền chmod - bash vẫn chạy được
 
     try:
-        cmd = f"nohup bash {update_script} > {log_file} 2>&1 &"
-        subprocess.Popen(cmd, shell=True, cwd=str(project_root))
+        env = os.environ.copy()
+        env["UPDATE_LOCK_HELD"] = "1"
+        env.setdefault("NEXT_TELEMETRY_DISABLED", "1")
+        log_handle = open(log_file, "a", encoding="utf-8", errors="replace")
+        process = subprocess.Popen(
+            ["bash", str(update_script)],
+            cwd=str(project_root),
+            stdout=log_handle,
+            stderr=subprocess.STDOUT,
+            stdin=subprocess.DEVNULL,
+            start_new_session=True,
+            env=env,
+        )
+        log_handle.close()
+        try:
+            (lock_file / "pid").write_text(str(process.pid), encoding="utf-8")
+        except Exception:
+            pass
+    except FileExistsError:
+        raise HTTPException(status_code=400, detail="He thong dang trong qua trinh cap nhat.")
     except Exception as e:
-        if lock_file.exists():
-            os.remove(lock_file)
+        if lock_acquired and lock_file.exists():
+            shutil.rmtree(lock_file, ignore_errors=True)
         raise HTTPException(status_code=500, detail=f"Không thể kích hoạt tiến trình cập nhật: {str(e)}")
 
     return {
@@ -975,29 +1103,111 @@ def run_system_update(current_user: User = Depends(check_admin)):
     }
 
 
-@router.get("/update/status")
-def get_system_update_status(current_user: User = Depends(check_admin)):
+@router.post("/update/cancel")
+def cancel_system_update(current_user: User = Depends(check_admin)):
     import os
+    import signal
+    import time
     from pathlib import Path
 
     project_root = Path(__file__).resolve().parents[3]
     lock_file = project_root / "update.lock"
     log_file = project_root / "update.log"
 
-    if not log_file.exists():
+    if not lock_file.exists() and not log_file.exists():
         project_root = Path(__file__).resolve().parents[2]
         lock_file = project_root / "update.lock"
         log_file = project_root / "update.log"
 
-    is_updating = lock_file.exists()
+    killed_pid = None
+    if lock_file.is_dir():
+        pid_file = lock_file / "pid"
+        if pid_file.exists():
+            try:
+                killed_pid = int(pid_file.read_text(encoding="utf-8").strip())
+                os.kill(killed_pid, signal.SIGTERM)
+                time.sleep(1)
+                if process_is_running(killed_pid):
+                    os.kill(killed_pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+            except Exception:
+                pass
+        shutil.rmtree(lock_file, ignore_errors=True)
+    elif lock_file.exists():
+        try:
+            lock_file.unlink()
+        except OSError:
+            pass
+
+    try:
+        with log_file.open("a", encoding="utf-8", errors="replace") as f:
+            f.write("\n=========================================\n")
+            f.write(f"HUY CAP NHAT BI KET - {datetime.now(timezone.utc).isoformat()}\n")
+            if killed_pid:
+                f.write(f"Da gui tin hieu dung tien trinh update PID {killed_pid}.\n")
+            f.write("Da xoa update.lock. Co the bam cap nhat lai tu admin web.\n")
+            f.write("=========================================\n")
+    except Exception:
+        pass
+
+    return {
+        "success": True,
+        "message": "Da huy tien trinh cap nhat bi ket va xoa khoa update.",
+        "killed_pid": killed_pid,
+    }
+
+
+@router.get("/update/status")
+def get_system_update_status(current_user: User = Depends(check_admin)):
+    import json
+    import os
+    import urllib.request
+    from pathlib import Path
+
+    project_root = Path(__file__).resolve().parents[3]
+    lock_file = project_root / "update.lock"
+    log_file = project_root / "update.log"
+    version_file = project_root / "version.json"
+
+    if not log_file.exists():
+        project_root = Path(__file__).resolve().parents[2]
+        lock_file = project_root / "update.lock"
+        log_file = project_root / "update.log"
+        version_file = project_root / "version.json"
+
+    is_updating = update_lock_is_active(lock_file)
     
     logs = ""
     if log_file.exists():
+        logs = read_log_tail(log_file)
+
+    current_version = None
+    latest_version = None
+    version_check_error = None
+    try:
+        if version_file.exists():
+            with version_file.open("r", encoding="utf-8") as f:
+                local_data = json.load(f)
+            current_version = local_data.get("version")
+            update_url = local_data.get("update_url")
+            if update_url:
+                remote_version_url = f"{update_url.rstrip('/')}/version.json"
+                req = urllib.request.Request(
+                    remote_version_url,
+                    headers={'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'}
+                )
+                with urllib.request.urlopen(req, timeout=5) as response:
+                    remote_data = json.loads(response.read().decode("utf-8"))
+                latest_version = remote_data.get("version")
+    except Exception as e:
+        version_check_error = str(e)
+
+    def parse_version(v_str):
         try:
-            with open(log_file, "r", encoding="utf-8", errors="replace") as f:
-                logs = f.read()
+            return [int(x) for x in str(v_str).strip().split(".")]
         except Exception:
-            logs = "Lỗi khi đọc file log."
+            return [0, 0, 0]
 
     # Kiểm tra xem update đã kết thúc và kết quả thế nào
     update_success = False
@@ -1007,12 +1217,29 @@ def get_system_update_status(current_user: User = Depends(check_admin)):
             update_success = True
         elif "CẬP NHẬT THẤT BẠI" in logs:
             update_failed = True
+        upper_logs = logs.upper()
+        if "CAP NHAT HOAN TAT THANH CONG" in upper_logs:
+            update_success = True
+        elif "CAP NHAT THAT BAI" in upper_logs or "LOI:" in upper_logs:
+            update_failed = True
+
+    if (
+        not is_updating
+        and not update_failed
+        and current_version
+        and latest_version
+        and parse_version(current_version) >= parse_version(latest_version)
+    ):
+        update_success = True
 
     return {
         "success": True,
         "is_updating": is_updating,
         "update_success": update_success,
         "update_failed": update_failed,
+        "current_version": current_version,
+        "latest_version": latest_version,
+        "version_check_error": version_check_error,
         "logs": logs
     }
 

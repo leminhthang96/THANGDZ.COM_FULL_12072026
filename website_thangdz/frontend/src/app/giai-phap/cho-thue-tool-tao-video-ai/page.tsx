@@ -211,12 +211,12 @@ export default function AIPlaygroundTool() {
   // Features
   const features = [
     {
-      icon: <Sparkles className="w-6 h-6 text-cyan-400" />,
+      icon: <Sparkles className="w-6 h-6 text-blue-500" />,
       title: "Tạo Video Từ Prompt/Kịch Bản",
       desc: "Chỉ cần nhập ý tưởng hoặc kịch bản chữ, AI sẽ tự động phân tích và tạo phân cảnh video tương ứng."
     },
     {
-      icon: <Layers className="w-6 h-6 text-purple-400" />,
+      icon: <Layers className="w-6 h-6 text-indigo-500" />,
       title: "Định Dạng Đa Nền Tảng",
       desc: "Tối ưu hóa tỷ lệ khung hình 9:16 cho TikTok/Shorts/Reels hoặc 16:9 cho YouTube/Facebook chỉ trong 1 cú click."
     },
@@ -244,12 +244,12 @@ export default function AIPlaygroundTool() {
 
   // Benefits
   const benefits = [
-    { icon: <CheckCircle2 className="w-5 h-5 text-cyan-400" />, text: "Tài khoản hoặc quyền truy cập tool tạo video AI chất lượng cao theo gói thuê." },
-    { icon: <CheckCircle2 className="w-5 h-5 text-cyan-400" />, text: "Tài liệu hướng dẫn sử dụng chi tiết bằng video và hình ảnh." },
-    { icon: <CheckCircle2 className="w-5 h-5 text-cyan-400" />, text: "Hỗ trợ cài đặt thông số ban đầu tối ưu cho thiết bị." },
-    { icon: <CheckCircle2 className="w-5 h-5 text-cyan-400" />, text: "Hỗ trợ làm mẫu video đầu tiên để bạn hiểu quy trình." },
-    { icon: <CheckCircle2 className="w-5 h-5 text-cyan-400" />, text: "Tư vấn cách viết prompt và biên tập kịch bản chuẩn SEO/Viral." },
-    { icon: <CheckCircle2 className="w-5 h-5 text-cyan-400" />, text: "Hỗ trợ kỹ thuật 24/7 trực tiếp qua Zalo/Telegram trong suốt thời hạn thuê." },
+    { icon: <CheckCircle2 className="w-5 h-5 text-blue-500" />, text: "Tài khoản hoặc quyền truy cập tool tạo video AI chất lượng cao theo gói thuê." },
+    { icon: <CheckCircle2 className="w-5 h-5 text-blue-500" />, text: "Tài liệu hướng dẫn sử dụng chi tiết bằng video và hình ảnh." },
+    { icon: <CheckCircle2 className="w-5 h-5 text-blue-500" />, text: "Hỗ trợ cài đặt thông số ban đầu tối ưu cho thiết bị." },
+    { icon: <CheckCircle2 className="w-5 h-5 text-blue-500" />, text: "Hỗ trợ làm mẫu video đầu tiên để bạn hiểu quy trình." },
+    { icon: <CheckCircle2 className="w-5 h-5 text-blue-500" />, text: "Tư vấn cách viết prompt và biên tập kịch bản chuẩn SEO/Viral." },
+    { icon: <CheckCircle2 className="w-5 h-5 text-blue-500" />, text: "Hỗ trợ kỹ thuật 24/7 trực tiếp qua Zalo/Telegram trong suốt thời hạn thuê." },
   ];
 
   // Stats
@@ -301,7 +301,7 @@ export default function AIPlaygroundTool() {
 
       {/* Back link */}
       <div>
-        <Link href="/giai-phap" className="inline-flex items-center gap-1.5 text-sm text-slate-400 hover:text-cyan-400 transition-colors">
+        <Link href="/giai-phap" className="inline-flex items-center gap-1.5 text-sm text-slate-400 hover:text-blue-500 transition-colors">
           <ArrowLeft className="w-4 h-4" />
           <span>Quay lại danh sách giải pháp</span>
         </Link>
@@ -316,19 +316,19 @@ export default function AIPlaygroundTool() {
         className={`flex flex-col lg:flex-row items-center justify-between gap-12 relative transition-all duration-1000 ${visibleSections.has('hero') ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
       >
         {/* Glow backgrounds */}
-        <div className="absolute top-0 left-1/4 w-96 h-96 bg-cyan-500/10 rounded-full blur-[120px] -z-10"></div>
-        <div className="absolute bottom-0 right-1/4 w-72 h-72 bg-purple-500/10 rounded-full blur-[100px] -z-10"></div>
+        <div className="absolute top-0 left-1/4 w-96 h-96 bg-blue-600/10 rounded-full blur-[120px] -z-10"></div>
+        <div className="absolute bottom-0 right-1/4 w-72 h-72 bg-indigo-50 rounded-full blur-[100px] -z-10"></div>
 
         {/* Left: Text content */}
         <div className="flex-1 flex flex-col items-start gap-6">
           {/* Badge */}
-          <div className="inline-flex items-center gap-2 px-4 py-2 bg-cyan-500/10 border border-cyan-500/20 rounded-full text-xs text-cyan-300 font-semibold uppercase tracking-wider">
-            <Cpu className="w-4 h-4 text-cyan-400" />
+          <div className="inline-flex items-center gap-2 px-4 py-2 bg-blue-600/10 border border-blue-200 rounded-full text-xs text-blue-600 font-semibold uppercase tracking-wider">
+            <Cpu className="w-4 h-4 text-blue-500" />
             <span>Giải Pháp Content Marketing AI Tốc Độ Cao</span>
           </div>
 
           {/* Headline */}
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white leading-[1.1] tracking-tight">
+          <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-slate-900 leading-[1.1] tracking-tight">
             Tạo Video AI
             <br />
             <span className="text-gradient">Trong 5 Phút</span>
@@ -337,7 +337,7 @@ export default function AIPlaygroundTool() {
           </h1>
 
           {/* Subheadline */}
-          <p className="text-slate-300 text-base md:text-lg leading-relaxed max-w-2xl">
+          <p className="text-slate-600 text-base md:text-lg leading-relaxed max-w-2xl">
             Không cần máy tính cấu hình cao, không cần học Premiere. Chỉ cần ý tưởng hoặc kịch bản chữ, AI sẽ tự tạo video ngắn, lồng tiếng và phụ đề — sẵn sàng tải lên TikTok, YouTube Shorts, Facebook Reels ngay lập tức.
           </p>
 
@@ -371,21 +371,21 @@ export default function AIPlaygroundTool() {
           </div>
 
           {/* Quick stats */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-8 border-t border-white/5 pt-8 w-full">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-8 border-t border-slate-100 pt-8 w-full">
             <div className="flex flex-col gap-1">
-              <div className="text-2xl font-bold text-white">1080p</div>
+              <div className="text-2xl font-bold text-slate-900">1080p</div>
               <div className="text-xs text-slate-500">Độ phân giải cao</div>
             </div>
             <div className="flex flex-col gap-1">
-              <div className="text-2xl font-bold text-cyan-400">1 Click</div>
+              <div className="text-2xl font-bold text-blue-500">1 Click</div>
               <div className="text-xs text-slate-500">Tạo video nhanh</div>
             </div>
             <div className="flex flex-col gap-1">
-              <div className="text-2xl font-bold text-white">24/7</div>
+              <div className="text-2xl font-bold text-slate-900">24/7</div>
               <div className="text-xs text-slate-500">Hỗ trợ kỹ thuật</div>
             </div>
             <div className="flex flex-col gap-1">
-              <div className="text-2xl font-bold text-purple-400">90%</div>
+              <div className="text-2xl font-bold text-indigo-500">90%</div>
               <div className="text-xs text-slate-500">Giảm chi phí</div>
             </div>
           </div>
@@ -401,13 +401,13 @@ export default function AIPlaygroundTool() {
                 alt="Le Minh Thang (ThangDz)"
                 className="w-full h-auto object-cover rounded-xl transition-transform duration-700 group-hover:scale-[1.02]"
               />
-              <div className="absolute bottom-6 left-6 right-6 glass-panel p-4 border-white/10 backdrop-blur-md rounded-xl flex items-center gap-3">
-                <div className="p-2.5 bg-cyan-500/20 rounded-lg">
-                  <UserCheck className="w-5 h-5 text-cyan-400" />
+              <div className="absolute bottom-6 left-6 right-6 glass-panel p-4 border-slate-200 backdrop-blur-md rounded-xl flex items-center gap-3">
+                <div className="p-2.5 bg-blue-600/20 rounded-lg">
+                  <UserCheck className="w-5 h-5 text-blue-500" />
                 </div>
                 <div>
-                  <h4 className="text-white font-bold text-xs uppercase tracking-wider">Đồng hành bởi</h4>
-                  <p className="text-white font-extrabold text-sm mt-0.5">Le Minh Thang (ThangDz.Com)</p>
+                  <h4 className="text-slate-900 font-bold text-xs uppercase tracking-wider">Đồng hành bởi</h4>
+                  <p className="text-slate-900 font-extrabold text-sm mt-0.5">Le Minh Thang (ThangDz.Com)</p>
                 </div>
               </div>
             </div>
@@ -425,7 +425,7 @@ export default function AIPlaygroundTool() {
       >
         <div className="text-center max-w-2xl mx-auto flex flex-col gap-3">
           <span className="text-xs text-rose-400 font-bold uppercase tracking-widest">Vấn đề thực tế</span>
-          <h2 className="text-2xl md:text-4xl font-extrabold text-white">
+          <h2 className="text-2xl md:text-4xl font-extrabold text-slate-900">
             Bạn Có Đang Gặp Những Điều Này?
           </h2>
           <p className="text-slate-400 text-sm leading-relaxed">
@@ -438,7 +438,7 @@ export default function AIPlaygroundTool() {
             <div key={idx} className="glass-panel p-6 flex gap-5 hover:border-rose-500/20 transition-all duration-300">
               <div className="text-3xl shrink-0">{pain.emoji}</div>
               <div className="flex flex-col gap-2">
-                <h3 className="text-white font-bold text-lg">{pain.title}</h3>
+                <h3 className="text-slate-900 font-bold text-lg">{pain.title}</h3>
                 <p className="text-slate-400 text-sm leading-relaxed">{pain.desc}</p>
               </div>
             </div>
@@ -457,23 +457,23 @@ export default function AIPlaygroundTool() {
         {/* Visual: Code terminal */}
         <div className="flex-1 w-full">
           <div className="glass-panel overflow-hidden max-w-lg">
-            <div className="flex items-center gap-2 px-4 py-3 bg-white/[0.03] border-b border-white/5">
+            <div className="flex items-center gap-2 px-4 py-3 bg-white border-b border-slate-100">
               <span className="w-3 h-3 rounded-full bg-rose-500"></span>
               <span className="w-3 h-3 rounded-full bg-amber-500"></span>
               <span className="w-3 h-3 rounded-full bg-emerald-500"></span>
               <span className="text-[10px] text-slate-500 font-mono ml-2">ai_video_engine.ts</span>
             </div>
             <div className="p-6 font-mono text-xs leading-relaxed flex flex-col gap-3">
-              <p className="text-cyan-400">// Bước 1: Nhập kịch bản</p>
+              <p className="text-blue-500">// Bước 1: Nhập kịch bản</p>
               <p className="text-slate-500">prompt = <span className="text-amber-300">"Video giới thiệu sản phẩm 30s, phong cách cinematic..."</span></p>
-              <p className="text-cyan-400">// Bước 2: Chọn giọng đọc</p>
+              <p className="text-blue-500">// Bước 2: Chọn giọng đọc</p>
               <p className="text-slate-500">voice = generate_voice(prompt, id=<span className="text-emerald-400">"vi_female_warm"</span>)</p>
-              <p className="text-cyan-400">// Bước 3: AI tạo video</p>
-              <p className="text-slate-500">video = render(prompt, voice, style=<span className="text-purple-400">"cinematic"</span>)</p>
-              <p className="text-cyan-400">// Bước 4: Xuất 1080p</p>
+              <p className="text-blue-500">// Bước 3: AI tạo video</p>
+              <p className="text-slate-500">video = render(prompt, voice, style=<span className="text-indigo-500">"cinematic"</span>)</p>
+              <p className="text-blue-500">// Bước 4: Xuất 1080p</p>
               <p className="text-emerald-400">export("product_promo_1080p.mp4")</p>
-              <p className="text-white mt-2 flex items-center gap-2">
-                <span className="text-emerald-400">&#10003;</span> Hoàn tất! Video sẵn sàng trong <span className="text-cyan-400 font-bold">4 phút 32 giây</span>
+              <p className="text-slate-900 mt-2 flex items-center gap-2">
+                <span className="text-emerald-400">&#10003;</span> Hoàn tất! Video sẵn sàng trong <span className="text-blue-500 font-bold">4 phút 32 giây</span>
               </p>
             </div>
           </div>
@@ -485,26 +485,26 @@ export default function AIPlaygroundTool() {
             <Sparkles className="w-4 h-4 text-emerald-400" />
             <span>Giải Pháp</span>
           </div>
-          <h2 className="text-2xl md:text-4xl font-extrabold text-white leading-tight">
+          <h2 className="text-2xl md:text-4xl font-extrabold text-slate-900 leading-tight">
             Một Công Cụ — Giải Quyết Tất Cả
           </h2>
-          <p className="text-slate-300 text-sm leading-relaxed">
+          <p className="text-slate-600 text-sm leading-relaxed">
             Thay vì phải thuê nhiều người, mua nhiều công cụ, học nhiều kỹ năng — chỉ cần một gói thuê tool AI là bạn có ngay hệ thống tạo video tự động từ đầu vào đến đầu ra.
           </p>
           <div className="flex flex-col gap-3">
-            <div className="flex items-start gap-3 text-sm text-slate-300">
+            <div className="flex items-start gap-3 text-sm text-slate-600">
               <Check className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
               <span>Không cần biết kỹ thuật dựng phim hay chỉnh ảnh</span>
             </div>
-            <div className="flex items-start gap-3 text-sm text-slate-300">
+            <div className="flex items-start gap-3 text-sm text-slate-600">
               <Check className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
               <span>Không cần máy tính cấu hình cao, render trên đám mây</span>
             </div>
-            <div className="flex items-start gap-3 text-sm text-slate-300">
+            <div className="flex items-start gap-3 text-sm text-slate-600">
               <Check className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
               <span>Từ kịch bản đến video hoàn chỉnh chỉ trong vài phút</span>
             </div>
-            <div className="flex items-start gap-3 text-sm text-slate-300">
+            <div className="flex items-start gap-3 text-sm text-slate-600">
               <Check className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
               <span>Hỗ trợ 24/7, hướng dẫn chi tiết từ A đến Z</span>
             </div>
@@ -525,8 +525,8 @@ export default function AIPlaygroundTool() {
         className={`flex flex-col gap-10 transition-all duration-1000 delay-100 ${visibleSections.has('audience') ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
       >
         <div className="text-center max-w-2xl mx-auto flex flex-col gap-3">
-          <span className="text-xs text-cyan-400 font-bold uppercase tracking-widest">Đối tượng</span>
-          <h2 className="text-2xl md:text-4xl font-extrabold text-white">
+          <span className="text-xs text-blue-500 font-bold uppercase tracking-widest">Đối tượng</span>
+          <h2 className="text-2xl md:text-4xl font-extrabold text-slate-900">
             Phù Hợp Cho Những Ai?
           </h2>
           <p className="text-slate-400 text-sm leading-relaxed">
@@ -537,10 +537,10 @@ export default function AIPlaygroundTool() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
           {targetCustomers.map((cust, idx) => (
             <div key={idx} className="glass-panel p-5 flex flex-col gap-4 hover:border-cyan-500/30 transition-all duration-300 text-center items-center">
-              <div className="p-3 bg-cyan-500/10 border border-cyan-500/20 w-12 h-12 rounded-xl flex items-center justify-center shrink-0 text-cyan-400">
+              <div className="p-3 bg-blue-600/10 border border-blue-200 w-12 h-12 rounded-xl flex items-center justify-center shrink-0 text-blue-500">
                 {cust.icon}
               </div>
-              <h3 className="text-white font-bold text-sm">{cust.title}</h3>
+              <h3 className="text-slate-900 font-bold text-sm">{cust.title}</h3>
               <p className="text-slate-400 text-xs leading-relaxed">{cust.desc}</p>
             </div>
           ))}
@@ -556,8 +556,8 @@ export default function AIPlaygroundTool() {
         className={`flex flex-col gap-12 transition-all duration-1000 delay-100 ${visibleSections.has('features') ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
       >
         <div className="text-center max-w-2xl mx-auto flex flex-col gap-3">
-          <span className="text-xs text-purple-400 font-bold uppercase tracking-widest">Tính năng</span>
-          <h2 className="text-2xl md:text-4xl font-extrabold text-white">
+          <span className="text-xs text-indigo-500 font-bold uppercase tracking-widest">Tính năng</span>
+          <h2 className="text-2xl md:text-4xl font-extrabold text-slate-900">
             6 Tính Năng Đột Phá Của Tool
           </h2>
           <p className="text-slate-400 text-sm leading-relaxed">
@@ -568,11 +568,11 @@ export default function AIPlaygroundTool() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {features.map((feat, idx) => (
             <div key={idx} className="glass-panel p-6 flex flex-col gap-4 relative overflow-hidden group hover:border-cyan-500/30 transition-all">
-              <div className="absolute top-0 right-0 w-24 h-24 bg-cyan-500/5 rounded-full blur-2xl group-hover:bg-cyan-500/10 transition-all"></div>
-              <div className="p-3 bg-white/5 border border-white/5 w-11 h-11 rounded-lg flex items-center justify-center shrink-0">
+              <div className="absolute top-0 right-0 w-24 h-24 bg-blue-600/5 rounded-full blur-2xl group-hover:bg-blue-600/10 transition-all"></div>
+              <div className="p-3 bg-slate-50 border border-slate-100 w-11 h-11 rounded-lg flex items-center justify-center shrink-0">
                 {feat.icon}
               </div>
-              <h3 className="text-white font-bold text-base">{feat.title}</h3>
+              <h3 className="text-slate-900 font-bold text-base">{feat.title}</h3>
               <p className="text-slate-400 text-xs leading-relaxed">{feat.desc}</p>
             </div>
           ))}
@@ -589,11 +589,11 @@ export default function AIPlaygroundTool() {
       >
         {/* Text */}
         <div className="flex-1 flex flex-col gap-6">
-          <div className="inline-flex items-center gap-2 px-4 py-2 bg-purple-500/10 border border-purple-500/20 rounded-full text-xs text-purple-300 font-semibold uppercase tracking-wider w-fit">
-            <Heart className="w-4 h-4 text-purple-400" />
+          <div className="inline-flex items-center gap-2 px-4 py-2 bg-indigo-50 border border-indigo-100 rounded-full text-xs text-indigo-600 font-semibold uppercase tracking-wider w-fit">
+            <Heart className="w-4 h-4 text-indigo-500" />
             <span>Quyền lợi khách hàng</span>
           </div>
-          <h2 className="text-2xl md:text-4xl font-extrabold text-white leading-tight">
+          <h2 className="text-2xl md:text-4xl font-extrabold text-slate-900 leading-tight">
             Bạn Sẽ Nhận Được Gì Khi Thuê?
           </h2>
           <p className="text-slate-400 text-sm leading-relaxed">
@@ -601,7 +601,7 @@ export default function AIPlaygroundTool() {
           </p>
           <div className="flex flex-col gap-3">
             {benefits.map((b, i) => (
-              <div key={i} className="flex items-start gap-3 text-sm text-slate-300 leading-relaxed">
+              <div key={i} className="flex items-start gap-3 text-sm text-slate-600 leading-relaxed">
                 {b.icon}
                 <span>{b.text}</span>
               </div>
@@ -616,11 +616,11 @@ export default function AIPlaygroundTool() {
         {/* Stats cards */}
         <div className="flex-1 w-full grid grid-cols-2 gap-5">
           {stats.map((stat, idx) => (
-            <div key={idx} className="glass-panel p-6 flex flex-col gap-3 hover:border-cyan-500/20 transition-all text-center items-center">
-              <div className="p-3 bg-cyan-500/10 rounded-xl text-cyan-400">
+            <div key={idx} className="glass-panel p-6 flex flex-col gap-3 hover:border-blue-200 transition-all text-center items-center">
+              <div className="p-3 bg-blue-600/10 rounded-xl text-blue-500">
                 {stat.icon}
               </div>
-              <div className="text-2xl font-extrabold text-white">{stat.value}</div>
+              <div className="text-2xl font-extrabold text-slate-900">{stat.value}</div>
               <div className="text-xs text-slate-500 uppercase tracking-wider">{stat.label}</div>
             </div>
           ))}
@@ -637,7 +637,7 @@ export default function AIPlaygroundTool() {
       >
         <div className="text-center max-w-2xl mx-auto flex flex-col gap-3">
           <span className="text-xs text-amber-400 font-bold uppercase tracking-widest">Biểu hiện xã hội</span>
-          <h2 className="text-2xl md:text-4xl font-extrabold text-white">
+          <h2 className="text-2xl md:text-4xl font-extrabold text-slate-900">
             Khách Hàng Nói Gì Về Tool
           </h2>
           <p className="text-slate-400 text-sm leading-relaxed">
@@ -647,19 +647,19 @@ export default function AIPlaygroundTool() {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {testimonials.map((t, idx) => (
-            <div key={idx} className="glass-panel p-6 flex flex-col gap-4 hover:border-cyan-500/20 transition-all">
+            <div key={idx} className="glass-panel p-6 flex flex-col gap-4 hover:border-blue-200 transition-all">
               <div className="flex gap-1">
                 {Array.from({ length: t.rating }).map((_, i) => (
                   <Star key={i} className="w-4 h-4 text-amber-400 fill-amber-400" />
                 ))}
               </div>
-              <p className="text-slate-300 text-sm leading-relaxed italic">"{t.content}"</p>
-              <div className="flex items-center gap-3 mt-auto pt-4 border-t border-white/5">
-                <div className="w-10 h-10 rounded-full bg-cyan-500/20 border border-cyan-500/30 flex items-center justify-center text-cyan-400 font-bold text-xs">
+              <p className="text-slate-600 text-sm leading-relaxed italic">"{t.content}"</p>
+              <div className="flex items-center gap-3 mt-auto pt-4 border-t border-slate-100">
+                <div className="w-10 h-10 rounded-full bg-blue-600/20 border border-cyan-500/30 flex items-center justify-center text-blue-500 font-bold text-xs">
                   {t.avatar}
                 </div>
                 <div>
-                  <h4 className="text-white font-bold text-sm">{t.name}</h4>
+                  <h4 className="text-slate-900 font-bold text-sm">{t.name}</h4>
                   <p className="text-slate-500 text-xs">{t.role}</p>
                 </div>
               </div>
@@ -677,8 +677,8 @@ export default function AIPlaygroundTool() {
         className={`flex flex-col gap-10 transition-all duration-1000 delay-100 ${visibleSections.has('workflow') ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
       >
         <div className="text-center max-w-2xl mx-auto flex flex-col gap-3">
-          <span className="text-xs text-cyan-400 font-bold uppercase tracking-widest">Quy trình</span>
-          <h2 className="text-2xl md:text-4xl font-extrabold text-white">
+          <span className="text-xs text-blue-500 font-bold uppercase tracking-widest">Quy trình</span>
+          <h2 className="text-2xl md:text-4xl font-extrabold text-slate-900">
             7 Bước Để Sở Hữu Tool Ngay Hôm Nay
           </h2>
           <p className="text-slate-400 text-sm leading-relaxed">
@@ -692,11 +692,11 @@ export default function AIPlaygroundTool() {
 
           <div className="grid grid-cols-1 lg:grid-cols-7 gap-5">
             {workflowSteps.map((step, idx) => (
-              <div key={idx} className="glass-panel p-5 flex flex-col items-center text-center gap-3 relative hover:border-cyan-500/20 transition-all">
-                <div className="w-10 h-10 rounded-full bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 font-extrabold text-sm shrink-0 z-10">
+              <div key={idx} className="glass-panel p-5 flex flex-col items-center text-center gap-3 relative hover:border-blue-200 transition-all">
+                <div className="w-10 h-10 rounded-full bg-blue-600/10 border border-cyan-500/30 flex items-center justify-center text-blue-500 font-extrabold text-sm shrink-0 z-10">
                   {step.step}
                 </div>
-                <h4 className="text-white font-bold text-sm mt-1">{step.title}</h4>
+                <h4 className="text-slate-900 font-bold text-sm mt-1">{step.title}</h4>
                 <p className="text-slate-400 text-[11px] leading-relaxed">{step.desc}</p>
               </div>
             ))}
@@ -713,8 +713,8 @@ export default function AIPlaygroundTool() {
         className={`flex flex-col items-center gap-10 transition-all duration-1000 delay-100 ${visibleSections.has('pricing') ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
       >
         <div className="text-center max-w-2xl mx-auto flex flex-col gap-3">
-          <span className="text-xs text-cyan-400 font-bold uppercase tracking-widest">Bảng giá</span>
-          <h2 className="text-2xl md:text-4xl font-extrabold text-white">
+          <span className="text-xs text-blue-500 font-bold uppercase tracking-widest">Bảng giá</span>
+          <h2 className="text-2xl md:text-4xl font-extrabold text-slate-900">
             Chi Phí Thuê Tool
           </h2>
           <p className="text-slate-400 text-sm leading-relaxed">
@@ -725,7 +725,7 @@ export default function AIPlaygroundTool() {
         <div className="w-full max-w-md">
           <div className="glass-panel border-cyan-500/30 p-8 flex flex-col gap-6 relative overflow-hidden">
             {/* Hot badge */}
-            <div className="absolute top-4 right-4 bg-cyan-500/20 border border-cyan-500/30 text-cyan-300 text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider flex items-center gap-1">
+            <div className="absolute top-4 right-4 bg-blue-600/20 border border-cyan-500/30 text-blue-600 text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider flex items-center gap-1">
               <Zap className="w-3 h-3" />
               Khuyên dùng
             </div>
@@ -738,23 +738,23 @@ export default function AIPlaygroundTool() {
 
             <div className="flex flex-col gap-2">
               <span className="text-xs text-slate-500 uppercase tracking-widest font-semibold">Gói thuê trọn bộ</span>
-              <h3 className="text-2xl font-bold text-white">Thuê Tool Tạo Video AI</h3>
+              <h3 className="text-2xl font-bold text-slate-900">Thuê Tool Tạo Video AI</h3>
               <div className="flex items-baseline gap-1 mt-2">
-                <span className="text-5xl font-extrabold text-white">
+                <span className="text-5xl font-extrabold text-slate-900">
                   {service ? formatPrice(service.price) : '1.200.000 đ'}
                 </span>
                 <span className="text-xs text-slate-500">/ gói tháng</span>
               </div>
             </div>
 
-            <div className="border-t border-white/5 pt-6 flex flex-col gap-3 text-sm text-slate-400">
+            <div className="border-t border-slate-100 pt-6 flex flex-col gap-3 text-sm text-slate-400">
               <div className="flex justify-between items-center">
                 <span className="flex items-center gap-2"><Clock className="w-4 h-4 text-slate-500" /> Thời hạn sử dụng:</span>
-                <span className="text-white font-semibold">30 ngày kể từ kích hoạt</span>
+                <span className="text-slate-900 font-semibold">30 ngày kể từ kích hoạt</span>
               </div>
               <div className="flex justify-between items-center">
                 <span className="flex items-center gap-2"><Film className="w-4 h-4 text-slate-500" /> Số lượng video:</span>
-                <span className="text-white font-semibold">Không giới hạn xuất file</span>
+                <span className="text-slate-900 font-semibold">Không giới hạn xuất file</span>
               </div>
               <div className="flex justify-between items-center">
                 <span className="flex items-center gap-2"><Settings className="w-4 h-4 text-slate-500" /> Hỗ trợ cài đặt:</span>
@@ -762,11 +762,11 @@ export default function AIPlaygroundTool() {
               </div>
               <div className="flex justify-between items-center">
                 <span className="flex items-center gap-2"><Sparkles className="w-4 h-4 text-slate-500" /> Cập nhật tính năng:</span>
-                <span className="text-cyan-300 font-semibold">Tự động & Miễn phí</span>
+                <span className="text-blue-600 font-semibold">Tự động & Miễn phí</span>
               </div>
               <div className="flex justify-between items-center">
                 <span className="flex items-center gap-2"><Headphones className="w-4 h-4 text-slate-500" /> Hỗ trợ kỹ thuật:</span>
-                <span className="text-purple-300 font-semibold">24/7 Zalo/Telegram</span>
+                <span className="text-indigo-600 font-semibold">24/7 Zalo/Telegram</span>
               </div>
             </div>
 
@@ -812,8 +812,8 @@ export default function AIPlaygroundTool() {
         className={`flex flex-col gap-10 transition-all duration-1000 delay-100 ${visibleSections.has('download') ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
       >
         <div className="text-center max-w-2xl mx-auto flex flex-col gap-3">
-          <span className="text-xs text-cyan-400 font-bold uppercase tracking-widest">Tải về máy</span>
-          <h2 className="text-2xl md:text-4xl font-extrabold text-white">
+          <span className="text-xs text-blue-500 font-bold uppercase tracking-widest">Tải về máy</span>
+          <h2 className="text-2xl md:text-4xl font-extrabold text-slate-900">
             Tải Tool Về Máy & Kích Hoạt Bằng License Key
           </h2>
           <p className="text-slate-400 text-sm leading-relaxed">
@@ -823,13 +823,13 @@ export default function AIPlaygroundTool() {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           {/* Left: Download tool */}
-          <div className="glass-panel p-8 flex flex-col gap-6 border-cyan-500/20">
+          <div className="glass-panel p-8 flex flex-col gap-6 border-blue-200">
             <div className="flex items-start gap-4">
-              <div className="p-4 bg-cyan-500/10 border border-cyan-500/20 rounded-2xl shrink-0">
-                <Download className="w-8 h-8 text-cyan-400" />
+              <div className="p-4 bg-blue-600/10 border border-blue-200 rounded-2xl shrink-0">
+                <Download className="w-8 h-8 text-blue-500" />
               </div>
               <div className="flex flex-col gap-1">
-                <h3 className="text-white font-bold text-lg">Tải File ZIP Về Máy</h3>
+                <h3 className="text-slate-900 font-bold text-lg">Tải File ZIP Về Máy</h3>
                 <p className="text-slate-400 text-xs leading-relaxed">
                   File ZIP chứa tool tạo video AI. Giải nén và chạy ngay trên máy tính, không cần internet.
                 </p>
@@ -838,7 +838,7 @@ export default function AIPlaygroundTool() {
 
             {/* Requirements */}
             <div className="flex flex-col gap-3">
-              <h4 className="text-white font-semibold text-sm flex items-center gap-2">
+              <h4 className="text-slate-900 font-semibold text-sm flex items-center gap-2">
                 <Settings className="w-4 h-4 text-slate-500" />
                 Yêu cầu hệ thống
               </h4>
@@ -851,10 +851,10 @@ export default function AIPlaygroundTool() {
                   { label: 'OS', value: 'Windows 10/11 (64-bit)' },
                   { label: 'Internet', value: 'Chỉ cần khi kích hoạt' },
                 ].map((req) => (
-                  <div key={req.label} className="flex items-center gap-2 text-xs text-slate-300">
+                  <div key={req.label} className="flex items-center gap-2 text-xs text-slate-600">
                     <Check className="w-3 h-3 text-emerald-400 shrink-0" />
                     <span className="text-slate-500">{req.label}:</span>
-                    <span className="text-slate-300">{req.value}</span>
+                    <span className="text-slate-600">{req.value}</span>
                   </div>
                 ))}
               </div>
@@ -862,7 +862,7 @@ export default function AIPlaygroundTool() {
 
             {/* What's inside */}
             <div className="flex flex-col gap-3">
-              <h4 className="text-white font-semibold text-sm flex items-center gap-2">
+              <h4 className="text-slate-900 font-semibold text-sm flex items-center gap-2">
                 <Package className="w-4 h-4 text-slate-500" />
                 Nội dung file tải về
               </h4>
@@ -872,12 +872,12 @@ export default function AIPlaygroundTool() {
                   { file: 'Huong.dan.cai.dat.pdf', size: '~2 MB', desc: 'Tài liệu hướng dẫn chi tiết' },
                   { file: 'Thu.vien.media.zip', size: '~500 MB', desc: 'Kho hình ảnh, nhạc, hiệu ứng' },
                 ].map((f) => (
-                  <div key={f.file} className="flex items-center justify-between p-3 bg-white/[0.02] rounded-xl border border-white/5">
+                  <div key={f.file} className="flex items-center justify-between p-3 bg-white/[0.02] rounded-xl border border-slate-100">
                     <div className="flex flex-col gap-0.5">
-                      <span className="text-slate-200 text-xs font-mono font-semibold">{f.file}</span>
+                      <span className="text-slate-700 text-xs font-mono font-semibold">{f.file}</span>
                       <span className="text-slate-500 text-[10px]">{f.desc}</span>
                     </div>
-                    <span className="text-cyan-400 text-[10px] font-mono shrink-0 ml-2">{f.size}</span>
+                    <span className="text-blue-500 text-[10px] font-mono shrink-0 ml-2">{f.size}</span>
                   </div>
                 ))}
               </div>
@@ -900,16 +900,16 @@ export default function AIPlaygroundTool() {
           {/* Right: License info */}
           <div className="flex flex-col gap-6">
             {/* License purchase card */}
-            <div className="glass-panel p-8 flex flex-col gap-6 border-purple-500/20 relative overflow-hidden">
+            <div className="glass-panel p-8 flex flex-col gap-6 border-indigo-100 relative overflow-hidden">
               {/* Background decoration */}
               <div className="absolute top-0 right-0 w-40 h-40 bg-purple-500/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
 
               <div className="flex items-start gap-4 relative">
-                <div className="p-4 bg-purple-500/10 border border-purple-500/20 rounded-2xl shrink-0">
-                  <Key className="w-8 h-8 text-purple-400" />
+                <div className="p-4 bg-indigo-50 border border-indigo-100 rounded-2xl shrink-0">
+                  <Key className="w-8 h-8 text-indigo-500" />
                 </div>
                 <div className="flex flex-col gap-1">
-                  <h3 className="text-white font-bold text-lg">Mua License Key</h3>
+                  <h3 className="text-slate-900 font-bold text-lg">Mua License Key</h3>
                   <p className="text-slate-400 text-xs leading-relaxed">
                     Sau khi tải file về, bạn cần mua License Key để kích hoạt tool. Key được kích hoạt theo máy, không giới hạn số video.
                   </p>
@@ -948,25 +948,25 @@ export default function AIPlaygroundTool() {
                     key={tier.days}
                     className={`p-4 rounded-xl border transition-all cursor-pointer ${
                       tier.popular
-                        ? 'border-cyan-500/50 bg-cyan-500/5'
-                        : 'border-white/5 bg-white/[0.02] hover:border-white/10'
+                        ? 'border-cyan-500/50 bg-blue-600/5'
+                        : 'border-slate-100 bg-white/[0.02] hover:border-slate-200'
                     }`}
                   >
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-3">
                         {tier.popular && (
-                          <div className="bg-cyan-500/20 border border-cyan-500/30 text-cyan-300 text-[9px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider shrink-0">
+                          <div className="bg-blue-600/20 border border-cyan-500/30 text-blue-600 text-[9px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider shrink-0">
                             Phổ biến nhất
                           </div>
                         )}
                         <div>
-                          <h4 className="text-white font-bold text-sm">{tier.label}</h4>
+                          <h4 className="text-slate-900 font-bold text-sm">{tier.label}</h4>
                           <p className="text-slate-500 text-[10px]">Sử dụng {tier.days} ngày, không giới hạn video</p>
                         </div>
                       </div>
                       <div className="flex flex-col items-end gap-0.5">
                         <span className="text-slate-500 text-[10px] line-through">{tier.original}</span>
-                        <span className="text-white font-extrabold text-sm">{tier.price}</span>
+                        <span className="text-slate-900 font-extrabold text-sm">{tier.price}</span>
                         <span className="text-emerald-400 text-[9px] font-bold">{tier.badge}</span>
                       </div>
                     </div>
@@ -994,8 +994,8 @@ export default function AIPlaygroundTool() {
 
             {/* How to activate */}
             <div className="glass-panel p-6 flex flex-col gap-4">
-              <h4 className="text-white font-bold text-sm flex items-center gap-2">
-                <HelpCircle className="w-4 h-4 text-cyan-400" />
+              <h4 className="text-slate-900 font-bold text-sm flex items-center gap-2">
+                <HelpCircle className="w-4 h-4 text-blue-500" />
                 Hướng dẫn kích hoạt
               </h4>
               <div className="flex flex-col gap-3">
@@ -1006,11 +1006,11 @@ export default function AIPlaygroundTool() {
                   { num: '4', title: 'Bắt đầu tạo video', desc: 'Đã kích hoạt thành công! Giờ tôi có thể tạo video không giới hạn.' },
                 ].map((step) => (
                   <div key={step.num} className="flex items-start gap-3">
-                    <div className="w-6 h-6 rounded-full bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 font-bold text-xs shrink-0 mt-0.5">
+                    <div className="w-6 h-6 rounded-full bg-blue-600/10 border border-cyan-500/30 flex items-center justify-center text-blue-500 font-bold text-xs shrink-0 mt-0.5">
                       {step.num}
                     </div>
                     <div>
-                      <h5 className="text-white font-semibold text-xs">{step.title}</h5>
+                      <h5 className="text-slate-900 font-semibold text-xs">{step.title}</h5>
                       <p className="text-slate-500 text-[11px] leading-relaxed mt-0.5">{step.desc}</p>
                     </div>
                   </div>
@@ -1032,12 +1032,12 @@ export default function AIPlaygroundTool() {
         <div className="max-w-5xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-0 glass-panel overflow-hidden">
             {/* Left: Info */}
-            <div className="lg:col-span-2 p-8 flex flex-col gap-6 bg-gradient-to-br from-cyan-500/5 to-purple-500/5 border-b lg:border-b-0 lg:border-r border-white/5">
-              <div className="inline-flex items-center gap-2 px-4 py-2 bg-cyan-500/10 border border-cyan-500/20 rounded-full text-xs text-cyan-300 font-semibold uppercase tracking-wider w-fit">
-                <Send className="w-4 h-4 text-cyan-400" />
+            <div className="lg:col-span-2 p-8 flex flex-col gap-6 bg-gradient-to-br from-cyan-500/5 to-purple-500/5 border-b lg:border-b-0 lg:border-r border-slate-100">
+              <div className="inline-flex items-center gap-2 px-4 py-2 bg-blue-600/10 border border-blue-200 rounded-full text-xs text-blue-600 font-semibold uppercase tracking-wider w-fit">
+                <Send className="w-4 h-4 text-blue-500" />
                 <span>Tư vấn & Đăng ký</span>
               </div>
-              <h2 className="text-2xl md:text-3xl font-extrabold text-white leading-tight">
+              <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900 leading-tight">
                 Đăng Ký Tư Vấn<br />
                 <span className="text-gradient">Miễn Phí Ngay</span>
               </h2>
@@ -1046,27 +1046,27 @@ export default function AIPlaygroundTool() {
               </p>
 
               <div className="flex flex-col gap-3 mt-2">
-                <div className="flex items-center gap-3 text-sm text-slate-300">
-                  <div className="p-2 bg-cyan-500/10 rounded-lg">
-                    <Check className="w-4 h-4 text-cyan-400" />
+                <div className="flex items-center gap-3 text-sm text-slate-600">
+                  <div className="p-2 bg-blue-600/10 rounded-lg">
+                    <Check className="w-4 h-4 text-blue-500" />
                   </div>
                   <span>Tư vấn miễn phí, không cám khoản</span>
                 </div>
-                <div className="flex items-center gap-3 text-sm text-slate-300">
-                  <div className="p-2 bg-cyan-500/10 rounded-lg">
-                    <Check className="w-4 h-4 text-cyan-400" />
+                <div className="flex items-center gap-3 text-sm text-slate-600">
+                  <div className="p-2 bg-blue-600/10 rounded-lg">
+                    <Check className="w-4 h-4 text-blue-500" />
                   </div>
                   <span>Hỗ trợ chọn gói phù hợp với nhu cầu</span>
                 </div>
-                <div className="flex items-center gap-3 text-sm text-slate-300">
-                  <div className="p-2 bg-cyan-500/10 rounded-lg">
-                    <Check className="w-4 h-4 text-cyan-400" />
+                <div className="flex items-center gap-3 text-sm text-slate-600">
+                  <div className="p-2 bg-blue-600/10 rounded-lg">
+                    <Check className="w-4 h-4 text-blue-500" />
                   </div>
                   <span>Hướng dẫn cài đặt & sử dụng chi tiết</span>
                 </div>
-                <div className="flex items-center gap-3 text-sm text-slate-300">
-                  <div className="p-2 bg-cyan-500/10 rounded-lg">
-                    <Check className="w-4 h-4 text-cyan-400" />
+                <div className="flex items-center gap-3 text-sm text-slate-600">
+                  <div className="p-2 bg-blue-600/10 rounded-lg">
+                    <Check className="w-4 h-4 text-blue-500" />
                   </div>
                   <span>Liên hệ trong vòng 30 phút</span>
                 </div>
@@ -1102,7 +1102,7 @@ export default function AIPlaygroundTool() {
                     href="https://t.me"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-2.5 bg-cyan-500/10 border border-cyan-500/30 rounded-xl text-cyan-300 hover:bg-cyan-500/20 transition-colors"
+                    className="p-2.5 bg-blue-600/10 border border-cyan-500/30 rounded-xl text-blue-600 hover:bg-blue-600/20 transition-colors"
                     title="Telegram"
                   >
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
@@ -1121,9 +1121,9 @@ export default function AIPlaygroundTool() {
                     <CheckCircle2 className="w-10 h-10 text-emerald-400" />
                   </div>
                   <div>
-                    <h3 className="text-white font-bold text-xl">Gửi yêu cầu thành công!</h3>
+                    <h3 className="text-slate-900 font-bold text-xl">Gửi yêu cầu thành công!</h3>
                     <p className="text-slate-400 text-sm mt-2 max-w-sm">
-                      Cảm ơn bạn đã đăng ký tư vấn. Chúng tôi sẽ liên hệ trong vòng <strong className="text-cyan-300">30 phút</strong> trong giờ hành chính.
+                      Cảm ơn bạn đã đăng ký tư vấn. Chúng tôi sẽ liên hệ trong vòng <strong className="text-blue-600">30 phút</strong> trong giờ hành chính.
                     </p>
                   </div>
                   <button
@@ -1135,7 +1135,7 @@ export default function AIPlaygroundTool() {
                 </div>
               ) : (
                 <form onSubmit={handleFormSubmit} className="flex flex-col gap-5">
-                  <h3 className="text-white font-bold text-lg">Thông tin của bạn</h3>
+                  <h3 className="text-slate-900 font-bold text-lg">Thông tin của bạn</h3>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {/* Họ tên */}

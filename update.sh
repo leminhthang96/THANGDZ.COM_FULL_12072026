@@ -6,20 +6,53 @@ cd "$PROJECT_DIR"
 
 LOCK_FILE="$PROJECT_DIR/update.lock"
 LOG_FILE="$PROJECT_DIR/update.log"
+BACKEND_DATABASE_URL="postgresql://postgresql:Thang123456@127.0.0.1:5432/thangdz_web"
 
-# Check if lock file exists
-if [ -f "$LOCK_FILE" ]; then
-    echo "Quá trình cập nhật đã đang chạy..."
+run_light() {
+    local cpu_count=1
+    local cpu_limit="${BUILD_CPU_CORES:-2}"
+    if command -v nproc >/dev/null 2>&1; then
+        cpu_count=$(nproc)
+    fi
+    if [ "$cpu_count" -gt 1 ] && command -v taskset >/dev/null 2>&1; then
+        if [ "$cpu_limit" -gt "$cpu_count" ]; then
+            cpu_limit="$cpu_count"
+        fi
+        local last_core=$((cpu_limit - 1))
+        if command -v ionice >/dev/null 2>&1; then
+            taskset -c "0-$last_core" ionice -c2 -n7 nice -n 10 "$@"
+        else
+            taskset -c "0-$last_core" nice -n 10 "$@"
+        fi
+    elif command -v ionice >/dev/null 2>&1; then
+        ionice -c2 -n7 nice -n 10 "$@"
+    else
+        nice -n 10 "$@"
+    fi
+}
+
+install_node_deps() {
+    run_light npm install --legacy-peer-deps --prefer-offline --no-audit 2>&1 || echo "CANH BAO: npm install failed, continuing..."
+}
+
+build_next() {
+    NEXT_TELEMETRY_DISABLED=1 NODE_OPTIONS="--max-old-space-size=1536" run_light npm run build 2>&1
+}
+
+# Atomic lock: prevents multiple admin clicks/API calls from starting several builds at once.
+if [ "${UPDATE_LOCK_HELD:-}" = "1" ] && [ -d "$LOCK_FILE" ]; then
+    echo "$$" > "$LOCK_FILE/pid" 2>/dev/null || true
+elif mkdir "$LOCK_FILE" 2>/dev/null; then
+    echo "$$" > "$LOCK_FILE/pid" 2>/dev/null || true
+else
+    echo "Qua trinh cap nhat da dang chay..."
     exit 1
 fi
-
-# Create lock file
-touch "$LOCK_FILE"
 
 # Cleanup function - always remove lock, write final status
 cleanup() {
     local exit_code=$?
-    rm -f "$LOCK_FILE"
+    rm -rf "$LOCK_FILE"
     if [ $exit_code -ne 0 ]; then
         echo "" >> "$LOG_FILE"
         echo "=========================================" >> "$LOG_FILE"
@@ -104,9 +137,30 @@ fi
 
 # 6. Cập nhật Backend
 echo "Cập nhật dependencies cho Backend..."
+ADMIN_ENV="$PROJECT_DIR/web_quantri_thangdz/.env.local"
+if [ ! -f "$ADMIN_ENV" ] || ! grep -q "^NEXT_PUBLIC_API_URL=https://thangdz.com/api$" "$ADMIN_ENV"; then
+    echo "Cap nhat .env.local cho Admin..."
+    cat > "$ADMIN_ENV" << 'ENVEOF'
+NEXT_PUBLIC_API_URL=https://thangdz.com/api
+ENVEOF
+fi
+
+BACKEND_ENV="$PROJECT_DIR/backend/.env"
+if [ ! -f "$BACKEND_ENV" ] || grep -q "postgres:postgres@localhost\|ENV=development" "$BACKEND_ENV"; then
+    echo "Cap nhat .env production cho Backend..."
+    cat > "$BACKEND_ENV" << ENVEOF
+DATABASE_URL=$BACKEND_DATABASE_URL
+SECRET_KEY=b9000a6e744d2d48bf5b27376c9a997092928502db1bc6c1ec0c1285bf8a48b8
+ACCESS_TOKEN_EXPIRE_MINUTES=60
+REFRESH_TOKEN_EXPIRE_DAYS=7
+ENV=production
+CORS_ORIGINS=https://thangdz.com,https://www.thangdz.com
+ENVEOF
+fi
+
 cd "$PROJECT_DIR/backend"
 if [ -d "venv" ] && [ -f "venv/bin/pip" ]; then
-    ./venv/bin/pip install -r requirements.txt 2>&1 || echo "CẢNH BÁO: pip install có lỗi nhưng tiếp tục..."
+    run_light ./venv/bin/pip install -r requirements.txt 2>&1 || echo "CẢNH BÁO: pip install có lỗi nhưng tiếp tục..."
 else
     echo "CẢNH BÁO: Không tìm thấy venv, bỏ qua cập nhật pip."
 fi
@@ -114,20 +168,59 @@ fi
 # 7. Cập nhật Frontend Website
 echo "Cập nhật và Build Frontend Website..."
 cd "$PROJECT_DIR/website_thangdz/frontend"
-echo "Xóa build cũ (.next) để build sạch..."
-rm -rf .next || sudo rm -rf .next 2>/dev/null || true
-npm install --legacy-peer-deps 2>&1 || echo "CẢNH BÁO: npm install frontend có lỗi nhưng tiếp tục..."
-NODE_OPTIONS="--max-old-space-size=1536" npm run build 2>&1
+install_node_deps
+build_next
 echo "Build Frontend Website hoàn tất."
 
 # 8. Cập nhật Frontend Admin
 echo "Cập nhật và Build Frontend Admin..."
 cd "$PROJECT_DIR/web_quantri_thangdz"
-echo "Xóa build cũ (.next) để build sạch..."
-rm -rf .next || sudo rm -rf .next 2>/dev/null || true
-npm install --legacy-peer-deps 2>&1 || echo "CẢNH BÁO: npm install admin có lỗi nhưng tiếp tục..."
-NODE_OPTIONS="--max-old-space-size=1536" npm run build 2>&1
+install_node_deps
+build_next
 echo "Build Frontend Admin hoàn tất."
+
+# 9. Finalize before restarting services.
+# The admin page polls update.log through the backend. If backend/admin are
+# restarted before this success marker is written, the browser can stay stuck.
+echo "Hoan tat build va copy ma nguon. Ghi trang thai thanh cong truoc khi restart dich vu..."
+
+cp -f "$EXTRACT_DIR/update.sh" "$PROJECT_DIR/update.sh" 2>/dev/null || true
+rm -rf "$EXTRACT_DIR"
+rm -f "$PROJECT_DIR/.update_runtime.sh" 2>/dev/null || true
+
+echo ""
+echo "========================================="
+echo "CAP NHAT HOAN TAT THANH CONG - $(date)"
+echo "He thong da cap nhat len phien ban moi $LATEST_VERSION."
+echo "Dang len lich restart dich vu o nen de trang quan tri khong bi ket..."
+echo "========================================="
+
+rm -rf "$LOCK_FILE"
+
+RESTART_HELPER="/tmp/thangdz_restart_${LATEST_VERSION}_$(date +%s).sh"
+cat > "$RESTART_HELPER" << RESTART_EOF
+#!/bin/bash
+sleep 8
+cd "$PROJECT_DIR"
+{
+  echo ""
+  echo "========================================="
+  echo "BAT DAU RESTART DICH VU SAU CAP NHAT - \$(date)"
+  echo "========================================="
+  pm2 restart thangdz-frontend --update-env || echo "CANH BAO: Khong the restart thangdz-frontend"
+  sleep 2
+  pm2 restart thangdz-admin --update-env || echo "CANH BAO: Khong the restart thangdz-admin"
+  sleep 2
+  pm2 restart thangdz-backend --update-env || pm2 start "$PROJECT_DIR/backend/venv/bin/uvicorn" --name "thangdz-backend" --interpreter none --cwd "$PROJECT_DIR/backend" --max-memory-restart 512M --restart-delay 5000 --max-restarts 10 -- app.main:app --host 127.0.0.1 --port 8000 --root-path /api
+  pm2 save || true
+  echo "RESTART DICH VU HOAN TAT - \$(date)"
+  rm -f "$RESTART_HELPER"
+} >> "$LOG_FILE" 2>&1
+RESTART_EOF
+chmod +x "$RESTART_HELPER"
+nohup bash "$RESTART_HELPER" >/dev/null 2>&1 &
+
+exit 0
 
 # 9. Khởi động lại các dịch vụ
 echo "Khởi động lại các dịch vụ..."
@@ -136,8 +229,15 @@ CURRENT_USER=$(whoami)
 echo "User đang chạy tiến trình cập nhật: $CURRENT_USER"
 
 # Restart backend - thử systemctl trước, nếu thất bại hoặc không có quyền thì tự động fallback sang PM2 trực tiếp
-RESTARTED_BACKEND=false
-if systemctl list-units --full --all 2>/dev/null | grep -q thangdz-backend; then
+echo "Restart frontend va admin qua PM2..."
+pm2 restart thangdz-frontend --update-env 2>&1 || echo "CANH BAO: Khong the restart thangdz-frontend"
+pm2 restart thangdz-admin --update-env 2>&1 || echo "CANH BAO: Khong the restart thangdz-admin"
+
+echo "Kiem tra backend hien tai truoc khi len lich restart..."
+curl -fsS http://127.0.0.1:8000/health >/dev/null 2>&1 && echo "Backend health check: OK" || echo "CANH BAO: Backend health check that bai"
+
+RESTARTED_BACKEND=true
+if false && systemctl list-units --full --all 2>/dev/null | grep -q thangdz-backend; then
     echo "Restart backend qua systemctl..."
     if systemctl restart thangdz-backend 2>&1; then
         echo "Restart backend qua systemctl thành công."
@@ -150,6 +250,9 @@ fi
 if [ "$RESTARTED_BACKEND" = false ]; then
     echo "Không dùng systemd hoặc systemctl thất bại, tiến hành restart backend qua PM2 trực tiếp..."
     pm2 restart thangdz-backend 2>&1 || echo "CẢNH BÁO: Không thể restart thangdz-backend trực tiếp qua PM2."
+fi
+if false && ! pm2 describe thangdz-backend >/dev/null 2>&1; then
+    pm2 start "$PROJECT_DIR/backend/venv/bin/uvicorn" --name "thangdz-backend" --interpreter none --cwd "$PROJECT_DIR/backend" --max-memory-restart 512M --restart-delay 5000 --max-restarts 10 -- app.main:app --host 127.0.0.1 --port 8000 --root-path /api
 fi
 sleep 3
 
@@ -164,6 +267,9 @@ pm2 restart thangdz-admin 2>&1 || echo "CẢNH BÁO: Không thể restart thangd
 # Cập nhật chính file update.sh ở bước cuối cùng
 cp -f "$EXTRACT_DIR/update.sh" "$PROJECT_DIR/update.sh" 2>/dev/null || true
 rm -rf "$EXTRACT_DIR"
+
+echo "Len lich restart backend sau khi update hoan tat de admin web khong bi ket..."
+nohup bash -c "sleep 15; pm2 restart thangdz-backend --update-env || pm2 start '$PROJECT_DIR/backend/venv/bin/uvicorn' --name thangdz-backend --interpreter none --cwd '$PROJECT_DIR/backend' --max-memory-restart 512M --restart-delay 5000 --max-restarts 10 -- app.main:app --host 127.0.0.1 --port 8000 --root-path /api; pm2 save" >> "$LOG_FILE" 2>&1 &
 
 echo ""
 echo "========================================="

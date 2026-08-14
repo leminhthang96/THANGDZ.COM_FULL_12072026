@@ -99,6 +99,15 @@ export default function SettingsPage() {
   } | null>(null);
   const [logs, setLogs] = useState<string>('');
 
+  const refreshUpdateInfo = async () => {
+    const checkRes = await api.checkUpdate();
+    if (checkRes && checkRes.success) {
+      setUpdateInfo(checkRes);
+      return checkRes;
+    }
+    return null;
+  };
+
   // Poll logs function
   const startPollingLogs = () => {
     setUpdating(true);
@@ -110,6 +119,32 @@ export default function SettingsPage() {
           if (!res.is_updating) {
             clearInterval(interval);
             setUpdating(false);
+            const freshInfo = await refreshUpdateInfo().catch(() => null);
+            const completedVersion = freshInfo?.current_version || res.current_version || res.latest_version;
+            if (res.update_success) {
+              const completedLog = completedVersion
+                ? `\n\nCAP NHAT THANH CONG - Phien ban hien tai: ${completedVersion}`
+                : '\n\nCAP NHAT THANH CONG';
+              setLogs(`${res.logs || ''}${completedLog}`);
+              showToast(
+                completedVersion
+                  ? `Cập nhật thành công! Phiên bản hiện tại: ${completedVersion}.`
+                  : 'Cập nhật hoàn tất thành công!',
+                'success'
+              );
+              setTimeout(() => {
+                window.location.reload();
+              }, 3000);
+              return;
+            }
+            if (!res.update_failed && freshInfo && !freshInfo.has_update) {
+              setLogs(`${res.logs || ''}\n\nCAP NHAT THANH CONG - Phien ban hien tai: ${freshInfo.current_version}`);
+              showToast(`Cập nhật thành công! Phiên bản hiện tại: ${freshInfo.current_version}.`, 'success');
+              setTimeout(() => {
+                window.location.reload();
+              }, 3000);
+              return;
+            }
             if (res.update_success) {
               showToast('Cập nhật hoàn tất thành công! Hệ thống sẽ tự động làm mới sau 5 giây.', 'success');
               setTimeout(() => {
@@ -125,7 +160,7 @@ export default function SettingsPage() {
       } catch (err: any) {
         console.error('Error polling update status:', err);
       }
-    }, 2500);
+    }, 5000);
     return interval;
   };
 
@@ -190,6 +225,23 @@ export default function SettingsPage() {
     } catch (err: any) {
       showToast(err.message || 'Lỗi khi bắt đầu cập nhật', 'error');
       setUpdating(false);
+    }
+  };
+
+  const handleCancelUpdate = async () => {
+    if (!window.confirm('Huy tien trinh cap nhat dang bi ket? Chi dung nut nay khi log dung yen qua lau.')) {
+      return;
+    }
+    try {
+      const res = await api.cancelUpdate();
+      if (res && res.success) {
+        setUpdating(false);
+        const statusRes = await api.getUpdateStatus();
+        setLogs(statusRes?.logs || logs);
+        showToast('Da huy tien trinh cap nhat bi ket. Ban co the bam cap nhat lai.', 'success');
+      }
+    } catch (err: any) {
+      showToast(err.message || 'Khong the huy tien trinh cap nhat', 'error');
     }
   };
 
@@ -389,7 +441,7 @@ export default function SettingsPage() {
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
             <div>
               <div style={{ fontSize: '0.9375rem', fontWeight: 600 }}>
-                Phiên bản hiện tại: <span style={{ color: 'var(--accent-cyan)' }}>{updateInfo?.current_version || '1.0.0'}</span>
+                Phiên bản hiện tại: <span style={{ color: 'var(--accent-cyan)' }}>{updateInfo?.current_version || 'Đang kiểm tra...'}</span>
               </div>
               {updateInfo?.has_update && (
                 <div style={{ fontSize: '0.875rem', color: 'var(--accent-cyan)', fontWeight: 500, marginTop: '4px' }}>
@@ -417,6 +469,16 @@ export default function SettingsPage() {
                 >
                   <Play size={14} />
                   Cập nhật ngay
+                </button>
+              )}
+              {updating && (
+                <button
+                  className="btn btn-secondary"
+                  onClick={handleCancelUpdate}
+                  style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', height: '38px' }}
+                >
+                  <AlertCircle size={14} />
+                  Huy cap nhat ket
                 </button>
               )}
             </div>

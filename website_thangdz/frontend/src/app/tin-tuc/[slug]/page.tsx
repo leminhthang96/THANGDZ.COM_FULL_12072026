@@ -33,7 +33,7 @@ export default function PostDetail() {
   if (loading) {
     return (
       <div className="min-h-[60vh] flex items-center justify-center">
-        <Loader2 className="w-8 h-8 text-cyan-400 animate-spin" />
+        <Loader2 className="w-8 h-8 text-blue-500 animate-spin" />
       </div>
     );
   }
@@ -54,7 +54,7 @@ export default function PostDetail() {
     <div className="max-w-3xl mx-auto px-6 py-12 flex flex-col gap-8">
       {/* Back button */}
       <div>
-        <Link href="/tin-tuc" className="inline-flex items-center gap-1.5 text-sm text-slate-400 hover:text-cyan-400 transition-colors">
+        <Link href="/tin-tuc" className="inline-flex items-center gap-1.5 text-sm text-slate-400 hover:text-blue-500 transition-colors">
           <ArrowLeft className="w-4 h-4" />
           <span>Quay lại tất cả bài viết</span>
         </Link>
@@ -62,15 +62,15 @@ export default function PostDetail() {
 
       {/* Post Header */}
       <div className="flex flex-col gap-4">
-        <span className="text-xs text-purple-400 font-bold uppercase tracking-widest self-start px-3 py-1 bg-purple-500/10 border border-purple-500/20 rounded-full">
+        <span className="text-xs text-indigo-500 font-bold uppercase tracking-widest self-start px-3 py-1 bg-indigo-50 border border-indigo-100 rounded-full">
           {post.category}
         </span>
         
-        <h1 className="text-3xl md:text-5xl font-extrabold text-white leading-tight">
+        <h1 className="text-3xl md:text-5xl font-extrabold text-slate-900 leading-tight">
           {post.title}
         </h1>
 
-        <div className="flex flex-wrap items-center gap-6 text-sm text-slate-500 border-b border-white/5 pb-6">
+        <div className="flex flex-wrap items-center gap-6 text-sm text-slate-500 border-b border-slate-100 pb-6">
           <div className="flex items-center gap-1.5">
             <User className="w-4 h-4" />
             <span>Lê Minh Thắng</span>
@@ -87,7 +87,7 @@ export default function PostDetail() {
       </div>
 
       {post.thumbnail_url && (
-        <div className="overflow-hidden rounded-3xl border border-white/10 bg-slate-950/50">
+        <div className="overflow-hidden rounded-3xl border border-slate-200 bg-slate-50">
           <img
             src={post.thumbnail_url}
             alt={post.title}
@@ -102,13 +102,13 @@ export default function PostDetail() {
 
       {/* Summary Box */}
       {post.summary && (
-        <div className="glass-panel p-6 border-l-4 border-cyan-400 bg-slate-900/40 text-slate-300 font-medium italic text-base leading-relaxed">
+        <div className="glass-panel p-6 border-l-4 border-blue-500 bg-white text-slate-600 font-medium italic text-base leading-relaxed">
           {post.summary}
         </div>
       )}
 
       {/* Main Body Content */}
-      <article className="prose prose-invert max-w-none text-sm leading-relaxed">
+      <article className="prose prose max-w-none text-sm leading-relaxed">
         <PostContent content={post.content} />
       </article>
     </div>
