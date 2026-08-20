@@ -3,6 +3,49 @@ import Link from 'next/link';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
+  const socialLinks = [
+    {
+      label: 'Facebook cá nhân',
+      href: 'https://www.facebook.com/thang.leminh.77920/',
+      icon: (
+        <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+        </svg>
+      ),
+    },
+    {
+      label: 'Zalo cá nhân',
+      href: 'https://zalo.me/0389236260',
+      icon: <span className="text-[11px] font-extrabold leading-none">Za</span>,
+    },
+    {
+      label: 'Nhóm Zalo hỗ trợ cộng đồng',
+      href: 'https://zalo.me/g/tqdteq297',
+      icon: (
+        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a4 4 0 00-4-4h-1M9 20H4v-2a4 4 0 014-4h1m8-4a4 4 0 10-8 0 4 4 0 008 0zm-8 0a4 4 0 11-8 0 4 4 0 018 0z" />
+        </svg>
+      ),
+    },
+    {
+      label: 'YouTube',
+      href: 'https://www.youtube.com/@minhthangAI',
+      icon: (
+        <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M23.498 6.186a3.01 3.01 0 00-2.12-2.13C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.511a3.01 3.01 0 00-2.12 2.13C0 8.07 0 12 0 12s0 3.93.503 5.814a3.01 3.01 0 002.12 2.13c1.872.511 9.377.511 9.377.511s7.505 0 9.377-.511a3.01 3.01 0 002.12-2.13C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+        </svg>
+      ),
+    },
+    {
+      label: 'Email',
+      href: 'mailto:leminhthang7896@gmail.com',
+      icon: (
+        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+        </svg>
+      ),
+    },
+  ];
 
   return (
     <footer className="mt-auto border-t border-slate-200/60 bg-gradient-to-b from-white to-blue-50/40 py-14 px-6">
@@ -20,16 +63,20 @@ export default function Footer() {
           <p className="text-slate-500 text-sm max-w-sm leading-relaxed">
             Chuyên gia tư vấn và triển khai giải pháp AI, Chatbot thông minh, Web App & công cụ tự động hóa cho doanh nghiệp, tổ chức và cá nhân.
           </p>
-          <div className="flex items-center gap-3 mt-2">
-            <a href="https://www.facebook.com/lethang.it96" target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-full bg-blue-50 border border-blue-100 flex items-center justify-center text-blue-500 hover:bg-blue-500 hover:text-white hover:border-blue-500 transition-all duration-300">
-              <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-            </a>
-            <a href="https://github.com/leminhthang96" target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-full bg-blue-50 border border-blue-100 flex items-center justify-center text-blue-500 hover:bg-blue-500 hover:text-white hover:border-blue-500 transition-all duration-300">
-              <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-            </a>
-            <a href="mailto:leminhthang7896@gmail.com" className="w-9 h-9 rounded-full bg-blue-50 border border-blue-100 flex items-center justify-center text-blue-500 hover:bg-blue-500 hover:text-white hover:border-blue-500 transition-all duration-300">
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
-            </a>
+          <div className="flex flex-wrap items-center gap-3 mt-2">
+            {socialLinks.map((item) => (
+              <a
+                key={item.label}
+                href={item.href}
+                target={item.href.startsWith('mailto:') ? undefined : '_blank'}
+                rel={item.href.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
+                aria-label={item.label}
+                title={item.label}
+                className="w-9 h-9 rounded-full bg-blue-50 border border-blue-100 flex items-center justify-center text-blue-500 hover:bg-blue-500 hover:text-white hover:border-blue-500 transition-all duration-300"
+              >
+                {item.icon}
+              </a>
+            ))}
           </div>
         </div>
 
@@ -65,8 +112,27 @@ export default function Footer() {
               <span>0389.236.260</span>
             </li>
             <li className="flex items-center gap-2">
-              <svg className="w-4 h-4 text-blue-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
-              <span>Hà Nội, Việt Nam</span>
+              <svg className="w-4 h-4 text-blue-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 4v-4z" /></svg>
+              <a href="https://zalo.me/0389236260" target="_blank" rel="noopener noreferrer" className="hover:text-blue-600 transition-colors">Zalo cá nhân: 0389.236.260</a>
+            </li>
+            <li className="mt-1">
+              <div className="flex items-center justify-between gap-3 rounded-xl border border-blue-100 bg-white/70 p-3 shadow-sm shadow-blue-100/60">
+                <div className="flex min-w-0 items-start gap-2">
+                  <svg className="mt-0.5 h-4 w-4 flex-shrink-0 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a4 4 0 00-4-4h-1M9 20H4v-2a4 4 0 014-4h1m8-4a4 4 0 10-8 0 4 4 0 008 0zm-8 0a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
+                  <div className="flex min-w-0 flex-col gap-1">
+                    <a href="https://zalo.me/g/tqdteq297" target="_blank" rel="noopener noreferrer" className="font-medium leading-snug text-slate-600 transition-colors hover:text-blue-600">Nhóm Zalo hỗ trợ cộng đồng</a>
+                    <span className="text-xs leading-snug text-slate-400">Quét QR để tham gia nhóm</span>
+                  </div>
+                </div>
+                <a href="https://zalo.me/g/tqdteq297" target="_blank" rel="noopener noreferrer" className="block w-20 flex-shrink-0 rounded-lg border border-blue-100 bg-white p-1 shadow-sm transition-transform hover:-translate-y-0.5 hover:shadow-md">
+                  <img
+                    src="/contact/zalo-community-qr.jpg"
+                    alt="Mã QR nhóm Zalo hỗ trợ cộng đồng Minh Thắng AI"
+                    className="h-auto w-full rounded-md"
+                    loading="lazy"
+                  />
+                </a>
+              </div>
             </li>
           </ul>
         </div>

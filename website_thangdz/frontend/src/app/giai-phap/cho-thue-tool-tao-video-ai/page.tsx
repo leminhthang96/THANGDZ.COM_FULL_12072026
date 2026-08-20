@@ -1077,36 +1077,45 @@ export default function AIPlaygroundTool() {
                 <span className="text-xs text-slate-500 uppercase tracking-wider font-semibold">Hoặc liên hệ trực tiếp</span>
                 <div className="flex gap-3">
                   <a
-                    href="https://zalo.me"
+                    href="https://zalo.me/0389236260"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="p-2.5 bg-blue-600/20 border border-blue-500/30 rounded-xl text-blue-300 hover:bg-blue-600/30 transition-colors"
-                    title="Zalo"
+                    title="Zalo cá nhân"
                   >
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                      <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/>
-                    </svg>
+                    <span className="block w-5 text-center text-xs font-extrabold leading-5">Za</span>
                   </a>
                   <a
-                    href="https://m.me"
+                    href="https://www.facebook.com/thang.leminh.77920/"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="p-2.5 bg-blue-500/20 border border-blue-500/30 rounded-xl text-blue-300 hover:bg-blue-500/30 transition-colors"
-                    title="Messenger"
+                    title="Facebook cá nhân"
                   >
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                      <path d="M12 0C5.37 0 0 4.97 0 11.1c0 3.5 1.7 6.6 4.4 8.7V24l4.3-2.4c1 .26 2 .4 3.1.4 6.63 0 12-4.97 12-11.1S18.63 0 12 0z"/>
+                      <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
                     </svg>
                   </a>
                   <a
-                    href="https://t.me"
+                    href="https://zalo.me/g/tqdteq297"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="p-2.5 bg-blue-600/10 border border-cyan-500/30 rounded-xl text-blue-600 hover:bg-blue-600/20 transition-colors"
-                    title="Telegram"
+                    title="Nhóm Zalo hỗ trợ cộng đồng"
+                  >
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a4 4 0 00-4-4h-1M9 20H4v-2a4 4 0 014-4h1m8-4a4 4 0 10-8 0 4 4 0 008 0zm-8 0a4 4 0 11-8 0 4 4 0 018 0z" />
+                    </svg>
+                  </a>
+                  <a
+                    href="https://www.youtube.com/@minhthangAI"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="p-2.5 bg-rose-500/10 border border-rose-500/30 rounded-xl text-rose-500 hover:bg-rose-500/20 transition-colors"
+                    title="YouTube Minh Thắng AI"
                   >
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                      <path d="M11.944 0A12 12 0 1 0 24 12 12.013 12.013 0 0 0 11.944 0zm5.091 8.2l-.485 2.276-1.72-1.635-1.158 1.13-1.077-.977-4.33 3.946 5.59 4.553 2.66-2.577 1.046 1.02 2.48-7.217-4.006-3.5z"/>
+                      <path d="M23.498 6.186a3.01 3.01 0 00-2.12-2.13C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.511a3.01 3.01 0 00-2.12 2.13C0 8.07 0 12 0 12s0 3.93.503 5.814a3.01 3.01 0 002.12 2.13c1.872.511 9.377.511 9.377.511s7.505 0 9.377-.511a3.01 3.01 0 002.12-2.13C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
                     </svg>
                   </a>
                 </div>
