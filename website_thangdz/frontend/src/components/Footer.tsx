@@ -36,15 +36,6 @@ export default function Footer() {
         </svg>
       ),
     },
-    {
-      label: 'Email',
-      href: 'mailto:leminhthang7896@gmail.com',
-      icon: (
-        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-        </svg>
-      ),
-    },
   ];
 
   return (
@@ -104,16 +95,16 @@ export default function Footer() {
           <h4 className="text-slate-800 font-semibold text-sm uppercase tracking-wider">Liên hệ</h4>
           <ul className="flex flex-col gap-2.5 text-sm text-slate-500">
             <li className="flex items-center gap-2">
-              <svg className="w-4 h-4 text-blue-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
-              <span>leminhthang7896@gmail.com</span>
+              <svg className="w-4 h-4 text-blue-400 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+              <a href="https://www.facebook.com/thang.leminh.77920/" target="_blank" rel="noopener noreferrer" className="hover:text-blue-600 transition-colors">Facebook cá nhân</a>
             </li>
             <li className="flex items-center gap-2">
-              <svg className="w-4 h-4 text-blue-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
-              <span>0389.236.260</span>
+              <span className="w-4 flex-shrink-0 text-center text-[11px] font-extrabold leading-none text-blue-400">Za</span>
+              <a href="https://zalo.me/0389236260" target="_blank" rel="noopener noreferrer" className="hover:text-blue-600 transition-colors">Zalo cá nhân</a>
             </li>
             <li className="flex items-center gap-2">
-              <svg className="w-4 h-4 text-blue-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 4v-4z" /></svg>
-              <a href="https://zalo.me/0389236260" target="_blank" rel="noopener noreferrer" className="hover:text-blue-600 transition-colors">Zalo cá nhân: 0389.236.260</a>
+              <svg className="w-4 h-4 text-red-500 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.01 3.01 0 00-2.12-2.13C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.511a3.01 3.01 0 00-2.12 2.13C0 8.07 0 12 0 12s0 3.93.503 5.814a3.01 3.01 0 002.12 2.13c1.872.511 9.377.511 9.377.511s7.505 0 9.377-.511a3.01 3.01 0 002.12-2.13C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+              <a href="https://www.youtube.com/@minhthangAI" target="_blank" rel="noopener noreferrer" className="hover:text-blue-600 transition-colors">Kênh YouTube</a>
             </li>
             <li className="mt-1">
               <div className="flex items-center justify-between gap-3 rounded-xl border border-blue-100 bg-white/70 p-3 shadow-sm shadow-blue-100/60">
