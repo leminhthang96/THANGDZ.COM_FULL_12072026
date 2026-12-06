@@ -79,6 +79,9 @@ export default function Footer() {
               <Link href="/gioi-thieu" className="hover:text-blue-600 transition-colors">Giới thiệu</Link>
             </li>
             <li>
+              <Link href="/portfolio" className="hover:text-blue-600 transition-colors">Portfolio</Link>
+            </li>
+            <li>
               <Link href="/giai-phap" className="hover:text-blue-600 transition-colors">Giải pháp</Link>
             </li>
             <li>

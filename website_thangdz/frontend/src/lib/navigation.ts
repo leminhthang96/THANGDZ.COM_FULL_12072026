@@ -40,7 +40,7 @@ export const navItems: NavItem[] = [
     path: '/gioi-thieu',
     children: [
       { name: 'Giới thiệu bản thân', path: '/gioi-thieu', desc: 'Con người phía sau công nghệ' },
-      { name: 'Portfolio', path: '/portfolio', desc: 'Các dự án đã thực hiện', comingSoon: true },
+      { name: 'Portfolio', path: '/portfolio', desc: 'Kinh nghiệm, dự án và chứng chỉ' },
     ],
   },
   {
