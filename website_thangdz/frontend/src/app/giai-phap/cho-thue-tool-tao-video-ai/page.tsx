@@ -2,12 +2,10 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
-import { useRouter } from 'next/navigation';
-import { api, Service } from '@/lib/api';
+import { api } from '@/lib/api';
 import {
   ArrowLeft,
   CheckCircle2,
-  ShoppingCart,
   Loader2,
   Zap,
   Clock,
@@ -46,10 +44,6 @@ import {
 import Link from 'next/link';
 
 export default function AIPlaygroundTool() {
-  const router = useRouter();
-  const [service, setService] = useState<Service | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [ordering, setOrdering] = useState(false);
   const [visibleSections, setVisibleSections] = useState<Set<string>>(new Set());
 
   // Registration form state
@@ -65,20 +59,6 @@ export default function AIPlaygroundTool() {
   const [submitSuccess, setSubmitSuccess] = useState(false);
   const [submitError, setSubmitError] = useState('');
   const sectionRefs = useRef<Map<string, HTMLElement>>(new Map());
-
-  useEffect(() => {
-    async function fetchService() {
-      try {
-        const data = await api.getService('cho-thue-tool-tao-video-ai');
-        setService(data);
-      } catch (err) {
-        console.error('Không tìm thấy thông tin dịch vụ:', err);
-      } finally {
-        setLoading(false);
-      }
-    }
-    fetchService();
-  }, []);
 
   // Scroll reveal observer
   useEffect(() => {
@@ -98,41 +78,10 @@ export default function AIPlaygroundTool() {
     });
 
     return () => observer.disconnect();
-  }, [loading]);
+  }, []);
 
   const registerSection = (id: string, el: HTMLElement | null) => {
     if (el) sectionRefs.current.set(id, el);
-  };
-
-  const handleOrder = async () => {
-    const targetService = service;
-    if (!targetService) {
-      alert('Đang tải dữ liệu dịch vụ, vui lòng chờ trong giây lát...');
-      return;
-    }
-
-    const token = localStorage.getItem('token');
-    if (!token) {
-      router.push(`/tai-khoan?tab=login&redirect=/giai-phap/cho-thue-tool-tao-video-ai`);
-      return;
-    }
-
-    setOrdering(true);
-    try {
-      const order = await api.createOrder({
-        items: [{ service_id: targetService.id, quantity: 1 }],
-        note: `Thuê tool tạo video AI - Gói chuẩn`
-      });
-      router.push(`/thanh-toan?orderId=${order.id}`);
-    } catch (err: any) {
-      alert(err.message || 'Lỗi khi tạo đơn hàng. Vui lòng thử lại.');
-    } finally {
-      setOrdering(false);
-    }
-  };
-
-  const formatPrice = (price: number) => {
-    return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(price);
   };
 
   const handleFormChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
@@ -149,10 +98,24 @@ export default function AIPlaygroundTool() {
     setSubmitError('');
     setSubmitSuccess(false);
 
-    await new Promise(resolve => setTimeout(resolve, 1500));
-    setSubmitSuccess(true);
-    setIsSubmitting(false);
-    setFormData({ name: '', email: '', phone: '', zalo: '', platform: '', note: '' });
+    try {
+      await api.createBooking({
+        full_name: formData.name.trim(),
+        email: formData.email.trim(),
+        phone: formData.phone.trim(),
+        meeting_type: 'online',
+        topic: 'Tư vấn công cụ tạo video AI',
+        meet_date: 'Liên hệ sắp xếp',
+        meet_time: 'Liên hệ sắp xếp',
+        note: [formData.zalo && `Zalo: ${formData.zalo}`, formData.platform && `Nền tảng: ${formData.platform}`, formData.note].filter(Boolean).join('\n'),
+      });
+      setSubmitSuccess(true);
+      setFormData({ name: '', email: '', phone: '', zalo: '', platform: '', note: '' });
+    } catch (err: any) {
+      setSubmitError(err.message || 'Không thể gửi yêu cầu tư vấn. Vui lòng thử lại.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   // Target customers
@@ -165,7 +128,7 @@ export default function AIPlaygroundTool() {
     {
       title: "Chủ Shop Online",
       desc: "Tạo video giới thiệu, quảng cáo sản phẩm bắt mắt từ hình ảnh sẵn có.",
-      icon: <ShoppingCart className="w-5 h-5" />
+      icon: <Users className="w-5 h-5" />
     },
     {
       title: "Doanh Nghiệp Nhỏ",
@@ -194,7 +157,7 @@ export default function AIPlaygroundTool() {
     {
       emoji: "💸",
       title: "Chi phí lớn",
-      desc: "Thuê đội ngũ dựng phim, thuê voice-over, mua nhạc... chi phí cho 1 video có thể lên đến 5-10 triệu."
+      desc: "Việc dựng phim, thu âm và chuẩn bị nội dung đòi hỏi nhiều nguồn lực."
     },
     {
       emoji: "🤯",
@@ -262,13 +225,10 @@ export default function AIPlaygroundTool() {
 
   // Workflow steps
   const workflowSteps = [
-    { step: "1", title: "Chọn gói", desc: "Xem chi tiết thông tin gói thuê tool tạo video AI." },
-    { step: "2", title: "Đặt mua online", desc: "Nhấn đặt mua trực tiếp trên trang giải pháp này." },
-    { step: "3", title: "Khởi tạo đơn hàng", desc: "Hệ thống tự động tạo mã hóa đơn và link thanh toán." },
-    { step: "4", title: "Thanh toán an toàn", desc: "Quét mã chuyển khoản ngân hàng (VietQR) theo hướng dẫn." },
-    { step: "5", title: "Xác thực tự động", desc: "Hệ thống kiểm tra giao dịch và phê duyệt đơn hàng nhanh chóng." },
-    { step: "6", title: "Bàn giao tài khoản", desc: "Nhận tài khoản sử dụng cùng bộ tài liệu hướng dẫn vận hành." },
-    { step: "7", title: "Đồng hành & Hỗ trợ", desc: "Nhận hỗ trợ kỹ thuật và tối ưu video trong suốt quá trình thuê." },
+    { step: "1", title: "Tìm hiểu giải pháp", desc: "Xem thông tin và tính năng của công cụ." },
+    { step: "2", title: "Đăng ký tư vấn", desc: "Gửi thông tin và nhu cầu sử dụng." },
+    { step: "3", title: "Trao đổi trực tiếp", desc: "Chúng tôi sẽ liên hệ để tư vấn giải pháp phù hợp." },
+    { step: "4", title: "Hướng dẫn sử dụng", desc: "Nhận hướng dẫn cài đặt và sử dụng công cụ." },
   ];
 
   // Testimonials
@@ -277,7 +237,7 @@ export default function AIPlaygroundTool() {
       name: "Nguyễn Văn A",
       role: "Chủ Shop Online",
       avatar: "NV",
-      content: "Tôi bán hàng online trên TikTok, trước đây phải thuê người dựng video 3 triệu/video. Bây giờ chỉ cần gợi ý ý tưởng, AI tự tạo video rất nhanh. Tiết kiệm được 80% chi phí!",
+      content: "Tôi bán hàng online trên TikTok. Chỉ cần gợi ý ý tưởng, AI giúp tôi tạo video nhanh hơn.",
       rating: 5,
     },
     {
@@ -297,7 +257,7 @@ export default function AIPlaygroundTool() {
   ];
 
   return (
-    <div className="max-w-7xl mx-auto px-6 py-12 flex flex-col gap-24 md:gap-28">
+    <div className="container-x overflow-x-clip py-8 sm:py-12 flex flex-col gap-16 md:gap-24 lg:gap-28">
 
       {/* Back link */}
       <div>
@@ -316,7 +276,7 @@ export default function AIPlaygroundTool() {
         className={`flex flex-col lg:flex-row items-center justify-between gap-12 relative transition-all duration-1000 ${visibleSections.has('hero') ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
       >
         {/* Glow backgrounds */}
-        <div className="absolute top-0 left-1/4 w-96 h-96 bg-blue-600/10 rounded-full blur-[120px] -z-10"></div>
+        <div className="absolute top-0 left-1/4 w-64 h-64 sm:w-96 sm:h-96 bg-blue-600/10 rounded-full blur-[120px] -z-10"></div>
         <div className="absolute bottom-0 right-1/4 w-72 h-72 bg-indigo-50 rounded-full blur-[100px] -z-10"></div>
 
         {/* Left: Text content */}
@@ -343,30 +303,10 @@ export default function AIPlaygroundTool() {
 
           {/* Trust signals */}
           <div className="flex flex-wrap gap-4 items-center mt-2">
-            <button
-              onClick={handleOrder}
-              disabled={ordering}
-              className="glow-btn px-8 py-4 text-sm font-bold flex items-center gap-2 cursor-pointer"
-            >
-              {ordering ? (
-                <>
-                  <Loader2 className="w-4 h-4 animate-spin" />
-                  <span>Đang khởi tạo...</span>
-                </>
-              ) : (
-                <>
-                  <Zap className="w-4 h-4" />
-                  <span>Thuê tool ngay</span>
-                </>
-              )}
-            </button>
+            <a href="#register" className="glow-btn px-8 py-4 text-sm font-bold flex items-center gap-2"><Zap className="w-4 h-4" /><span>Đăng ký tư vấn</span></a>
             <a href="#download" className="secondary-btn px-6 py-4 text-sm font-semibold flex items-center gap-2">
               <Download className="w-4 h-4" />
               <span>Tải file ZIP</span>
-            </a>
-            <a href="#pricing" className="secondary-btn px-6 py-4 text-sm font-semibold flex items-center gap-2">
-              <span>Xem bảng giá</span>
-              <ChevronDown className="w-4 h-4" />
             </a>
           </div>
 
@@ -509,10 +449,10 @@ export default function AIPlaygroundTool() {
               <span>Hỗ trợ 24/7, hướng dẫn chi tiết từ A đến Z</span>
             </div>
           </div>
-          <button onClick={handleOrder} className="glow-btn w-fit px-8 py-4 text-sm font-bold flex items-center gap-2 cursor-pointer mt-2">
+          <a href="#register" className="glow-btn w-fit px-8 py-4 text-sm font-bold flex items-center gap-2 cursor-pointer mt-2">
             <Zap className="w-4 h-4" />
-            <span>Mua License Key</span>
-          </button>
+            <span>Đăng ký tư vấn</span>
+          </a>
         </div>
       </section>
 
@@ -607,10 +547,10 @@ export default function AIPlaygroundTool() {
               </div>
             ))}
           </div>
-          <button onClick={handleOrder} className="glow-btn w-fit px-8 py-4 text-sm font-bold flex items-center gap-2 cursor-pointer mt-2">
-            <ShoppingCart className="w-4 h-4" />
-            <span>Đặt mua ngay</span>
-          </button>
+          <a href="#register" className="glow-btn w-fit px-8 py-4 text-sm font-bold flex items-center gap-2 cursor-pointer mt-2">
+            <MessageCircle className="w-4 h-4" />
+            <span>Đăng ký tư vấn</span>
+          </a>
         </div>
 
         {/* Stats cards */}
@@ -700,105 +640,6 @@ export default function AIPlaygroundTool() {
                 <p className="text-slate-400 text-[11px] leading-relaxed">{step.desc}</p>
               </div>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ============================ */}
-      {/* 9. PRICING */}
-      {/* ============================ */}
-      <section
-        id="pricing"
-        ref={(el) => registerSection('pricing', el)}
-        className={`flex flex-col items-center gap-10 transition-all duration-1000 delay-100 ${visibleSections.has('pricing') ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
-      >
-        <div className="text-center max-w-2xl mx-auto flex flex-col gap-3">
-          <span className="text-xs text-blue-500 font-bold uppercase tracking-widest">Bảng giá</span>
-          <h2 className="text-2xl md:text-4xl font-extrabold text-slate-900">
-            Chi Phí Thuê Tool
-          </h2>
-          <p className="text-slate-400 text-sm leading-relaxed">
-            Chi phí thuê gói tối ưu nhất để bắt đầu tạo video bằng trí tuệ nhân tạo.
-          </p>
-        </div>
-
-        <div className="w-full max-w-md">
-          <div className="glass-panel border-cyan-500/30 p-8 flex flex-col gap-6 relative overflow-hidden">
-            {/* Hot badge */}
-            <div className="absolute top-4 right-4 bg-blue-600/20 border border-cyan-500/30 text-blue-600 text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider flex items-center gap-1">
-              <Zap className="w-3 h-3" />
-              Khuyên dùng
-            </div>
-
-            {/* Original price */}
-            <div className="flex items-baseline gap-2">
-              <span className="text-slate-500 text-lg line-through">1.500.000 đ</span>
-              <span className="bg-rose-500/20 text-rose-300 text-[10px] font-bold px-2 py-0.5 rounded-full">-20%</span>
-            </div>
-
-            <div className="flex flex-col gap-2">
-              <span className="text-xs text-slate-500 uppercase tracking-widest font-semibold">Gói thuê trọn bộ</span>
-              <h3 className="text-2xl font-bold text-slate-900">Thuê Tool Tạo Video AI</h3>
-              <div className="flex items-baseline gap-1 mt-2">
-                <span className="text-5xl font-extrabold text-slate-900">
-                  {service ? formatPrice(service.price) : '1.200.000 đ'}
-                </span>
-                <span className="text-xs text-slate-500">/ gói tháng</span>
-              </div>
-            </div>
-
-            <div className="border-t border-slate-100 pt-6 flex flex-col gap-3 text-sm text-slate-400">
-              <div className="flex justify-between items-center">
-                <span className="flex items-center gap-2"><Clock className="w-4 h-4 text-slate-500" /> Thời hạn sử dụng:</span>
-                <span className="text-slate-900 font-semibold">30 ngày kể từ kích hoạt</span>
-              </div>
-              <div className="flex justify-between items-center">
-                <span className="flex items-center gap-2"><Film className="w-4 h-4 text-slate-500" /> Số lượng video:</span>
-                <span className="text-slate-900 font-semibold">Không giới hạn xuất file</span>
-              </div>
-              <div className="flex justify-between items-center">
-                <span className="flex items-center gap-2"><Settings className="w-4 h-4 text-slate-500" /> Hỗ trợ cài đặt:</span>
-                <span className="text-emerald-400 font-semibold">Miễn phí 100%</span>
-              </div>
-              <div className="flex justify-between items-center">
-                <span className="flex items-center gap-2"><Sparkles className="w-4 h-4 text-slate-500" /> Cập nhật tính năng:</span>
-                <span className="text-blue-600 font-semibold">Tự động & Miễn phí</span>
-              </div>
-              <div className="flex justify-between items-center">
-                <span className="flex items-center gap-2"><Headphones className="w-4 h-4 text-slate-500" /> Hỗ trợ kỹ thuật:</span>
-                <span className="text-indigo-600 font-semibold">24/7 Zalo/Telegram</span>
-              </div>
-            </div>
-
-            <button
-              onClick={handleOrder}
-              disabled={ordering}
-              className="glow-btn justify-center w-full py-4 text-sm font-bold cursor-pointer mt-4"
-            >
-              {ordering ? (
-                <>
-                  <Loader2 className="w-4 h-4 animate-spin" />
-                  <span>Đang xử lý đặt hàng...</span>
-                </>
-              ) : (
-                <>
-                  <ShoppingCart className="w-4 h-4" />
-                  <span>Đặt mua & kích hoạt ngay</span>
-                </>
-              )}
-            </button>
-
-            <div className="flex flex-col gap-2 items-center">
-              <div className="flex items-center gap-2 text-[10px] text-slate-500">
-                <Shield className="w-3 h-3" />
-                <span>Giao dịch an toàn được phê duyệt thủ công</span>
-              </div>
-              <div className="flex items-center gap-4 text-[10px] text-slate-500">
-                <span className="flex items-center gap-1"><Check className="w-3 h-3 text-emerald-400" /> Hoàn tiền 7 ngày</span>
-                <span className="flex items-center gap-1"><Check className="w-3 h-3 text-emerald-400" /> Bảo mật SSL</span>
-                <span className="flex items-center gap-1"><Check className="w-3 h-3 text-emerald-400" /> Hỗ trợ 24/7</span>
-              </div>
-            </div>
           </div>
         </div>
       </section>
@@ -899,98 +740,7 @@ export default function AIPlaygroundTool() {
 
           {/* Right: License info */}
           <div className="flex flex-col gap-6">
-            {/* License purchase card */}
-            <div className="glass-panel p-8 flex flex-col gap-6 border-indigo-100 relative overflow-hidden">
-              {/* Background decoration */}
-              <div className="absolute top-0 right-0 w-40 h-40 bg-purple-500/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
-
-              <div className="flex items-start gap-4 relative">
-                <div className="p-4 bg-indigo-50 border border-indigo-100 rounded-2xl shrink-0">
-                  <Key className="w-8 h-8 text-indigo-500" />
-                </div>
-                <div className="flex flex-col gap-1">
-                  <h3 className="text-slate-900 font-bold text-lg">Mua License Key</h3>
-                  <p className="text-slate-400 text-xs leading-relaxed">
-                    Sau khi tải file về, bạn cần mua License Key để kích hoạt tool. Key được kích hoạt theo máy, không giới hạn số video.
-                  </p>
-                </div>
-              </div>
-
-              {/* License tiers */}
-              <div className="flex flex-col gap-3">
-                {[
-                  {
-                    days: 30,
-                    label: 'Gói Thử 1 Tháng',
-                    price: '1.200.000 đ',
-                    original: '1.500.000 đ',
-                    badge: 'Tiết kiệm 20%',
-                    popular: false,
-                  },
-                  {
-                    days: 90,
-                    label: 'Gói 3 Tháng',
-                    price: '3.000.000 đ',
-                    original: '3.600.000 đ',
-                    badge: 'Tiết kiệm 17%',
-                    popular: true,
-                  },
-                  {
-                    days: 365,
-                    label: 'Gói Năm 2025',
-                    price: '9.900.000 đ',
-                    original: '14.400.000 đ',
-                    badge: 'Tiết kiệm 31%',
-                    popular: false,
-                  },
-                ].map((tier) => (
-                  <div
-                    key={tier.days}
-                    className={`p-4 rounded-xl border transition-all cursor-pointer ${
-                      tier.popular
-                        ? 'border-cyan-500/50 bg-blue-600/5'
-                        : 'border-slate-100 bg-white/[0.02] hover:border-slate-200'
-                    }`}
-                  >
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-3">
-                        {tier.popular && (
-                          <div className="bg-blue-600/20 border border-cyan-500/30 text-blue-600 text-[9px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider shrink-0">
-                            Phổ biến nhất
-                          </div>
-                        )}
-                        <div>
-                          <h4 className="text-slate-900 font-bold text-sm">{tier.label}</h4>
-                          <p className="text-slate-500 text-[10px]">Sử dụng {tier.days} ngày, không giới hạn video</p>
-                        </div>
-                      </div>
-                      <div className="flex flex-col items-end gap-0.5">
-                        <span className="text-slate-500 text-[10px] line-through">{tier.original}</span>
-                        <span className="text-slate-900 font-extrabold text-sm">{tier.price}</span>
-                        <span className="text-emerald-400 text-[9px] font-bold">{tier.badge}</span>
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-              {/* CTA */}
-              <button onClick={handleOrder} className="glow-btn w-full py-4 text-sm font-bold cursor-pointer flex items-center justify-center gap-2">
-                <Zap className="w-4 h-4" />
-                <span>Mua License Key Ngay</span>
-              </button>
-
-              <div className="flex flex-col gap-2 text-center">
-                <div className="flex items-center justify-center gap-4 text-[10px] text-slate-500">
-                  <span className="flex items-center gap-1"><Check className="w-3 h-3 text-emerald-400" /> Kích hoạt ngay lập tức</span>
-                  <span className="flex items-center gap-1"><Check className="w-3 h-3 text-emerald-400" /> Hoàn tiền 7 ngày</span>
-                </div>
-                <div className="flex items-center justify-center gap-4 text-[10px] text-slate-500">
-                  <span className="flex items-center gap-1"><Shield className="w-3 h-3 text-emerald-400" /> Bảo mật thanh toán</span>
-                  <span className="flex items-center gap-1"><MessageCircle className="w-3 h-3 text-emerald-400" /> Hỗ trợ 24/7</span>
-                </div>
-              </div>
-            </div>
+            <div className="glass-panel p-8 flex flex-col gap-4 border-indigo-100"><h3 className="text-slate-900 font-bold text-lg">Tư vấn sử dụng công cụ</h3><p className="text-slate-600 text-sm">Đăng ký để được tư vấn về cài đặt và kích hoạt công cụ.</p><a href="#register" className="glow-btn w-fit px-6 py-3 text-sm font-bold">Đăng ký tư vấn</a></div>
 
             {/* How to activate */}
             <div className="glass-panel p-6 flex flex-col gap-4">
@@ -1002,7 +752,7 @@ export default function AIPlaygroundTool() {
                 {[
                   { num: '1', title: 'Tải file ZIP về máy', desc: 'Nhấn nút "Tải file ZIP" bên trái để tải tool về máy tính.' },
                   { num: '2', title: 'Giải nén và cài đặt', desc: 'Giải nén file ZIP, chạy file cấu hình (setup.exe) và làm theo hướng dẫn.' },
-                  { num: '3', title: 'Nhập License Key', desc: 'Sau khi mua, bạn sẽ nhận được License Key qua email/Zalo. Nhập key vào tool để kích hoạt.' },
+                  { num: '3', title: 'Nhập License Key', desc: 'Liên hệ tư vấn để được hướng dẫn kích hoạt công cụ.' },
                   { num: '4', title: 'Bắt đầu tạo video', desc: 'Đã kích hoạt thành công! Giờ tôi có thể tạo video không giới hạn.' },
                 ].map((step) => (
                   <div key={step.num} className="flex items-start gap-3">
@@ -1242,7 +992,7 @@ export default function AIPlaygroundTool() {
                       name="note"
                       value={formData.note}
                       onChange={handleFormChange}
-                      placeholder="VD: Tôi muốn mua gói 3 tháng, máy tính cấu hình AMD Ryzen 7..."
+                      placeholder="VD: Tôi muốn tìm hiểu công cụ tạo video AI..."
                       className="form-input min-h-[80px] resize-none text-sm"
                       rows={3}
                     />

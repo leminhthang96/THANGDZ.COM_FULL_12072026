@@ -39,10 +39,10 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="mt-auto border-t border-slate-200/60 bg-gradient-to-b from-white to-blue-50/40 py-14 px-6">
-      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-10">
+    <footer className="mt-auto border-t border-slate-200/60 bg-gradient-to-b from-white to-blue-50/60 pt-12 sm:pt-16 pb-8">
+      <div className="container-x grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.6fr_0.8fr_1.2fr] gap-10 sm:gap-x-8 sm:gap-y-10">
         {/* Brand Column */}
-        <div className="md:col-span-2 flex flex-col gap-4">
+        <div className="sm:col-span-2 lg:col-span-1 flex flex-col gap-4">
           <Link href="/" className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center font-bold text-white text-sm shadow-md shadow-blue-500/20">
               T
@@ -63,7 +63,7 @@ export default function Footer() {
                 rel={item.href.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
                 aria-label={item.label}
                 title={item.label}
-                className="w-9 h-9 rounded-full bg-blue-50 border border-blue-100 flex items-center justify-center text-blue-500 hover:bg-blue-500 hover:text-white hover:border-blue-500 transition-all duration-300"
+                className="w-10 h-10 rounded-full bg-white shadow-sm border border-blue-100 flex items-center justify-center text-blue-500 hover:bg-blue-500 hover:text-white hover:border-blue-500 transition-all duration-300"
               >
                 {item.icon}
               </a>
@@ -74,7 +74,7 @@ export default function Footer() {
         {/* Quick Links */}
         <div className="flex flex-col gap-4">
           <h4 className="text-slate-800 font-semibold text-sm uppercase tracking-wider">Liên kết</h4>
-          <ul className="flex flex-col gap-2.5 text-sm text-slate-500">
+          <ul className="flex flex-col gap-3 text-sm text-slate-500">
             <li>
               <Link href="/gioi-thieu" className="hover:text-blue-600 transition-colors">Giới thiệu</Link>
             </li>
@@ -93,7 +93,7 @@ export default function Footer() {
         {/* Contact Column */}
         <div className="flex flex-col gap-4">
           <h4 className="text-slate-800 font-semibold text-sm uppercase tracking-wider">Liên hệ</h4>
-          <ul className="flex flex-col gap-2.5 text-sm text-slate-500">
+          <ul className="flex flex-col gap-3 text-sm text-slate-500">
             <li className="flex items-center gap-2">
               <svg className="w-4 h-4 text-blue-400 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
               <a href="https://www.facebook.com/thang.leminh.77920/" target="_blank" rel="noopener noreferrer" className="hover:text-blue-600 transition-colors">Facebook cá nhân</a>
@@ -129,13 +129,13 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto border-t border-slate-200/60 mt-10 pt-6 flex flex-col md:flex-row items-center justify-between text-xs text-slate-400 gap-4">
+      <div className="container-x"><div className="border-t border-slate-200/70 mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-3 text-center sm:text-left">
         <span>&copy; {currentYear} ThangDz — AI Solutions. All rights reserved.</span>
         <div className="flex gap-6">
           <a href="#" className="hover:text-blue-500 transition-colors">Điều khoản sử dụng</a>
           <a href="#" className="hover:text-blue-500 transition-colors">Chính sách bảo mật</a>
         </div>
-      </div>
+      </div></div>
     </footer>
   );
 }

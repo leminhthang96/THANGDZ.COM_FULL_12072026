@@ -204,7 +204,7 @@ export default function AdminDashboard() {
   ];
 
   return (
-    <div className="max-w-7xl mx-auto px-6 py-12 flex flex-col md:flex-row gap-8">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12 flex flex-col md:flex-row gap-8">
       {/* Sidebar Navigation */}
       <aside className="w-full md:w-64 flex flex-col gap-4">
         <div className="glass-panel p-6 flex items-center gap-3">

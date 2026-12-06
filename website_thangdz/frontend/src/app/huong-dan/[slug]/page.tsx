@@ -40,7 +40,7 @@ export default function GuideDetail() {
 
   if (error || !guide) {
     return (
-      <div className="max-w-md mx-auto px-6 py-24 text-center flex flex-col gap-6">
+      <div className="max-w-md mx-auto px-4 sm:px-6 py-24 text-center flex flex-col gap-6">
         <h1 className="text-2xl font-bold text-rose-400">{error || 'Không tìm thấy hướng dẫn.'}</h1>
         <Link href="/huong-dan" className="secondary-btn justify-center">
           <ArrowLeft className="w-4 h-4" />
@@ -64,7 +64,7 @@ export default function GuideDetail() {
   };
 
   return (
-    <div className="max-w-3xl mx-auto px-6 py-12 flex flex-col gap-8">
+    <div className="max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-12 flex flex-col gap-8">
       {/* Back link */}
       <div>
         <Link href="/huong-dan" className="inline-flex items-center gap-1.5 text-sm text-slate-400 hover:text-blue-500 transition-colors">

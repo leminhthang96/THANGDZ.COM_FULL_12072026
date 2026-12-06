@@ -25,10 +25,6 @@ export default function Solutions() {
     fetchServices();
   }, []);
 
-  const formatPrice = (price: number) => {
-    return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(price);
-  };
-
   const getServiceIcon = (type: string) => {
     switch (type) {
       case 'course':
@@ -41,7 +37,7 @@ export default function Solutions() {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-6 flex flex-col gap-12 py-12">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col gap-8 sm:gap-12 py-8 sm:py-12">
       <div className="text-center max-w-3xl mx-auto flex flex-col gap-4">
         <h1 className="text-4xl md:text-5xl font-extrabold text-slate-900">Giải Pháp & Dịch Vụ</h1>
         <p className="text-slate-400 text-base">
@@ -80,11 +76,6 @@ export default function Solutions() {
               </div>
 
               <div className="mt-8 pt-6 border-t border-slate-100 flex flex-col gap-4">
-                <div className="flex justify-between items-center">
-                  <span className="text-xs text-slate-500">Giá trọn gói</span>
-                  <span className="text-2xl font-extrabold text-slate-900">{formatPrice(service.price)}</span>
-                </div>
-                
                 <Link href={`/giai-phap/${service.slug}`} className="glow-btn justify-center w-full py-3 text-sm">
                   Chi tiết giải pháp
                 </Link>
@@ -99,8 +90,8 @@ export default function Solutions() {
         <div className="flex items-center gap-3">
           <ShieldCheck className="w-10 h-10 text-blue-500 shrink-0" />
           <div>
-            <h4 className="text-slate-900 font-bold">Thanh toán An toàn</h4>
-            <p className="text-xs text-slate-400 mt-0.5">Xác nhận giao dịch thủ công qua ngân hàng bảo mật.</p>
+            <h4 className="text-slate-900 font-bold">Tư vấn theo nhu cầu</h4>
+            <p className="text-xs text-slate-400 mt-0.5">Trao đổi trực tiếp để tìm giải pháp phù hợp.</p>
           </div>
         </div>
         <div className="w-px h-12 bg-slate-100 hidden md:block"></div>

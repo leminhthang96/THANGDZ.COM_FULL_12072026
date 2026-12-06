@@ -21,7 +21,7 @@ export default function RootLayout({
     <html lang="vi">
       <body className="flex flex-col min-h-screen">
         <Navbar />
-        <main className="flex-grow pt-20 pb-0">
+        <main className="flex-grow pt-16 sm:pt-[4.5rem]">
           {children}
         </main>
         <ChatBot />

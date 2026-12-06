@@ -11,74 +11,13 @@ from app.api.deps import get_current_user, check_admin
 
 router = APIRouter(prefix="/payments", tags=["Payments"])
 
-# Thong tin tai khoan ngan hang nhan thanh toan ( VietQR )
-BANK_ID = "MB"  # Ngan hang Quan doi
-ACCOUNT_NO = "123456789999"
-ACCOUNT_NAME = "LE MINH THANG"
-
 @router.post("/create", response_model=dict)
 def create_payment_session(
     payment_in: PaymentCreate,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user)
 ):
-    # Kiem tra don hang
-    order = db.query(Order).filter(Order.id == payment_in.order_id).first()
-    if not order:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail="Khong tim thay don hang."
-        )
-    if order.user_id != current_user.id:
-        raise HTTPException(
-            status_code=status.HTTP_403_FORBIDDEN,
-            detail="Don hang khong thuoc ve tai khoan cua ban."
-        )
-    if order.status != "pending":
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail=f"Don hang khong o trang thai thanh toan (Trang thai hien tai: {order.status})."
-        )
-        
-    # Tao thanh toan moi hoac tai su dung thanh toan cu dang pending
-    payment = db.query(Payment).filter(
-        Payment.order_id == order.id, 
-        Payment.status == "pending"
-    ).first()
-    
-    if not payment:
-        payment = Payment(
-            order_id=order.id,
-            user_id=current_user.id,
-            payment_method=payment_in.payment_method,
-            provider="manual",
-            amount=order.total_amount,
-            currency=order.currency,
-            status="pending"
-        )
-        db.add(payment)
-        db.commit()
-        db.refresh(payment)
-        
-    # Tao link QR code dong bang VietQR
-    # Url encode account name
-    import urllib.parse
-    encoded_name = urllib.parse.quote(ACCOUNT_NAME)
-    qr_url = f"https://img.vietqr.io/image/{BANK_ID}-{ACCOUNT_NO}-compact.png?amount={int(order.total_amount)}&addInfo={order.order_code}&accountName={encoded_name}"
-    
-    return {
-        "payment_id": payment.id,
-        "order_id": order.id,
-        "order_code": order.order_code,
-        "amount": order.total_amount,
-        "payment_method": payment.payment_method,
-        "bank_name": "Ngan hang TMCP Quan doi (MBBank)",
-        "account_no": ACCOUNT_NO,
-        "account_name": ACCOUNT_NAME,
-        "memo": order.order_code,
-        "qr_url": qr_url,
-        "status": payment.status
-    }
+    raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Chuc nang thanh toan da ngung. Vui long dang ky tu van.")
 
 
 @router.get("/my-transactions", response_model=list[PaymentOut])

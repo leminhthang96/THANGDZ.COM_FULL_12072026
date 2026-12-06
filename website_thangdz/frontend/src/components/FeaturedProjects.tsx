@@ -92,9 +92,9 @@ function ProjectVisual({ project }: { project: FeaturedProject }) {
   const [primaryImage, ...supportImages] = project.images;
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-slate-50 p-3">
-      <div className="grid gap-3 md:grid-cols-4">
-        <div className="overflow-hidden rounded-lg border border-slate-200 bg-white md:col-span-3">
+    <div className="rounded-xl border border-slate-200 bg-slate-50 p-2 sm:p-3">
+      <div className="grid gap-2 sm:gap-3 sm:grid-cols-4">
+        <div className="overflow-hidden rounded-lg border border-slate-200 bg-white sm:col-span-3">
           <img
             src={primaryImage}
             alt={`${project.title} - hình ảnh chính`}
@@ -102,13 +102,13 @@ function ProjectVisual({ project }: { project: FeaturedProject }) {
             loading="lazy"
           />
         </div>
-        <div className="grid grid-cols-2 gap-3 md:col-span-1 md:grid-cols-1">
+        <div className="grid grid-cols-2 gap-2 sm:gap-3 sm:col-span-1 sm:grid-cols-1">
           {supportImages.slice(0, 2).map((image, index) => (
             <div key={image} className="overflow-hidden rounded-lg border border-slate-200 bg-white">
               <img
                 src={image}
                 alt={`${project.title} - hình ảnh ${index + 2}`}
-                className="aspect-[16/9] h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.03] md:aspect-auto"
+                className="aspect-[16/9] h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.03] sm:aspect-auto"
                 loading="lazy"
               />
             </div>
@@ -121,7 +121,7 @@ function ProjectVisual({ project }: { project: FeaturedProject }) {
 
 function ProjectCard({ project, index }: { project: FeaturedProject; index: number }) {
   return (
-    <article className="group flex h-full flex-col gap-5 rounded-xl border border-slate-200 bg-white p-6 shadow-sm shadow-slate-200/70 transition duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-xl hover:shadow-blue-100/70">
+    <article className="group flex h-full flex-col gap-4 sm:gap-5 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-sm shadow-slate-200/70 transition duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-xl hover:shadow-blue-100/70">
       <div className="flex items-start justify-between gap-4">
         <div className="flex items-start gap-3">
           <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
@@ -129,7 +129,7 @@ function ProjectCard({ project, index }: { project: FeaturedProject; index: numb
           </div>
           <div className="min-w-0">
             <p className="text-[0.7rem] font-extrabold uppercase tracking-wider text-blue-600">{project.category}</p>
-            <h3 className="mt-1 text-2xl font-extrabold leading-snug text-slate-950">{project.title}</h3>
+            <h3 className="mt-1 text-lg sm:text-xl lg:text-2xl font-extrabold leading-snug text-slate-950">{project.title}</h3>
           </div>
         </div>
         <span className="shrink-0 rounded-full border border-blue-100 bg-blue-50 px-3 py-1 text-xs font-bold text-blue-600">
@@ -142,7 +142,7 @@ function ProjectCard({ project, index }: { project: FeaturedProject; index: numb
         <span>{project.client}</span>
       </p>
 
-      <p className="text-[0.95rem] leading-relaxed text-slate-600">{project.summary}</p>
+      <p className="text-sm sm:text-[0.95rem] leading-relaxed text-slate-600">{project.summary}</p>
 
       <div className="rounded-xl border border-blue-100 bg-blue-50/70 p-4 text-sm leading-relaxed text-slate-700">
         <strong className="text-slate-950">Giá trị triển khai:</strong> {project.value}
@@ -158,7 +158,7 @@ function ProjectCard({ project, index }: { project: FeaturedProject; index: numb
 
       <ProjectVisual project={project} />
 
-      <div className="mt-auto flex items-center justify-between border-t border-slate-100 pt-4 text-xs text-slate-400">
+      <div className="mt-auto flex flex-wrap gap-2 items-center justify-between border-t border-slate-100 pt-4 text-xs text-slate-400">
         <span className="inline-flex items-center gap-1.5">
           <Sparkles className="h-3.5 w-3.5" />
           Case chọn lọc
@@ -180,16 +180,16 @@ export default function FeaturedProjects({
   className?: string;
 }) {
   return (
-    <section className={`${compact ? 'py-6' : 'py-24'} ${className}`}>
-      <div className="mx-auto flex max-w-7xl flex-col gap-10 px-6">
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm shadow-slate-200/70 md:p-8">
-          <div className="grid gap-8 lg:grid-cols-[1fr_0.9fr] lg:items-center">
+    <section className={`${compact ? 'py-6' : 'section'} ${className}`}>
+      <div className="container-x flex flex-col gap-6 sm:gap-10">
+        <div className="relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-5 shadow-sm shadow-slate-200/70 sm:p-8 md:p-10">
+          <div className="relative grid gap-6 sm:gap-8 lg:grid-cols-[1fr_0.9fr] lg:items-center">
             <div className="flex max-w-3xl flex-col gap-4">
               <span className="eyebrow">
                 <Layers3 className="h-4 w-4" />
                 <span>Case study chọn lọc</span>
               </span>
-              <h2 className="text-3xl font-extrabold leading-tight text-slate-950 md:text-4xl">
+              <h2 className="section-title text-slate-950">
                 Một vài dự án tiêu biểu từ hơn <span className="text-gradient">20 dự án đã triển khai</span>
               </h2>
               <p className="text-sm leading-relaxed text-slate-500 md:text-base">
@@ -197,10 +197,10 @@ export default function FeaturedProjects({
               </p>
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
               {projectStats.map((stat) => (
-                <div key={stat.value} className="rounded-xl border border-slate-200 bg-slate-50 px-5 py-4">
-                  <p className="text-xl font-extrabold text-gradient md:text-2xl">{stat.value}</p>
+                <div key={stat.value} className="rounded-2xl border border-slate-200 bg-gradient-to-br from-slate-50 to-blue-50/50 px-4 py-3.5 sm:px-5 sm:py-4">
+                  <p className="text-lg font-extrabold text-gradient sm:text-xl md:text-2xl">{stat.value}</p>
                   <p className="mt-1 text-xs font-semibold text-slate-500 md:text-sm">{stat.label}</p>
                 </div>
               ))}
@@ -208,7 +208,7 @@ export default function FeaturedProjects({
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-5 sm:gap-6 lg:grid-cols-2">
           {featuredProjects.map((project, index) => (
             <ProjectCard key={project.title} project={project} index={index} />
           ))}

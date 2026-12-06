@@ -3,8 +3,8 @@
 
 import { useState, useEffect, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { api, User, Order } from '@/lib/api';
-import { LogOut, User as UserIcon, Lock, Mail, Phone, ShoppingBag, CreditCard, Shield, CheckCircle2 } from 'lucide-react';
+import { api, User } from '@/lib/api';
+import { LogOut, User as UserIcon, Lock, Mail, Phone, Shield, CheckCircle2 } from 'lucide-react';
 
 function AccountContent() {
   const router = useRouter();
@@ -15,7 +15,6 @@ function AccountContent() {
   const [activeTab, setActiveTab] = useState(initialTab);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [currentUser, setCurrentUser] = useState<User | null>(null);
-  const [myOrders, setMyOrders] = useState<Order[]>([]);
   const [loading, setLoading] = useState(false);
   
   // Login Form States
@@ -52,8 +51,6 @@ function AccountContent() {
       setEditName(user.full_name || '');
       setEditPhone(user.phone || '');
       
-      const orders = await api.getMyOrders();
-      setMyOrders(orders);
     } catch (err) {
       // Token het han hoac loi
       api.logout();
@@ -127,32 +124,14 @@ function AccountContent() {
     api.logout();
     setIsLoggedIn(false);
     setCurrentUser(null);
-    setMyOrders([]);
     router.push('/');
     router.refresh();
-  };
-
-  const formatPrice = (price: number) => {
-    return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(price);
-  };
-
-  const getStatusBadge = (status: string) => {
-    switch (status) {
-      case 'paid':
-        return 'text-emerald-300 bg-emerald-500/10 border-emerald-500/20';
-      case 'pending':
-        return 'text-amber-300 bg-amber-500/10 border-amber-500/20';
-      case 'cancelled':
-        return 'text-slate-400 bg-slate-50 border-slate-100';
-      default:
-        return 'text-rose-300 bg-rose-500/10 border-rose-500/20';
-    }
   };
 
   // RENDER LOGGED IN DASHBOARD
   if (isLoggedIn && currentUser) {
     return (
-      <div className="max-w-6xl mx-auto px-6 py-12 flex flex-col gap-12">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 flex flex-col gap-8 sm:gap-12">
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 border-b border-slate-100 pb-8">
           <div>
             <h1 className="text-3xl font-extrabold text-slate-900">Xin chào, {currentUser.full_name || currentUser.email}</h1>
@@ -230,70 +209,7 @@ function AccountContent() {
             </div>
           </div>
 
-          {/* Column 2 & 3: Order History */}
-          <div className="md:col-span-2 flex flex-col gap-6">
-            <div className="glass-panel p-6">
-              <h2 className="text-lg font-bold text-slate-900 mb-6 flex items-center gap-2">
-                <ShoppingBag className="w-5 h-5 text-indigo-500" />
-                <span>Lịch sử đơn hàng</span>
-              </h2>
-
-              {loading ? (
-                <div className="text-slate-500 text-sm py-6 text-center">Đang tải lịch sử đơn hàng...</div>
-              ) : myOrders.length === 0 ? (
-                <div className="text-slate-500 text-sm py-12 text-center flex flex-col gap-4">
-                  <span>Bạn chưa đặt mua dịch vụ nào.</span>
-                  <button onClick={() => router.push('/giai-phap')} className="glow-btn text-xs py-2 px-4 max-w-xs mx-auto">
-                    Mua dịch vụ ngay
-                  </button>
-                </div>
-              ) : (
-                <div className="flex flex-col gap-4">
-                  {myOrders.map((order) => (
-                    <div key={order.id} className="border border-slate-100 bg-white p-4 rounded-xl flex flex-col gap-4 hover:border-slate-200 transition-colors">
-                      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
-                        <div className="flex flex-col">
-                          <span className="font-bold text-slate-900 text-sm">{order.order_code}</span>
-                          <span className="text-[10px] text-slate-500 mt-0.5">Đặt lúc: {new Date(order.created_at).toLocaleString('vi-VN')}</span>
-                        </div>
-                        <span className={`text-xs px-2.5 py-0.5 rounded-full border font-semibold ${getStatusBadge(order.status)}`}>
-                          {order.status.toUpperCase()}
-                        </span>
-                      </div>
-
-                      {/* Items */}
-                      <div className="flex flex-col gap-2.5">
-                        {order.items.map((item) => (
-                          <div key={item.id} className="flex justify-between items-center text-xs">
-                            <span className="text-slate-600 font-medium">{item.service?.name} (x{item.quantity})</span>
-                            <span className="text-slate-900 font-bold">{formatPrice(item.total_price)}</span>
-                          </div>
-                        ))}
-                      </div>
-
-                      {/* Footer */}
-                      <div className="flex items-center justify-between border-t border-slate-100 pt-3 mt-1">
-                        <div>
-                          <span className="text-[10px] text-slate-500">Tổng thanh toán</span>
-                          <div className="font-extrabold text-slate-900 text-sm">{formatPrice(order.total_amount)}</div>
-                        </div>
-
-                        {order.status === 'pending' && (
-                          <button 
-                            onClick={() => router.push(`/thanh-toan?orderId=${order.id}`)}
-                            className="glow-btn text-[10px] py-1.5 px-4 flex items-center gap-1"
-                          >
-                            <CreditCard className="w-3.5 h-3.5" />
-                            <span>Thanh toán ngay</span>
-                          </button>
-                        )}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-          </div>
+          <div className="md:col-span-2 flex flex-col gap-4"><h2 className="text-lg font-bold text-slate-900">Tìm hiểu giải pháp</h2><p className="text-sm text-slate-600">Xem các giải pháp hoặc đăng ký lịch tư vấn phù hợp với nhu cầu của bạn.</p><div className="flex flex-wrap gap-3"><button onClick={() => router.push('/giai-phap')} className="secondary-btn">Xem giải pháp</button><button onClick={() => router.push('/#dat-lich-meet')} className="glow-btn">Đăng ký tư vấn</button></div></div>
         </div>
       </div>
     );
@@ -301,7 +217,7 @@ function AccountContent() {
 
   // RENDER LOGIN / REGISTER FORMS
   return (
-    <div className="max-w-md mx-auto px-6 py-12">
+    <div className="max-w-md mx-auto px-4 sm:px-6 py-8 sm:py-12">
       <div className="glass-panel p-8">
         {/* Tab Selector */}
         <div className="flex border-b border-slate-100 mb-8">

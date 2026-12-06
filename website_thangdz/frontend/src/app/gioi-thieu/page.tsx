@@ -42,7 +42,7 @@ export default function About() {
   ];
 
   return (
-    <div className="max-w-6xl mx-auto px-6 flex flex-col gap-16 py-12">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col gap-12 sm:gap-16 py-8 sm:py-12">
       {/* Introduction Header */}
       <section className="grid grid-cols-1 lg:grid-cols-5 gap-8 items-center">
         <div className="lg:col-span-3 flex flex-col gap-6 text-center lg:text-left">

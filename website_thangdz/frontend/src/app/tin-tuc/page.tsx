@@ -31,7 +31,7 @@ export default function Blog() {
   }, [activeCategory]);
 
   return (
-    <div className="max-w-7xl mx-auto px-6 flex flex-col gap-12 py-12">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col gap-8 sm:gap-12 py-8 sm:py-12">
       {/* Page header */}
       <div className="text-center max-w-2xl mx-auto flex flex-col gap-4">
         <h1 className="text-4xl md:text-5xl font-extrabold text-slate-900">Tin Tức Công Nghệ</h1>

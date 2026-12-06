@@ -4,15 +4,24 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { Menu, X, User, LogOut, Shield } from 'lucide-react';
+import { Menu, X, User, LogOut, Shield, ArrowRight, ChevronRight } from 'lucide-react';
 import { api } from '@/lib/api';
+
+const navLinks = [
+  { name: 'Giới thiệu', path: '/gioi-thieu' },
+  { name: 'Giải pháp', path: '/giai-phap' },
+  { name: 'Quy trình', path: '/#quy-trinh', isScroll: true },
+  { name: 'FAQ', path: '/#faq', isScroll: true },
+  { name: 'Hướng dẫn', path: '/huong-dan' },
+  { name: 'Tin tức', path: '/tin-tuc' },
+];
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [userRole, setUserRole] = useState<string | null>(null);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
-  
+
   const pathname = usePathname();
   const router = useRouter();
 
@@ -26,16 +35,27 @@ export default function Navbar() {
 
   // Handle scroll effect
   useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 20) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
-      }
-    };
-    window.addEventListener('scroll', handleScroll);
+    const handleScroll = () => setIsScrolled(window.scrollY > 12);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  // Lock body scroll while mobile menu is open + close on Escape / desktop resize
+  useEffect(() => {
+    if (!isOpen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setIsOpen(false);
+    const onResize = () => window.innerWidth >= 1024 && setIsOpen(false);
+    window.addEventListener('keydown', onKey);
+    window.addEventListener('resize', onResize);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener('keydown', onKey);
+      window.removeEventListener('resize', onResize);
+    };
+  }, [isOpen]);
 
   const handleLogout = () => {
     api.logout();
@@ -46,73 +66,70 @@ export default function Navbar() {
     router.refresh();
   };
 
+  const scrollToId = (id: string) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+  };
+
   const handleScrollToMeet = (e: React.MouseEvent) => {
     e.preventDefault();
+    setIsOpen(false);
     if (pathname === '/') {
-      const element = document.getElementById('dat-lich-meet');
-      if (element) {
-        element.scrollIntoView({ behavior: 'smooth' });
-      }
+      scrollToId('dat-lich-meet');
     } else {
       router.push('/#dat-lich-meet');
     }
-    setIsOpen(false);
   };
 
-  const navLinks = [
-    { name: 'Giới thiệu', path: '/gioi-thieu' },
-    { name: 'Giải pháp', path: '/giai-phap' },
-    { name: 'Quy trình', path: '/#quy-trinh', isScroll: true },
-    { name: 'FAQ', path: '/#faq', isScroll: true },
-    { name: 'Hướng dẫn', path: '/huong-dan' },
-    { name: 'Tin tức', path: '/tin-tuc' },
-  ];
+  const handleLinkClick = (link: (typeof navLinks)[number]) => (e: React.MouseEvent) => {
+    setIsOpen(false);
+    if (link.isScroll && pathname === '/') {
+      e.preventDefault();
+      scrollToId(link.path.replace('/#', ''));
+    }
+  };
+
+  const isActive = (path: string) =>
+    !path.includes('#') && (pathname === path || (path !== '/' && pathname.startsWith(path + '/')));
 
   return (
-    <nav className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
-      isScrolled 
-        ? 'py-3 bg-white/90 backdrop-blur-md border-b border-slate-200/60 shadow-sm shadow-blue-100/30' 
-        : 'py-5 bg-white/60 backdrop-blur-sm'
-    }`}>
-      <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
-        {/* Logo */}
-        <Link href="/" className="flex items-center gap-2.5 group">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center font-bold text-white text-lg shadow-md shadow-blue-500/20 group-hover:scale-105 transition-transform duration-300">
-            T
-          </div>
-          <div className="flex flex-col">
-            <span className="font-extrabold text-base tracking-tight text-slate-800 leading-none">
-              ThangDz
-            </span>
-            <span className="text-[9px] tracking-widest text-blue-500 uppercase font-semibold mt-0.5">
-              AI Solutions
-            </span>
-          </div>
-        </Link>
+    <>
+      <nav
+        className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
+          isScrolled || isOpen
+            ? 'bg-white/90 backdrop-blur-xl border-b border-slate-200/70 shadow-[0_8px_30px_rgba(15,23,42,0.06)]'
+            : 'bg-white/50 backdrop-blur-md border-b border-transparent'
+        }`}
+      >
+        <div className="container-x flex h-16 sm:h-[4.5rem] items-center justify-between gap-4">
+          {/* Logo */}
+          <Link href="/" className="flex items-center gap-2.5 group shrink-0" aria-label="ThangDz - Trang chủ">
+            <div className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-blue-500 via-blue-600 to-indigo-700 flex items-center justify-center font-extrabold text-white text-lg shadow-lg shadow-blue-500/25 group-hover:scale-105 group-hover:rotate-[-4deg] transition-transform duration-300">
+              T
+              <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-white" />
+            </div>
+            <div className="flex flex-col">
+              <span className="font-extrabold text-base sm:text-[1.05rem] tracking-tight text-slate-900 leading-none">
+                ThangDz
+              </span>
+              <span className="text-[9px] sm:text-[10px] tracking-[0.18em] text-blue-600 uppercase font-bold mt-1">
+                AI Solutions
+              </span>
+            </div>
+          </Link>
 
-        {/* Desktop Navigation */}
-        <div className="hidden md:flex items-center gap-8">
-          <div className="flex items-center gap-6">
+          {/* Desktop Navigation */}
+          <div className="hidden lg:flex items-center gap-1 rounded-full border border-slate-200/70 bg-white/70 p-1 shadow-sm">
             {navLinks.map((link) => {
-              const isActive = pathname === link.path;
-              const handleLinkClick = (e: React.MouseEvent) => {
-                if (link.isScroll && pathname === '/') {
-                  e.preventDefault();
-                  const targetId = link.path.replace('/#', '');
-                  const element = document.getElementById(targetId);
-                  if (element) {
-                    element.scrollIntoView({ behavior: 'smooth' });
-                  }
-                  setIsOpen(false);
-                }
-              };
+              const active = isActive(link.path);
               return (
-                <Link 
-                  key={link.path} 
+                <Link
+                  key={link.path}
                   href={link.path}
-                  onClick={handleLinkClick}
-                  className={`text-sm font-medium tracking-wide transition-colors hover:text-blue-600 ${
-                    isActive ? 'text-blue-600 font-semibold' : 'text-slate-500'
+                  onClick={handleLinkClick(link)}
+                  className={`px-3.5 xl:px-4 py-2 rounded-full text-sm font-semibold transition-all duration-200 ${
+                    active
+                      ? 'bg-blue-600 text-white shadow-md shadow-blue-500/25'
+                      : 'text-slate-600 hover:text-blue-700 hover:bg-blue-50'
                   }`}
                 >
                   {link.name}
@@ -121,134 +138,150 @@ export default function Navbar() {
             })}
           </div>
 
-          <div className="flex items-center gap-3 border-l border-slate-200 pl-6">
-            <button 
-              onClick={handleScrollToMeet}
-              className="text-xs bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-medium py-2.5 px-5 rounded-full shadow-md shadow-blue-500/20 transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-blue-500/25 cursor-pointer"
-            >
-              Liên hệ tư vấn
-            </button>
+          <div className="hidden lg:flex items-center gap-2 shrink-0">
             {isLoggedIn ? (
-              <div className="flex items-center gap-3">
+              <>
                 {userRole === 'admin' && (
-                  <Link 
+                  <Link
                     href="/admin"
-                    className="flex items-center gap-1.5 text-xs bg-blue-50 text-blue-600 border border-blue-200 px-3 py-1.5 rounded-full hover:bg-blue-100 transition-colors"
+                    className="flex items-center gap-1.5 text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200 px-3 py-2 rounded-full hover:bg-blue-100 transition-colors"
                   >
                     <Shield className="w-3.5 h-3.5" />
                     <span>Admin</span>
                   </Link>
                 )}
-                <Link 
+                <Link
                   href="/tai-khoan"
-                  className="flex items-center gap-1.5 text-sm text-slate-500 hover:text-blue-600 transition-colors"
+                  className="flex items-center gap-1.5 text-sm font-semibold text-slate-600 hover:text-blue-700 px-3 py-2 rounded-full hover:bg-blue-50 transition-colors"
                 >
                   <User className="w-4 h-4" />
                   <span>Hồ sơ</span>
                 </Link>
-                <button 
+                <button
                   onClick={handleLogout}
-                  className="flex items-center gap-1 text-sm text-red-400 hover:text-red-500 cursor-pointer bg-transparent border-none"
+                  aria-label="Đăng xuất"
+                  title="Đăng xuất"
+                  className="flex items-center justify-center w-9 h-9 rounded-full text-slate-400 hover:text-red-500 hover:bg-red-50 cursor-pointer bg-transparent border-none transition-colors"
                 >
                   <LogOut className="w-4 h-4" />
                 </button>
-              </div>
+              </>
             ) : (
-              <Link href="/tai-khoan?tab=login" className="glow-btn text-xs py-2 px-5">
-                Đăng nhập
-              </Link>
-            )}
-          </div>
-        </div>
-
-        {/* Mobile Menu Button */}
-        <button 
-          onClick={() => setIsOpen(!isOpen)}
-          className="md:hidden text-slate-600 hover:text-blue-600 focus:outline-none cursor-pointer bg-transparent border-none"
-        >
-          {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-        </button>
-      </div>
-
-      {/* Mobile Menu Dropdown */}
-      {isOpen && (
-        <div className="md:hidden absolute top-full left-0 w-full bg-white/98 border-b border-slate-200 backdrop-blur-lg px-6 py-6 flex flex-col gap-6 shadow-xl shadow-blue-100/20">
-          <div className="flex flex-col gap-4">
-            {navLinks.map((link) => {
-              const isActive = pathname === link.path;
-              const handleLinkClick = (e: React.MouseEvent) => {
-                setIsOpen(false);
-                if (link.isScroll && pathname === '/') {
-                  e.preventDefault();
-                  const targetId = link.path.replace('/#', '');
-                  const element = document.getElementById(targetId);
-                  if (element) {
-                    element.scrollIntoView({ behavior: 'smooth' });
-                  }
-                }
-              };
-              return (
-                <Link 
-                  key={link.path} 
-                  href={link.path}
-                  onClick={handleLinkClick}
-                  className={`text-lg font-medium transition-colors ${
-                    isActive ? 'text-blue-600' : 'text-slate-600'
-                  }`}
-                >
-                  {link.name}
-                </Link>
-              );
-            })}
-          </div>
-
-          <div className="border-t border-slate-100 pt-6 flex flex-col gap-4">
-            <button 
-              onClick={handleScrollToMeet}
-              className="w-full text-center py-3 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-medium rounded-full shadow-md shadow-blue-500/20 transition-all duration-300 cursor-pointer"
-            >
-              Liên hệ tư vấn
-            </button>
-            {isLoggedIn ? (
-              <div className="flex flex-col gap-4">
-                {userRole === 'admin' && (
-                  <Link 
-                    href="/admin"
-                    onClick={() => setIsOpen(false)}
-                    className="flex items-center gap-2 text-blue-600"
-                  >
-                    <Shield className="w-5 h-5" />
-                    <span>Admin Dashboard</span>
-                  </Link>
-                )}
-                <Link 
-                  href="/tai-khoan"
-                  onClick={() => setIsOpen(false)}
-                  className="flex items-center gap-2 text-slate-600"
-                >
-                  <User className="w-5 h-5" />
-                  <span>Trang cá nhân</span>
-                </Link>
-                <button 
-                  onClick={handleLogout}
-                  className="flex items-center gap-2 text-red-400 w-full text-left bg-transparent border-none text-lg cursor-pointer"
-                >
-                  <LogOut className="w-5 h-5" />
-                  <span>Đăng xuất</span>
-                </button>
-              </div>
-            ) : (
-              <Link 
-                href="/tai-khoan?tab=login" 
-                onClick={() => setIsOpen(false)}
-                className="glow-btn text-center justify-center py-3"
+              <Link
+                href="/tai-khoan?tab=login"
+                className="text-sm font-semibold text-slate-600 hover:text-blue-700 px-3 py-2 rounded-full hover:bg-blue-50 transition-colors"
               >
                 Đăng nhập
               </Link>
             )}
+            <button onClick={handleScrollToMeet} className="glow-btn text-sm !py-2.5 !px-5">
+              <span>Liên hệ tư vấn</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          </div>
+
+          {/* Mobile / tablet actions */}
+          <div className="flex lg:hidden items-center gap-2">
+            <button
+              onClick={handleScrollToMeet}
+              className="hidden sm:inline-flex glow-btn text-xs !py-2 !px-4"
+            >
+              Liên hệ tư vấn
+            </button>
+            <button
+              onClick={() => setIsOpen((v) => !v)}
+              aria-label={isOpen ? 'Đóng menu' : 'Mở menu'}
+              aria-expanded={isOpen}
+              className="flex items-center justify-center w-10 h-10 rounded-xl border border-slate-200 bg-white/80 text-slate-700 hover:text-blue-600 hover:border-blue-200 cursor-pointer transition-colors"
+            >
+              {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
           </div>
         </div>
-      )}
-    </nav>
+      </nav>
+
+      {/* Mobile / tablet menu */}
+      <div
+        className={`lg:hidden fixed inset-0 z-40 transition-opacity duration-300 ${
+          isOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+        }`}
+        aria-hidden={!isOpen}
+      >
+        <div className="absolute inset-0 bg-slate-900/30 backdrop-blur-sm" onClick={() => setIsOpen(false)} />
+        <div
+          className={`absolute left-0 right-0 top-16 sm:top-[4.5rem] max-h-[calc(100dvh-4rem)] overflow-y-auto bg-white border-b border-slate-200 shadow-2xl shadow-slate-900/10 transition-transform duration-300 ${
+            isOpen ? 'translate-y-0' : '-translate-y-4'
+          }`}
+        >
+          <div className="container-x py-5 sm:py-6 flex flex-col gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              {navLinks.map((link) => {
+                const active = isActive(link.path);
+                return (
+                  <Link
+                    key={link.path}
+                    href={link.path}
+                    onClick={handleLinkClick(link)}
+                    className={`flex items-center justify-between rounded-xl px-4 py-3.5 text-base font-semibold transition-colors ${
+                      active
+                        ? 'bg-blue-50 text-blue-700 border border-blue-100'
+                        : 'text-slate-700 border border-transparent hover:bg-slate-50'
+                    }`}
+                  >
+                    <span>{link.name}</span>
+                    <ChevronRight className={`w-4 h-4 ${active ? 'text-blue-500' : 'text-slate-300'}`} />
+                  </Link>
+                );
+              })}
+            </div>
+
+            <div className="border-t border-slate-100 pt-5 flex flex-col gap-3">
+              {isLoggedIn ? (
+                <div className="grid grid-cols-2 gap-2">
+                  {userRole === 'admin' && (
+                    <Link
+                      href="/admin"
+                      onClick={() => setIsOpen(false)}
+                      className="col-span-2 flex items-center gap-2 rounded-xl bg-blue-50 px-4 py-3 font-semibold text-blue-700"
+                    >
+                      <Shield className="w-5 h-5" />
+                      <span>Admin Dashboard</span>
+                    </Link>
+                  )}
+                  <Link
+                    href="/tai-khoan"
+                    onClick={() => setIsOpen(false)}
+                    className="flex items-center justify-center gap-2 rounded-xl border border-slate-200 px-4 py-3 font-semibold text-slate-700"
+                  >
+                    <User className="w-5 h-5" />
+                    <span>Hồ sơ</span>
+                  </Link>
+                  <button
+                    onClick={handleLogout}
+                    className="flex items-center justify-center gap-2 rounded-xl border border-red-100 bg-red-50/60 px-4 py-3 font-semibold text-red-500 cursor-pointer"
+                  >
+                    <LogOut className="w-5 h-5" />
+                    <span>Đăng xuất</span>
+                  </button>
+                </div>
+              ) : (
+                <Link
+                  href="/tai-khoan?tab=login"
+                  onClick={() => setIsOpen(false)}
+                  className="secondary-btn w-full !py-3"
+                >
+                  <User className="w-4 h-4" />
+                  Đăng nhập
+                </Link>
+              )}
+              <button onClick={handleScrollToMeet} className="glow-btn w-full !py-3.5">
+                <span>Liên hệ tư vấn miễn phí</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </>
   );
 }
