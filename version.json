@@ -1,5 +1,5 @@
 {
-  "version": "1.2.40",
+  "version": "1.2.41",
   "update_url": "https://pub-0465623ce76c44d1b5c3be680aaf56f7.r2.dev/thangdz_update",
-  "changelog": "Admin: tach menu Huong dan mien phi / Kho tai lieu / Tin tuc, moi muc co them sua xoa rieng, loc theo danh muc; form soan bai 2 cot kieu WordPress (dang bai, danh muc, cap do, anh dai dien)."
+  "changelog": "Portfolio: them anh so mi xanh vao phan Kinh nghiem, viet lai kinh nghiem lam viec theo CV (PLT C&P, Freelance, Marketing & TMDT) kem ket qua va cong nghe."
 }

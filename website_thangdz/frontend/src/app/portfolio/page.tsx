@@ -213,28 +213,61 @@ const toolkit: { title: string; daily: string[]; also: string[] }[] = [
   { title: 'Low-code', daily: ['WordPress', 'Ladipage', 'GPM Login'], also: ['GoLogin', 'GenLogin', 'Larksuite'] },
 ];
 
-const experience = [
+type Experience = {
+  period: string;
+  role: string;
+  company: string;
+  current?: boolean;
+  result?: string;
+  subRoles?: { period: string; title: string }[];
+  points: string[];
+  tags?: string[];
+};
+
+const experience: Experience[] = [
   {
     period: '02/2026 – 12/2026',
     role: 'Leader AI Automation & Chuyển đổi số',
     company: 'Công ty Cổ phần PLT C&P',
     current: true,
+    result:
+      'Nhiều chatbot AI trên Fanpage, Zalo, Telegram, Larksuite; tool video AI chạy 10 luồng GPM; landing page AI “Bạn là người thứ 5” cho chiến dịch Betagen.',
     points: [
       'Vibe coding web và ứng dụng nội bộ với Claude Code, Codex, Antigravity; dựng website plttechhub.com.',
-      'Xây workflow n8n cho chatbot AI, tạo ảnh/video AI, tự đăng YouTube, Facebook, Telegram.',
-      'Nghiên cứu và triển khai AI Agent: Hermes Agent, OpenClaw, Claude cho các tác vụ vận hành.',
-      'Dùng WordPress, Ladipage, GPM để chuyển đổi số nhanh; self-host n8n, Supabase và deploy lên VPS.',
+      'Xây workflow n8n cho chatbot AI, tạo ảnh/video AI, tự đăng bài YouTube, Facebook, Telegram.',
+      'Nghiên cứu, triển khai AI Agent (Hermes Agent, OpenClaw, Claude) cho tác vụ vận hành.',
+      'Chuyển đổi số nhanh bằng WordPress, Ladipage, GPM; self-host n8n, Supabase, deploy lên VPS.',
     ],
+    tags: ['n8n', 'Claude Code', 'Hermes Agent', 'OpenClaw', 'Supabase', 'VPS'],
   },
   {
     period: '06/2022 – 02/2026',
     role: 'Lập trình viên tool automation',
     company: 'Freelance',
+    result: 'Hơn 10 tool đa luồng đã thương mại hoá, có thu nhập từ bán tool.',
     points: [
-      'Viết tool đa luồng cho web, Android, iOS bằng Python và C#; đã thương mại hoá hơn 10 tool.',
+      'Tool đa luồng cho web (Playwright, Selenium, Request API), Android (uiautomator2), iPhone (AutoTouch).',
+      'Crawl dữ liệu với Scrapy, BeautifulSoup; làm việc với MySQL, PostgreSQL, SQL Server.',
       'Kết hợp n8n, Make với Python và API AI để tự động hoá sản xuất nội dung.',
-      'Dựng chatbot bán hàng, đối soát thanh toán tự động cho các cửa hàng online.',
+      'Chatbot bán hàng, bot Telegram, đối soát thanh toán tự động cho cửa hàng online.',
     ],
+    tags: ['Python', 'C#', 'Playwright', 'Selenium', 'Scrapy', 'Make'],
+  },
+  {
+    period: '01/2018 – 05/2025',
+    role: 'Marketing & Thương mại điện tử',
+    company: 'GuHappy · Edumall · CIVI',
+    subRoles: [
+      { period: '04/2019 – 05/2025', title: 'Chủ hộ kinh doanh TMĐT — GuHappy' },
+      { period: '07/2018 – 04/2019', title: 'Chuyên viên Marketing — Edumall' },
+      { period: '01/2018 – 06/2018', title: 'Nhân viên quảng cáo Facebook — CIVI' },
+    ],
+    points: [
+      'Chạy quảng cáo Facebook Ads; bán hàng trên Shopee, Lazada, TikTok Shop, Facebook, Zalo.',
+      'Chỉnh sửa video, hình ảnh cho nội dung quảng cáo với CapCut, Camtasia, Canva.',
+      'Xây kênh và viết content cơ bản trên Facebook, TikTok, YouTube; làm landing page bán hàng.',
+    ],
+    tags: ['Facebook Ads', 'Shopee', 'TikTok Shop', 'CapCut', 'Canva'],
   },
 ];
 
@@ -700,12 +733,44 @@ export default function PortfolioPage() {
       {/* ============================== EXPERIENCE ============================== */}
       <section id="kinh-nghiem" className="scroll-mt-20 border-t border-[#E2E8F0] bg-white py-16 sm:py-20 lg:py-24">
         <div className="container-x flex flex-col gap-10 lg:flex-row lg:gap-16">
-          <div className="lg:w-[32%] lg:shrink-0">
+          <div className="lg:sticky lg:top-24 lg:w-[32%] lg:shrink-0 lg:self-start">
             <Eyebrow no="03">Kinh nghiệm</Eyebrow>
             <Title className="mt-4">Từ viết tool automation đến dẫn dắt AI cho doanh nghiệp.</Title>
             <p className="mt-4 text-[0.95rem] leading-relaxed text-[#64748B]">
               Hơn 4 năm lập trình tool và tự động hoá, hiện phụ trách AI Automation &amp; chuyển đổi số tại PLT C&amp;P.
+              Từ 2018 đã làm marketing, quảng cáo và bán hàng online.
             </p>
+            {/* Ảnh chân dung sơ mi xanh */}
+            <div className="relative mx-auto mt-8 flex w-full max-w-[380px] items-end overflow-hidden rounded-3xl bg-gradient-to-br from-blue-500 via-blue-600 to-blue-800 px-6 pt-10 lg:max-w-none">
+              <div aria-hidden className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-white/10" />
+              <div aria-hidden className="pointer-events-none absolute -bottom-20 -left-10 h-48 w-48 rounded-full bg-sky-300/20" />
+              <div className="absolute left-5 top-5 z-10 flex flex-col gap-1 text-white">
+                <span className="text-xs font-semibold uppercase tracking-[0.16em] text-blue-100">Lê Minh Thắng</span>
+                <span className="text-sm font-bold">Leader AI Automation</span>
+              </div>
+              <img
+                src="/chandung-somi.webp"
+                alt="Lê Minh Thắng mặc áo sơ mi xanh"
+                width={696}
+                height={897}
+                loading="lazy"
+                className="relative mx-auto mt-6 h-auto w-[82%] max-w-[330px] drop-shadow-2xl"
+              />
+            </div>
+            <div className="mx-auto mt-4 grid w-full max-w-[380px] grid-cols-3 gap-2 rounded-2xl border border-[#E2E8F0] bg-white px-3 py-4 text-center lg:max-w-none">
+              <div>
+                <div className="text-xl font-extrabold leading-none text-blue-700">4+</div>
+                <div className="mt-1 text-[10.5px] font-medium leading-tight text-slate-500">năm lập trình tool</div>
+              </div>
+              <div className="border-x border-slate-200">
+                <div className="text-xl font-extrabold leading-none text-blue-700">10+</div>
+                <div className="mt-1 text-[10.5px] font-medium leading-tight text-slate-500">tool đã thương mại hoá</div>
+              </div>
+              <div>
+                <div className="text-xl font-extrabold leading-none text-blue-700">20+</div>
+                <div className="mt-1 text-[10.5px] font-medium leading-tight text-slate-500">công cụ AI đã dùng</div>
+              </div>
+            </div>
           </div>
           <ol className="flex-1 border-t border-[#E2E8F0]">
             {experience.map((e) => (
@@ -717,6 +782,22 @@ export default function PortfolioPage() {
                 <div>
                   <h3 className="text-lg font-bold text-[#0F172A]">{e.role}</h3>
                   <p className="text-[0.95rem] font-medium text-[#1D4ED8]">{e.company}</p>
+                  {e.subRoles && (
+                    <ul className="mt-3 flex flex-col gap-1 rounded-xl bg-[#F8FAFC] px-4 py-3">
+                      {e.subRoles.map((r) => (
+                        <li key={r.period} className="flex flex-col text-[0.9rem] sm:flex-row sm:gap-3">
+                          <span className={`${MONO} shrink-0 text-[12px] font-semibold text-[#64748B] sm:w-[9.5rem] sm:pt-0.5`}>{r.period}</span>
+                          <span className="font-medium text-[#334155]">{r.title}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  {e.result && (
+                    <p className="mt-3 rounded-xl border border-[#BFDBFE] bg-[#EFF6FF] px-4 py-3 text-[0.92rem] leading-relaxed text-[#1E3A8A]">
+                      <span className="font-bold">Kết quả: </span>
+                      {e.result}
+                    </p>
+                  )}
                   <ul className="mt-3 flex flex-col gap-1.5">
                     {e.points.map((p) => (
                       <li key={p} className="flex gap-2.5 text-[0.93rem] leading-relaxed text-[#475569]">
@@ -725,6 +806,15 @@ export default function PortfolioPage() {
                       </li>
                     ))}
                   </ul>
+                  {e.tags && (
+                    <div className="mt-4 flex flex-wrap gap-1.5">
+                      {e.tags.map((t) => (
+                        <span key={t} className="rounded-full border border-[#E2E8F0] bg-white px-2.5 py-0.5 text-[12px] font-medium text-[#475569]">
+                          {t}
+                        </span>
+                      ))}
+                    </div>
+                  )}
                 </div>
               </li>
             ))}
