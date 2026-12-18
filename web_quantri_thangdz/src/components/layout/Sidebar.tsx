@@ -3,9 +3,9 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
-  LayoutDashboard, Users, FileText, BookOpen, Layers,
-  ShoppingCart, CreditCard, Image, Settings, BarChart3,
-  Shield, ScrollText, ChevronRight, Calendar
+  LayoutDashboard, Users, FileText, BookOpen,
+  Image, Settings,
+  Shield, ChevronRight
 } from 'lucide-react';
 
 const menuGroups = [
@@ -20,15 +20,6 @@ const menuGroups = [
     items: [
       { label: 'Bài viết', href: '/posts', icon: FileText },
       { label: 'Hướng dẫn', href: '/guides', icon: BookOpen },
-      { label: 'Dịch vụ', href: '/services', icon: Layers },
-    ],
-  },
-  {
-    title: 'Kinh doanh',
-    items: [
-      { label: 'Đơn hàng', href: '/orders', icon: ShoppingCart },
-      { label: 'Lịch hẹn', href: '/bookings', icon: Calendar },
-      { label: 'Thanh toán', href: '/payments', icon: CreditCard },
     ],
   },
   {

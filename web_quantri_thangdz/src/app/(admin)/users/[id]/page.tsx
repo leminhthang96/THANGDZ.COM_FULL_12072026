@@ -2,9 +2,9 @@
 
 import { useState, useEffect, useCallback } from 'react';
 import { useParams, useRouter } from 'next/navigation';
-import type { User, Order, Payment } from '@/types/index';
+import type { User } from '@/types/index';
 import { api } from '@/lib/api';
-import { formatDate, formatCurrency, getStatusColor, getStatusLabel } from '@/lib/utils';
+import { formatDate, getStatusColor, getStatusLabel } from '@/lib/utils';
 import { useToast } from '@/contexts/ToastContext';
 import LoadingSpinner from '@/components/shared/LoadingSpinner';
 import {
@@ -15,12 +15,8 @@ import {
   Shield,
   CheckCircle,
   Calendar,
-  ShoppingBag,
-  CreditCard,
   ChevronDown,
 } from 'lucide-react';
-
-type Tab = 'orders' | 'payments';
 
 export default function UserDetailPage() {
   const params = useParams();
@@ -30,13 +26,6 @@ export default function UserDetailPage() {
 
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
-  const [activeTab, setActiveTab] = useState<Tab>('orders');
-  const [tabLoading, setTabLoading] = useState(false);
-
-  // Orders & Payments
-  const [orders, setOrders] = useState<Order[]>([]);
-  const [payments, setPayments] = useState<Payment[]>([]);
-
   // Dropdown states
   const [statusDropdownOpen, setStatusDropdownOpen] = useState(false);
   const [roleDropdownOpen, setRoleDropdownOpen] = useState(false);
@@ -58,27 +47,6 @@ export default function UserDetailPage() {
     setLoading(true);
     fetchUser();
   }, [fetchUser]);
-
-  const fetchTabData = useCallback(async (tab: Tab) => {
-    setTabLoading(true);
-    try {
-      if (tab === 'orders') {
-        const res = await api.getOrders({ limit: 100 });
-        setOrders(res.data);
-      } else {
-        const res = await api.getPayments({ limit: 100 });
-        setPayments(res.data);
-      }
-    } catch {
-      showToast(`Không thể tải danh sách ${tab === 'orders' ? 'đơn hàng' : 'thanh toán'}`, 'error');
-    } finally {
-      setTabLoading(false);
-    }
-  }, [userId, showToast]);
-
-  useEffect(() => {
-    fetchTabData(activeTab);
-  }, [activeTab, fetchTabData]);
 
   const handleChangeStatus = async (status: string) => {
     if (!user || updatingStatus) return;
@@ -271,105 +239,6 @@ export default function UserDetailPage() {
             </div>
           </div>
         </div>
-      </div>
-
-      {/* Tabs */}
-      <div className="tabs" style={{ marginBottom: '1rem' }}>
-        <button
-          className={`tab ${activeTab === 'orders' ? 'active' : ''}`}
-          onClick={() => setActiveTab('orders')}
-        >
-          <ShoppingBag size={14} /> Đơn hàng
-        </button>
-        <button
-          className={`tab ${activeTab === 'payments' ? 'active' : ''}`}
-          onClick={() => setActiveTab('payments')}
-        >
-          <CreditCard size={14} /> Thanh toán
-        </button>
-      </div>
-
-      {/* Tab Content */}
-      <div className="card">
-        {tabLoading ? (
-          <LoadingSpinner />
-        ) : activeTab === 'orders' ? (
-          orders.length === 0 ? (
-            <div className="empty-state">
-              <ShoppingBag size={40} />
-              <p className="empty-state-title">Chưa có đơn hàng nào</p>
-            </div>
-          ) : (
-            <div className="table-wrapper">
-              <table className="table">
-                <thead>
-                  <tr>
-                    <th>Mã đơn</th>
-                    <th>Tổng tiền</th>
-                    <th>Trạng thái</th>
-                    <th>Ngày tạo</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {orders.map((order) => (
-                    <tr key={order.id}>
-                      <td style={{ fontFamily: 'monospace', fontWeight: 600 }}>{order.order_code}</td>
-                      <td>{formatCurrency(order.total_amount, order.currency)}</td>
-                      <td>
-                        <span className={`badge ${getStatusColor(order.status)}`}>
-                          {getStatusLabel(order.status)}
-                        </span>
-                      </td>
-                      <td style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>
-                        {formatDate(order.created_at)}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          )
-        ) : payments.length === 0 ? (
-          <div className="empty-state">
-            <CreditCard size={40} />
-            <p className="empty-state-title">Chưa có thanh toán nào</p>
-          </div>
-        ) : (
-          <div className="table-wrapper">
-            <table className="table">
-              <thead>
-                <tr>
-                  <th>Mã đơn</th>
-                  <th>Phương thức</th>
-                  <th>Số tiền</th>
-                  <th>Trạng thái</th>
-                  <th>Ngày thanh toán</th>
-                </tr>
-              </thead>
-              <tbody>
-                {payments.map((payment) => (
-                  <tr key={payment.id}>
-                    <td style={{ fontFamily: 'monospace', fontWeight: 600 }}>
-                      {payment.order_code ?? `#${
-                        typeof payment.order_id === 'number' ? payment.order_id : '—'
-                      }`}
-                    </td>
-                    <td>{payment.payment_method}</td>
-                    <td>{formatCurrency(payment.amount, payment.currency)}</td>
-                    <td>
-                      <span className={`badge ${getStatusColor(payment.status)}`}>
-                        {getStatusLabel(payment.status)}
-                      </span>
-                    </td>
-                    <td style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>
-                      {payment.paid_at ? formatDate(payment.paid_at) : '—'}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
       </div>
 
       {/* Click outside to close dropdowns */}

@@ -14,13 +14,13 @@ type FeaturedProject = {
 
 const featuredProjects: FeaturedProject[] = [
   {
-    title: 'Tool tạo video AI cho thuê bằng License Key',
-    client: 'Nền tảng cho thuê tool AI Video',
+    title: 'Tool tạo video AI hàng loạt (PLT C&P)',
+    client: 'Dự án tại PLT C&P',
     category: 'AI Video Automation',
     summary:
       'Tool hỗ trợ tạo video theo 2 hướng: clone cấu trúc ý tưởng từ YouTube hoặc tự viết prompt để sinh nhiều cảnh liên tiếp. Hệ thống tự tạo hình tham chiếu, mở đa luồng qua GPM Login và vận hành tối đa 10 profile song song.',
     value:
-      'Phù hợp cho mô hình cho thuê tool AI, quản lý quyền dùng bằng license key và mở rộng pipeline tạo video đồng nhất với KOL AI.',
+      'Giữ nhân vật đồng nhất giữa các cảnh, chạy song song 10 profile và phân quyền sử dụng bằng license key.',
     images: [
       '/projects/tool-tao-video-ai-license/Screenshot 2026-07-27 143107.jpg',
       '/projects/tool-tao-video-ai-license/1780469536648_4963380632694993418_g2995491990555634809_de9b3c71a45ecb0c979912fb4300ee7a.jpg',
@@ -35,7 +35,7 @@ const featuredProjects: FeaturedProject[] = [
     client: 'Hợp tác cùng WIN WIN',
     category: 'AI Campaign Landing Page',
     summary:
-      'Landing page được thiết kế cho chiến dịch có Khoai Lang Thang và Quang Hùng MasterD. Khách hàng tải ảnh cá nhân lên, hệ thống tạo video mới để họ trở thành người thứ 5 cùng 4 nhân vật trong video gốc.',
+      'Landing page được thiết kế cho chiến dịch có Khoai Lang Thang và Quang Hùng MasterD. Người xem tải ảnh cá nhân lên, hệ thống tạo video mới để họ trở thành người thứ 5 cùng 4 nhân vật trong video gốc.',
     value:
       'Tạo trải nghiệm cá nhân hóa có tính lan truyền, giúp chiến dịch truyền thông có điểm chạm tương tác rõ ràng hơn.',
     images: [
@@ -48,7 +48,7 @@ const featuredProjects: FeaturedProject[] = [
     tags: ['Upload ảnh', 'AI Video', 'Landing page', 'Campaign'],
   },
   {
-    title: 'Chatbot mua bán tài nguyên MMO',
+    title: 'Chatbot tự động thanh toán & giao hàng số',
     client: 'GuHappy',
     category: 'Commerce Chatbot',
     summary:
@@ -62,7 +62,7 @@ const featuredProjects: FeaturedProject[] = [
       '/projects/chatbot-guhappy-mmo/Screenshot 2026-07-27 111617.jpg',
     ],
     icon: <ScanLine className="w-5 h-5" />,
-    tags: ['QR tự động', 'Gmail banking', 'Giao code', 'MMO'],
+    tags: ['QR tự động', 'Gmail banking', 'Giao code', 'Đối soát'],
   },
   {
     title: 'Chatbot chăm sóc khách hàng & hỗ trợ sale',
@@ -82,7 +82,7 @@ const featuredProjects: FeaturedProject[] = [
 ];
 
 const projectStats = [
-  { value: '20+', label: 'dự án đã triển khai' },
+  { value: '20+', label: 'dự án đã làm' },
   { value: '4', label: 'ví dụ chọn lọc' },
   { value: 'AI + Web', label: 'sản phẩm thực tế' },
   { value: 'Automation', label: 'quy trình vận hành' },
@@ -190,10 +190,10 @@ export default function FeaturedProjects({
                 <span>Case study chọn lọc</span>
               </span>
               <h2 className="section-title text-slate-950">
-                Một vài dự án tiêu biểu từ hơn <span className="text-gradient">20 dự án đã triển khai</span>
+                Một vài <span className="text-gradient">dự án tôi đã làm</span>
               </h2>
               <p className="text-sm leading-relaxed text-slate-500 md:text-base">
-                Đây là các ví dụ đại diện cho nhiều dạng bài toán tôi đã xử lý: AI video, landing page chiến dịch, chatbot thương mại và tự động hóa vận hành. Với yêu cầu lớn hơn, giải pháp có thể mở rộng theo quy mô, dữ liệu và quy trình riêng của từng khách hàng.
+                Các dự án đại diện cho những dạng bài toán tôi đã xử lý: AI video, landing page chiến dịch, chatbot và tự động hóa vận hành. Chi tiết từng dự án có trong trang Portfolio.
               </p>
             </div>
 

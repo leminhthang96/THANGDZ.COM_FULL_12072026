@@ -104,13 +104,13 @@ export default function Navbar() {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
   };
 
-  const handleScrollToMeet = (e: React.MouseEvent) => {
+  const handleScrollToContact = (e: React.MouseEvent) => {
     e.preventDefault();
     closeAll();
     if (pathname === '/') {
-      scrollToId('dat-lich-meet');
+      scrollToId('lien-he');
     } else {
-      router.push('/#dat-lich-meet');
+      router.push('/#lien-he');
     }
   };
 
@@ -155,7 +155,7 @@ export default function Navbar() {
                 ThangDz
               </span>
               <span className="text-[9px] sm:text-[10px] tracking-[0.18em] text-blue-600 uppercase font-bold mt-1">
-                AI Solutions
+                AI Automation
               </span>
             </div>
           </Link>
@@ -236,16 +236,6 @@ export default function Navbar() {
                           </Link>
                         );
                       })}
-                      {item.path === '/giai-phap' && (
-                        <Link
-                          href="/giai-phap"
-                          onClick={closeAll}
-                          className={`${wide ? 'col-span-2' : ''} mt-1 flex items-center justify-between rounded-xl bg-gradient-to-r from-blue-50 to-indigo-50 px-4 py-3 text-sm font-semibold text-blue-700 hover:from-blue-100 hover:to-indigo-100`}
-                        >
-                          Xem tất cả giải pháp
-                          <ArrowRight className="w-4 h-4" />
-                        </Link>
-                      )}
                     </div>
                   </div>
                 </div>
@@ -289,16 +279,16 @@ export default function Navbar() {
                 Đăng nhập
               </Link>
             )}
-            <button onClick={handleScrollToMeet} className="glow-btn text-sm !py-2.5 !px-5">
-              <span>Liên hệ tư vấn</span>
+            <button onClick={handleScrollToContact} className="glow-btn text-sm !py-2.5 !px-5">
+              <span>Liên hệ</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>
 
           {/* Mobile / tablet actions */}
           <div className="flex xl:hidden items-center gap-2">
-            <button onClick={handleScrollToMeet} className="hidden sm:inline-flex glow-btn text-xs !py-2 !px-4">
-              Liên hệ tư vấn
+            <button onClick={handleScrollToContact} className="hidden sm:inline-flex glow-btn text-xs !py-2 !px-4">
+              Liên hệ
             </button>
             <button
               onClick={() => setIsOpen((v) => !v)}
@@ -382,16 +372,6 @@ export default function Navbar() {
                               {child.comingSoon && <ComingSoonBadge />}
                             </Link>
                           ))}
-                          {item.path === '/giai-phap' && (
-                            <Link
-                              href="/giai-phap"
-                              tabIndex={expanded ? undefined : -1}
-                              onClick={closeAll}
-                              className="flex items-center gap-1 rounded-lg px-3 py-2.5 text-[0.95rem] font-semibold text-blue-600"
-                            >
-                              Xem tất cả <ArrowRight className="w-4 h-4" />
-                            </Link>
-                          )}
                         </div>
                       </div>
                     </div>
@@ -435,8 +415,8 @@ export default function Navbar() {
                   Đăng nhập
                 </Link>
               )}
-              <button onClick={handleScrollToMeet} className="glow-btn w-full !py-3.5">
-                <span>Liên hệ tư vấn miễn phí</span>
+              <button onClick={handleScrollToContact} className="glow-btn w-full !py-3.5">
+                <span>Liên hệ với tôi</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>

@@ -52,7 +52,7 @@ export default function Footer() {
             </span>
           </Link>
           <p className="text-slate-500 text-sm max-w-sm leading-relaxed">
-            Chuyên gia tư vấn và triển khai giải pháp AI, Chatbot thông minh, Web App & công cụ tự động hóa cho doanh nghiệp, tổ chức và cá nhân.
+            Trang thông tin cá nhân của Lê Minh Thắng — lập trình viên, AI Automation & AI Agent. Nơi tôi chia sẻ dự án, kinh nghiệm và bài viết.
           </p>
           <div className="flex flex-wrap items-center gap-3 mt-2">
             {socialLinks.map((item) => (
@@ -80,9 +80,6 @@ export default function Footer() {
             </li>
             <li>
               <Link href="/portfolio" className="hover:text-blue-600 transition-colors">Portfolio</Link>
-            </li>
-            <li>
-              <Link href="/giai-phap" className="hover:text-blue-600 transition-colors">Giải pháp</Link>
             </li>
             <li>
               <Link href="/tin-tuc" className="hover:text-blue-600 transition-colors">Bài viết</Link>
@@ -133,11 +130,8 @@ export default function Footer() {
       </div>
 
       <div className="container-x"><div className="border-t border-slate-200/70 mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-3 text-center sm:text-left">
-        <span>&copy; {currentYear} ThangDz — AI Solutions. All rights reserved.</span>
-        <div className="flex gap-6">
-          <a href="#" className="hover:text-blue-500 transition-colors">Điều khoản sử dụng</a>
-          <a href="#" className="hover:text-blue-500 transition-colors">Chính sách bảo mật</a>
-        </div>
+        <span>&copy; {currentYear} Lê Minh Thắng (ThangDz). Trang thông tin cá nhân.</span>
+        <span>Website không kinh doanh, không bán hàng hay cung cấp dịch vụ.</span>
       </div></div>
     </footer>
   );

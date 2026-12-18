@@ -100,7 +100,7 @@ const caseStudies: CaseStudy[] = [
     label: 'Python · Đa luồng · AI video',
     status: 'Đã bàn giao',
     title: 'Tool tạo video AI hàng loạt, cấp quyền bằng license key',
-    context: 'Làm tại PLT C&P cho mô hình cho thuê tool AI video.',
+    context: 'Dự án làm tại PLT C&P.',
     problem: 'Tạo video AI bằng tay rất chậm, khó giữ nhân vật đồng nhất giữa các cảnh và không kiểm soát được ai đang dùng tool.',
     solution:
       'Hai chế độ: clone cấu trúc ý tưởng từ video YouTube hoặc tự viết prompt. Tool tách kịch bản thành nhiều cảnh, tạo ảnh tham chiếu nhân vật, rồi điều khiển nhiều profile GPM Login chạy song song. Quyền dùng quản lý bằng license key.',
@@ -112,7 +112,6 @@ const caseStudies: CaseStudy[] = [
       '/projects/tool-tao-video-ai-license/1780469536648_4963380632694993418_g2995491990555634809_de9b3c71a45ecb0c979912fb4300ee7a.jpg',
       '/projects/tool-tao-video-ai-license/1780911881050_2006139903069641532_g2995491990555634809_b544e937c709a26a1c434e02003ff12c.jpg',
     ],
-    link: { href: '/giai-phap/cho-thue-tool-tao-video-ai', text: 'Xem trang sản phẩm' },
   },
   {
     id: 'gwr',
@@ -404,7 +403,7 @@ export default function PortfolioPage() {
                 <MapPin className="h-4 w-4" /> Hà Nội · làm việc từ xa
               </span>
               <span className="inline-flex items-center gap-2">
-                <span className="h-2 w-2 rounded-full bg-emerald-500" /> Nhận dự án AI Automation &amp; web
+                <span className="h-2 w-2 rounded-full bg-emerald-500" /> Đang làm tại PLT C&amp;P
               </span>
             </div>
           </div>
@@ -879,20 +878,11 @@ export default function PortfolioPage() {
               Liên hệ
             </Eyebrow>
             <h2 className="text-[2.1rem] font-extrabold leading-[1.1] tracking-[-0.03em] text-white sm:text-5xl lg:text-[3.4rem]">
-              Doanh nghiệp bạn muốn tự động hoá <span className="text-[#5EEAD4]">việc gì?</span>
+              Muốn trao đổi về <span className="text-[#5EEAD4]">AI &amp; automation?</span>
             </h2>
             <p className="max-w-xl text-white/70">
-              Kể tôi nghe quy trình hiện tại và chỗ đang tốn thời gian nhất. Tôi sẽ nói thẳng phần nào nên dùng AI Agent, phần nào chỉ cần workflow hay
-              low-code.
+              Tôi luôn vui khi được kết nối với người cùng quan tâm đến lập trình, AI Agent và tự động hoá. Nhắn cho tôi qua các kênh bên cạnh.
             </p>
-            <div className="flex flex-col gap-3 sm:flex-row">
-              <Link
-                href="/#dat-lich-meet"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#14B8A6] px-6 py-3.5 text-sm font-semibold text-[#0B1220] transition-colors hover:bg-[#5EEAD4]"
-              >
-                Đặt lịch trao đổi <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
           </div>
           <ul className="flex flex-col divide-y divide-white/10 border-y border-white/10">
             {contacts.map((c) => (

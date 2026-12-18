@@ -5,7 +5,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from pathlib import Path
-from app.api import auth, posts, guides, services, orders, payments, admin, bookings
+from app.api import auth, posts, guides, admin
 from app.core.database import init_db
 
 @asynccontextmanager
@@ -55,11 +55,13 @@ app.mount("/uploads", StaticFiles(directory=str(uploads_dir)), name="uploads")
 app.include_router(auth.router)
 app.include_router(posts.router)
 app.include_router(guides.router)
-app.include_router(services.router)
-app.include_router(orders.router)
-app.include_router(payments.router)
+# Website chỉ là trang thông tin cá nhân (chưa đăng ký hộ kinh doanh / Bộ Công Thương):
+# tắt các API dịch vụ, đơn hàng, thanh toán, đặt lịch. Bảng DB và dữ liệu cũ vẫn giữ nguyên.
+# app.include_router(services.router)
+# app.include_router(orders.router)
+# app.include_router(payments.router)
+# app.include_router(bookings.router)
 app.include_router(admin.router)
-app.include_router(bookings.router)
 
 @app.get("/health", tags=["System"])
 def health_check():

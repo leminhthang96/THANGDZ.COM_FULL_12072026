@@ -135,7 +135,7 @@ function AccountContent() {
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 border-b border-slate-100 pb-8">
           <div>
             <h1 className="text-3xl font-extrabold text-slate-900">Xin chào, {currentUser.full_name || currentUser.email}</h1>
-            <p className="text-slate-400 text-sm mt-1">Quản lý hồ sơ cá nhân và theo dõi dịch vụ đã đăng ký.</p>
+            <p className="text-slate-400 text-sm mt-1">Quản lý thông tin tài khoản của bạn.</p>
           </div>
           <div className="flex gap-3">
             {currentUser.role === 'admin' && (
@@ -209,7 +209,7 @@ function AccountContent() {
             </div>
           </div>
 
-          <div className="md:col-span-2 flex flex-col gap-4"><h2 className="text-lg font-bold text-slate-900">Tìm hiểu giải pháp</h2><p className="text-sm text-slate-600">Xem các giải pháp hoặc đăng ký lịch tư vấn phù hợp với nhu cầu của bạn.</p><div className="flex flex-wrap gap-3"><button onClick={() => router.push('/giai-phap')} className="secondary-btn">Xem giải pháp</button><button onClick={() => router.push('/#dat-lich-meet')} className="glow-btn">Đăng ký tư vấn</button></div></div>
+          <div className="md:col-span-2 flex flex-col gap-4"><h2 className="text-lg font-bold text-slate-900">Khám phá thêm</h2><p className="text-sm text-slate-600">Xem các dự án tôi đã làm, đọc bài viết và hướng dẫn mới nhất.</p><div className="flex flex-wrap gap-3"><button onClick={() => router.push('/portfolio')} className="glow-btn">Xem Portfolio</button><button onClick={() => router.push('/tin-tuc')} className="secondary-btn">Tin tức</button><button onClick={() => router.push('/huong-dan')} className="secondary-btn">Hướng dẫn</button></div></div>
         </div>
       </div>
     );

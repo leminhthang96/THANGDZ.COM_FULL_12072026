@@ -78,17 +78,17 @@ export default function About() {
       <section className="glass-panel p-8 flex flex-col gap-6">
         <div className="flex items-center gap-3 text-blue-500">
           <Compass className="w-6 h-6" />
-          <h2 className="text-2xl font-bold text-slate-900">Câu chuyện thương hiệu</h2>
+          <h2 className="text-2xl font-bold text-slate-900">Câu chuyện của tôi</h2>
         </div>
         <div className="text-slate-600 text-sm leading-relaxed flex flex-col gap-4">
           <p>
-            Bắt đầu từ một lập trình viên tự học, tôi thấu hiểu những rào cản và khó khăn khi tiếp cận công nghệ mới hay cấu hình hạ tầng phức tạp. Đó là động lực để tôi xây dựng thương hiệu cá nhân <strong className="text-slate-900">ThangDz.Com</strong>.
+            Bắt đầu từ một lập trình viên tự học, tôi thấu hiểu những rào cản và khó khăn khi tiếp cận công nghệ mới hay cấu hình hạ tầng phức tạp. Đó là động lực để tôi xây dựng trang cá nhân <strong className="text-slate-900">ThangDz.Com</strong>.
           </p>
           <p>
-            Mục tiêu của tôi là cung cấp các <strong className="text-slate-900">giải pháp phần mềm trực quan, trực tiếp và tối giản hóa</strong>, không lạm dụng công nghệ cồng kềnh khi không cần thiết, để giúp khách hàng tiết kiệm chi phí vận hành và đưa sản phẩm ra thị trường nhanh hơn.
+            Tôi thích những giải pháp phần mềm <strong className="text-slate-900">trực quan, gọn và tối giản</strong>, không lạm dụng công nghệ cồng kềnh khi không cần thiết. Trang web này là nơi tôi chia sẻ những gì đã làm và đã học.
           </p>
           <p>
-            Tôi tin rằng năng lượng cá nhân cũng quan trọng như năng lực kỹ thuật. Việc đọc sách, đá bóng và chạy bộ giúp tôi giữ nhịp sống cân bằng, rèn kỷ luật, sức bền và sự tập trung khi đồng hành cùng khách hàng trong những dự án dài hơi.
+            Tôi tin rằng năng lượng cá nhân cũng quan trọng như năng lực kỹ thuật. Việc đọc sách, đá bóng và chạy bộ giúp tôi giữ nhịp sống cân bằng, rèn kỷ luật, sức bền và sự tập trung trong những dự án dài hơi.
           </p>
         </div>
       </section>
@@ -195,7 +195,7 @@ export default function About() {
           <div>
             <h3 className="text-slate-900 font-bold text-lg mb-1">Trực tiếp & Uy tín</h3>
             <p className="text-slate-400 text-xs leading-relaxed">
-              Luôn minh bạch trong giao tiếp, hỗ trợ kỹ thuật tận tình và cam kết mang lại giải pháp thực tế nhất cho khách hàng.
+              Luôn minh bạch trong giao tiếp, hỗ trợ kỹ thuật tận tình và luôn ưu tiên cách làm thực tế, chạy được ngoài đời thật.
             </p>
           </div>
         </div>
