@@ -1,5 +1,5 @@
 {
-  "version": "1.2.39",
+  "version": "1.2.40",
   "update_url": "https://pub-0465623ce76c44d1b5c3be680aaf56f7.r2.dev/thangdz_update",
-  "changelog": "Admin soan bai kieu WordPress: xem truoc song song, chen anh (nut, dan, keo tha), anh dai dien, thu vien Media that; sua link anh upload; website hien thi khoi code, bang, trich dan; them 30 bai mau co anh bia cho Huong dan mien phi, Kho tai lieu, Tin tuc."
+  "changelog": "Admin: tach menu Huong dan mien phi / Kho tai lieu / Tin tuc, moi muc co them sua xoa rieng, loc theo danh muc; form soan bai 2 cot kieu WordPress (dang bai, danh muc, cap do, anh dai dien)."
 }

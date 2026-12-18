@@ -73,8 +73,8 @@ export default function CreatePostPage() {
             <ArrowLeft size={16} />
           </button>
           <div>
-            <h1 className="page-title">Tạo bài viết</h1>
-            <p className="page-description">Viết bài viết mới</p>
+            <h1 className="page-title">Thêm tin tức mới</h1>
+            <p className="page-description">Bài sẽ hiện ở menu "Tin tức" trên website</p>
           </div>
         </div>
       </div>

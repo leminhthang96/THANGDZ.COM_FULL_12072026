@@ -25,6 +25,8 @@ UPLOAD_DIR = Path(__file__).resolve().parents[1] / "uploads"
 ALLOWED_IMAGE_TYPES = {"image/jpeg", "image/png", "image/webp", "image/gif", "image/avif"}
 UPDATE_LOG_TAIL_BYTES = 200_000
 UPDATE_LOCK_STALE_SECONDS = 2 * 60 * 60
+# Danh muc thuoc "Kho tai lieu" (cac danh muc con lai la "Huong dan mien phi")
+RESOURCE_CATEGORY_KEYS = ("prompt", "workflow", "skill")
 
 # --- HELPERS ---
 
@@ -560,6 +562,7 @@ def list_guides(
     status: Optional[str] = None,
     level: Optional[str] = None,
     category: Optional[str] = None,
+    kind: Optional[str] = None,  # "guides" (Huong dan mien phi) | "resources" (Kho tai lieu)
     db: Session = Depends(get_db),
     current_user: User = Depends(check_admin),
 ):
@@ -572,7 +575,11 @@ def list_guides(
     if level:
         query = query.filter(Guide.level == level)
     if category:
-        query = query.filter(Guide.category.ilike(f"%{category}%"))
+        query = query.filter(func.lower(func.trim(Guide.category)) == category.strip().lower())
+    if kind in ("guides", "resources"):
+        normalized = func.lower(func.replace(func.coalesce(Guide.category, ""), " ", ""))
+        is_resource = normalized.in_(RESOURCE_CATEGORY_KEYS)
+        query = query.filter(is_resource if kind == "resources" else ~is_resource)
     query = query.order_by(Guide.created_at.desc())
     return paginate(query, page, limit)
 

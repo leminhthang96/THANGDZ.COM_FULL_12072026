@@ -102,11 +102,11 @@ export default function PostsPage() {
     <div className="main-content">
       <div className="page-header">
         <div>
-          <h1 className="page-title">Bài viết</h1>
-          <p className="page-description">Quản lý bài viết</p>
+          <h1 className="page-title">Tin tức</h1>
+          <p className="page-description">Bài tin tức, cập nhật, hiện ở menu "Tin tức" trên website</p>
         </div>
         <button className="btn btn-primary" onClick={() => router.push('/posts/create')}>
-          <Plus size={16} /> Tạo bài viết
+          <Plus size={16} /> Thêm tin mới
         </button>
       </div>
 
@@ -169,7 +169,7 @@ export default function PostsPage() {
           <LoadingSpinner />
         ) : posts.length === 0 ? (
           <EmptyState
-            title="Không có bài viết nào"
+            title="Chưa có tin tức nào"
             description="Thử thay đổi bộ lọc hoặc từ khóa tìm kiếm"
             icon={<FileText size={40} />}
           />
@@ -250,7 +250,7 @@ export default function PostsPage() {
               }}
             >
               <span style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>
-                Tổng: {total} bài viết
+                Tổng: {total} tin
               </span>
               {totalPages > 1 && (
                 <Pagination

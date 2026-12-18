@@ -92,7 +92,7 @@ export const api = {
   archivePost: (id: number) => apiFetch(`/admin/posts/${id}/archive`, { method: 'PATCH' }),
 
   // Guides
-  getGuides: (params: { page?: number; limit?: number; search?: string; status?: string; level?: string; category?: string } = {}) => {
+  getGuides: (params: { page?: number; limit?: number; search?: string; status?: string; level?: string; category?: string; kind?: string } = {}) => {
     const qs = new URLSearchParams();
     if (params.page) qs.set('page', String(params.page));
     if (params.limit) qs.set('limit', String(params.limit));
@@ -100,6 +100,7 @@ export const api = {
     if (params.status) qs.set('status', params.status);
     if (params.level) qs.set('level', params.level);
     if (params.category) qs.set('category', params.category);
+    if (params.kind) qs.set('kind', params.kind);
     return apiFetch(`/admin/guides?${qs}`);
   },
   getGuide: (id: number) => apiFetch(`/admin/guides/${id}`),

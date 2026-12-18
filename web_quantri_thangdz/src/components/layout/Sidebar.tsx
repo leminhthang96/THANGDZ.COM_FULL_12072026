@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
-  LayoutDashboard, Users, FileText, BookOpen,
+  LayoutDashboard, Users, Newspaper, BookOpen, Library,
   Image, Settings,
   Shield, ChevronRight
 } from 'lucide-react';
@@ -18,8 +18,10 @@ const menuGroups = [
   {
     title: 'Quản lý nội dung',
     items: [
-      { label: 'Bài viết', href: '/posts', icon: FileText },
-      { label: 'Hướng dẫn', href: '/guides', icon: BookOpen },
+      { label: 'Hướng dẫn miễn phí', href: '/guides', icon: BookOpen },
+      { label: 'Kho tài liệu', href: '/resources', icon: Library },
+      { label: 'Tin tức', href: '/posts', icon: Newspaper },
+      { label: 'Thư viện ảnh (Media)', href: '/media', icon: Image },
     ],
   },
   {
@@ -27,7 +29,6 @@ const menuGroups = [
     items: [
       { label: 'Người dùng', href: '/users', icon: Users },
       { label: 'Cài đặt', href: '/settings', icon: Settings },
-      { label: 'Media', href: '/media', icon: Image },
     ],
   },
 ];
