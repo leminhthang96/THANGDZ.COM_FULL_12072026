@@ -1,38 +1,66 @@
 // frontend/src/app/page.tsx
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight, BookOpen, Bot, Code2, Layers, MessageCircle, Sparkles, Workflow, Zap, Briefcase } from 'lucide-react';
-import { api, Post, Guide } from '@/lib/api';
-import FeaturedProjects from '@/components/FeaturedProjects';
+import type { ReactNode } from 'react';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Bot,
+  Code2,
+  Layers,
+  MessageCircle,
+  MessageSquareText,
+  Puzzle,
+  Workflow,
+} from 'lucide-react';
+import { api, Guide, Post } from '@/lib/api';
+import { guideTopics, isResource, matchesTopic, resourceTypes } from '@/lib/topics';
+import { featuredProjects } from '@/components/FeaturedProjects';
+import { GuideCard } from '@/components/GuideLibrary';
+
+/* ------------------------------------------------------------------ */
+/* Data                                                                */
+/* ------------------------------------------------------------------ */
+
+const stack = ['n8n', 'Claude Code', 'Python', 'Next.js', 'FastAPI', 'OpenClaw', 'Hermes Agent', 'Supabase'];
+
+const stats = [
+  { value: '4+ năm', label: 'Lập trình tool automation' },
+  { value: '10+', label: 'Tool đa luồng tự viết' },
+  { value: '20+', label: 'Công cụ AI đã dùng thật' },
+  { value: `${guideTopics.length}`, label: 'Chủ đề hướng dẫn miễn phí' },
+];
 
 const pillars = [
   {
-    icon: <Code2 className="w-6 h-6" />,
+    icon: <Code2 className="h-5 w-5" />,
     title: 'Lập trình full-stack',
     desc: 'Python, C#, TypeScript. Web với Next.js + FastAPI + PostgreSQL, backend .NET và tool đa luồng cho web, Android, iOS.',
-    tags: ['Python', 'C# / .NET', 'Next.js', 'FastAPI'],
   },
   {
-    icon: <Workflow className="w-6 h-6" />,
+    icon: <Workflow className="h-5 w-5" />,
     title: 'AI Automation',
     desc: 'Workflow n8n / Make nối LLM với Google Sheet, Gmail, Facebook, YouTube, Telegram; self-host n8n và Supabase trên VPS.',
-    tags: ['n8n', 'Make', 'Claude / OpenAI API'],
   },
   {
-    icon: <Bot className="w-6 h-6" />,
+    icon: <Bot className="h-5 w-5" />,
     title: 'AI Agent & Chatbot',
-    desc: 'Chatbot tra cứu nội bộ, chăm sóc khách hàng trên Fanpage, Zalo, Telegram, Larksuite; nghiên cứu Hermes Agent, OpenClaw, Claude.',
-    tags: ['Hermes Agent', 'OpenClaw', 'Claude'],
+    desc: 'Chatbot tra cứu nội bộ, chăm sóc khách hàng trên Fanpage, Zalo, Telegram, Larksuite; dựng agent với Claude, OpenClaw, Hermes.',
   },
   {
-    icon: <Layers className="w-6 h-6" />,
+    icon: <Layers className="h-5 w-5" />,
     title: 'Low-code & chuyển đổi số',
-    desc: 'WordPress, Ladipage, GPM Login, Supabase — chọn công cụ vừa đủ để làm nhanh khi không cần viết lại từ đầu.',
-    tags: ['WordPress', 'Ladipage', 'GPM'],
+    desc: 'WordPress, Ladipage, GPM Login, Supabase: chọn công cụ vừa đủ để làm nhanh khi không cần viết lại từ đầu.',
   },
 ];
+
+const resourceIcons: Record<string, ReactNode> = {
+  prompt: <MessageSquareText className="h-5 w-5" />,
+  workflow: <Workflow className="h-5 w-5" />,
+  skill: <Puzzle className="h-5 w-5" />,
+};
 
 const contacts = [
   { label: 'Facebook', value: 'thang.leminh', href: 'https://www.facebook.com/thang.leminh.77920/' },
@@ -41,289 +69,392 @@ const contacts = [
   { label: 'Nhóm Zalo cộng đồng', value: 'Trao đổi về AI & automation', href: 'https://zalo.me/g/tqdteq297' },
 ];
 
+/* ------------------------------------------------------------------ */
+/* Small building blocks                                               */
+/* ------------------------------------------------------------------ */
+
+function SectionHead({
+  no,
+  label,
+  title,
+  lead,
+  link,
+  dark = false,
+}: {
+  no: string;
+  label: string;
+  title: ReactNode;
+  lead?: string;
+  link?: { href: string; text: string };
+  dark?: boolean;
+}) {
+  return (
+    <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+      <div className="flex max-w-2xl flex-col gap-3">
+        <p className={`flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] ${dark ? 'text-white/50' : 'text-slate-500'}`}>
+          <span className={dark ? 'text-sky-300' : 'text-blue-700'}>{no} /</span>
+          {label}
+        </p>
+        <h2 className={`text-[1.75rem] font-extrabold leading-[1.15] tracking-[-0.025em] sm:text-[2.25rem] lg:text-[2.5rem] ${dark ? 'text-white' : 'text-slate-900'}`}>
+          {title}
+        </h2>
+        {lead && <p className={`text-base leading-relaxed ${dark ? 'text-white/60' : 'text-slate-500'}`}>{lead}</p>}
+      </div>
+      {link && (
+        <Link
+          href={link.href}
+          className={`group inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold ${dark ? 'text-white hover:text-sky-300' : 'text-slate-900 hover:text-blue-700'}`}
+        >
+          {link.text}
+          <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+        </Link>
+      )}
+    </div>
+  );
+}
+
+const btnPrimary =
+  'inline-flex items-center justify-center gap-2 rounded-full bg-slate-900 px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-blue-700';
+const btnSecondary =
+  'inline-flex items-center justify-center gap-2 rounded-full border border-slate-300 bg-white px-6 py-3.5 text-sm font-semibold text-slate-900 transition-colors hover:border-slate-900';
+
+/* ------------------------------------------------------------------ */
+/* Page                                                                */
+/* ------------------------------------------------------------------ */
+
 export default function Home() {
   const [posts, setPosts] = useState<Post[]>([]);
   const [guides, setGuides] = useState<Guide[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
-    async function fetchData() {
-      try {
-        const [postsData, guidesData] = await Promise.all([api.getPosts(), api.getGuides()]);
-        setPosts(postsData.slice(0, 2));
-        setGuides(guidesData.slice(0, 2));
-      } catch (err) {
-        console.error('Loi tai du lieu:', err);
-      } finally {
-        setLoading(false);
-      }
-    }
-    fetchData();
+    Promise.allSettled([api.getPosts(), api.getGuides()]).then(([p, g]) => {
+      if (p.status === 'fulfilled') setPosts(p.value);
+      if (g.status === 'fulfilled') setGuides(g.value);
+      setLoaded(true);
+    });
   }, []);
 
+  const freeGuides = useMemo(() => guides.filter((g) => !isResource(g.category)), [guides]);
+  const resources = useMemo(() => guides.filter((g) => isResource(g.category)), [guides]);
+  const countLabel = (n: number) => (!loaded ? '' : n > 0 ? `${n} bài` : 'Sắp có');
+
   return (
-    <div className="flex flex-col gap-0">
-      {/* ============================================ */}
-      {/* 1. HERO */}
-      {/* ============================================ */}
-      <section className="hero-surface relative overflow-hidden border-b border-slate-200/60">
-        <div className="absolute inset-0 pointer-events-none opacity-60 [background-image:linear-gradient(to_right,rgba(37,99,235,0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgba(15,23,42,0.04)_1px,transparent_1px)] [background-size:44px_44px] sm:[background-size:56px_56px] [mask-image:radial-gradient(ellipse_at_center,black_40%,transparent_80%)]" />
-        <div className="blob w-72 h-72 sm:w-[28rem] sm:h-[28rem] bg-blue-300/50 -top-24 -right-24" />
-        <div className="blob w-64 h-64 sm:w-96 sm:h-96 bg-cyan-200/50 bottom-0 -left-24" />
-
-        <div className="container-x relative z-10 grid items-center gap-10 md:gap-8 lg:gap-12 py-10 sm:py-14 md:grid-cols-[1.35fr_1fr] lg:grid-cols-[1.5fr_1fr] lg:min-h-[calc(100svh-4.5rem)] lg:py-16">
-          <div className="flex flex-col items-center text-center md:items-start md:text-left gap-5 sm:gap-6 animate-fade-in-up">
-            <div className="eyebrow">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-              </span>
-              <span>Developer · AI Automation · AI Agent</span>
-            </div>
-
-            <h1 className="font-extrabold leading-[1.08] tracking-tight text-[2.1rem] sm:text-5xl md:text-[2.75rem] lg:text-[3.4rem] xl:text-[4rem]">
-              <span className="block">Xin chào, tôi là</span>
-              <span className="block text-gradient pb-1">Lê Minh Thắng</span>
-              <span className="mt-1 block text-slate-400 text-xl sm:text-2xl md:text-[1.6rem] lg:text-3xl font-bold">(ThangDz)</span>
-            </h1>
-
-            <p className="text-slate-500 text-[0.95rem] sm:text-base lg:text-lg max-w-xl leading-relaxed">
-              Lập trình viên, hiện là <strong className="text-slate-800">Leader AI Automation &amp; Chuyển đổi số tại PLT C&amp;P</strong>. Đây là trang
-              thông tin cá nhân, nơi tôi chia sẻ các dự án đã làm, kinh nghiệm và những gì tôi học được về AI, automation và lập trình.
+    <div className="bg-[#F8FAFC] text-slate-600">
+      {/* ============================================================ */}
+      {/* HERO                                                          */}
+      {/* ============================================================ */}
+      <section className="relative overflow-hidden border-b border-slate-200 bg-white">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 opacity-70 [background-image:linear-gradient(#EEF2F7_1px,transparent_1px),linear-gradient(90deg,#EEF2F7_1px,transparent_1px)] [background-size:48px_48px] [mask-image:linear-gradient(180deg,black,transparent_70%)]"
+        />
+        <div className="container-x relative grid items-center gap-10 pb-12 pt-10 sm:pt-14 md:grid-cols-[1.25fr_1fr] md:gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-16 lg:pb-16 lg:pt-16">
+          <div className="flex flex-col gap-6">
+            <p className="inline-flex w-fit items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+              Leader AI Automation &amp; Chuyển đổi số tại PLT C&amp;P
             </p>
 
-            <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
-              <Link href="/portfolio" className="glow-btn w-full sm:w-auto !py-3.5 !px-7">
-                <Briefcase className="w-4 h-4" />
-                <span>Xem Portfolio</span>
+            <h1 className="flex flex-col gap-2">
+              <span className="text-[2.6rem] font-extrabold leading-[1.02] tracking-[-0.035em] text-slate-900 sm:text-6xl md:text-[3.25rem] lg:text-[4.4rem]">
+                Lê Minh Thắng
+              </span>
+              <span className="text-lg font-bold tracking-[-0.01em] text-slate-400 sm:text-2xl lg:text-[1.75rem]">
+                Developer · AI Automation · AI Agent
+              </span>
+            </h1>
+
+            <p className="max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
+              Tôi viết tool, dựng workflow và AI agent để công việc chạy tự động. Ở đây tôi chia sẻ dự án đã làm và viết{' '}
+              <strong className="font-semibold text-slate-900">hướng dẫn miễn phí</strong> về n8n, vibe coding, Claude, OpenClaw cho cộng đồng.
+            </p>
+
+            <div className="flex flex-col gap-3 sm:flex-row">
+              <Link href="/portfolio" className={btnPrimary}>
+                Xem Portfolio
+                <ArrowRight className="h-4 w-4" />
               </Link>
-              <Link href="/gioi-thieu" className="secondary-btn w-full sm:w-auto !py-3.5 !px-7">
-                <span>Tìm hiểu về tôi</span>
-                <ArrowRight className="w-4 h-4" />
+              <Link href="/huong-dan" className={btnSecondary}>
+                Hướng dẫn free
               </Link>
             </div>
 
-            <div className="grid grid-cols-3 gap-2 sm:gap-4 mt-2 w-full max-w-xl">
-              {[
-                { value: '4+ năm', label: 'Lập trình tool automation' },
-                { value: '10+', label: 'Tool đa luồng tự viết' },
-                { value: '20+', label: 'Công cụ AI đã dùng thật' },
-              ].map((stat) => (
-                <div key={stat.label} className="rounded-2xl border border-white bg-white/80 backdrop-blur px-2 py-3 sm:px-4 sm:py-4 text-center md:text-left shadow-[0_8px_24px_rgba(37,99,235,0.08)]">
-                  <span className="block text-xl sm:text-2xl lg:text-3xl font-extrabold text-gradient leading-none">{stat.value}</span>
-                  <span className="block text-[11px] sm:text-xs text-slate-500 font-medium mt-1.5 leading-snug">{stat.label}</span>
-                </div>
-              ))}
+            <div className="flex flex-col gap-2.5 pt-2">
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-slate-400">Công cụ dùng hằng ngày</p>
+              <ul className="flex flex-wrap gap-2">
+                {stack.map((s) => (
+                  <li key={s} className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700">
+                    {s}
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
 
-          <div className="relative flex justify-center md:justify-end animate-fade-in-up-delay-1">
-            <div className="relative w-[240px] sm:w-[300px] md:w-full md:max-w-[320px] lg:max-w-[380px] xl:max-w-[420px]">
-              <div className="absolute -inset-3 sm:-inset-4 rounded-[2rem] bg-gradient-to-br from-blue-500/20 via-cyan-300/20 to-indigo-500/20 blur-xl" />
-              <div className="absolute -inset-1.5 rounded-[1.75rem] bg-gradient-to-br from-blue-500 via-cyan-400 to-indigo-600 opacity-90" />
-              <img
-                src="/chandung.png"
-                alt="Lê Minh Thắng (ThangDz)"
-                className="relative w-full h-auto object-contain rounded-[1.5rem] bg-white"
-              />
+          <figure className="mx-auto w-full max-w-[320px] md:mx-0 md:max-w-[340px] md:justify-self-end lg:max-w-[380px]">
+            <div className="overflow-hidden rounded-[1.75rem] border border-slate-200 bg-gradient-to-b from-slate-100 to-slate-200/70">
+              <img src="/chandung.png" alt="Lê Minh Thắng (ThangDz)" className="aspect-[4/5] w-full object-cover object-top" />
+            </div>
+            <figcaption className="mt-3 flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3">
+              <span className="flex flex-col">
+                <span className="text-sm font-bold text-slate-900">ThangDz</span>
+                <span className="text-xs text-slate-500">Hỏi chatbot AI để biết thêm về tôi</span>
+              </span>
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-600 text-white">
+                <MessageCircle className="h-4 w-4" />
+              </span>
+            </figcaption>
+          </figure>
+        </div>
 
-              <div className="absolute -left-4 sm:-left-8 top-8 sm:top-10 flex items-center gap-2 rounded-2xl bg-white/95 px-3 py-2 shadow-xl shadow-blue-900/10 border border-slate-100 animate-float">
-                <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
-                  <MessageCircle className="h-4 w-4" />
-                </div>
-                <div className="text-left">
-                  <p className="text-[11px] font-bold text-slate-800 leading-tight">Hỏi chatbot AI</p>
-                  <p className="text-[10px] text-slate-400 leading-tight">về kinh nghiệm của tôi</p>
-                </div>
+        {/* Stats */}
+        <div className="relative border-t border-slate-200">
+          <dl className="container-x grid grid-cols-2 lg:grid-cols-4">
+            {stats.map((s, i) => (
+              <div
+                key={s.label}
+                className={`flex flex-col gap-1 py-6 sm:py-8 ${i % 2 === 1 ? 'border-l border-slate-200 pl-5 sm:pl-8' : 'pr-5'} ${
+                  i >= 2 ? 'border-t border-slate-200 lg:border-t-0' : ''
+                } ${i === 2 ? 'lg:border-l lg:pl-8' : ''}`}
+              >
+                <dt className="order-2 text-xs font-medium text-slate-500 sm:text-sm">{s.label}</dt>
+                <dd className="order-1 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">{s.value}</dd>
               </div>
-              <div className="absolute -right-3 sm:-right-6 bottom-10 sm:bottom-14 flex items-center gap-2 rounded-2xl bg-white/95 px-3 py-2 shadow-xl shadow-blue-900/10 border border-slate-100 animate-float [animation-delay:1.5s]">
-                <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
-                  <Zap className="h-4 w-4" />
-                </div>
-                <div className="text-left">
-                  <p className="text-[11px] font-bold text-slate-800 leading-tight">Tự động hóa</p>
-                  <p className="text-[10px] text-slate-400 leading-tight">n8n · AI Agent · API</p>
-                </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      {/* ============================================================ */}
+      {/* 01 HƯỚNG DẪN FREE                                             */}
+      {/* ============================================================ */}
+      <section className="section">
+        <div className="container-x flex flex-col gap-10">
+          <SectionHead
+            no="01"
+            label="Hướng dẫn free cho cộng đồng"
+            title="Học AI & automation từ việc làm thật"
+            lead="Mỗi chủ đề là những gì tôi đã tự cài, tự chạy và gặp lỗi, viết lại thành hướng dẫn từng bước. Miễn phí cho tất cả mọi người."
+            link={{ href: '/huong-dan', text: 'Tất cả hướng dẫn' }}
+          />
+
+          <div className="grid gap-px overflow-hidden rounded-2xl border border-slate-200 bg-slate-200 sm:grid-cols-2 lg:grid-cols-3">
+            {guideTopics.map((t, i) => {
+              const n = freeGuides.filter((g) => matchesTopic(g.category, t)).length;
+              return (
+                <Link
+                  key={t.slug}
+                  href={`/huong-dan?chu-de=${t.slug}`}
+                  className="group flex flex-col gap-3 bg-white p-6 transition-colors hover:bg-blue-50/40 sm:p-7"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-bold tabular-nums text-slate-400">{String(i + 1).padStart(2, '0')}</span>
+                    <ArrowUpRight className="h-5 w-5 text-slate-300 transition-colors group-hover:text-blue-700" />
+                  </div>
+                  <h3 className="text-xl font-extrabold tracking-[-0.015em] text-slate-900 group-hover:text-blue-700">{t.name}</h3>
+                  <p className="text-sm leading-relaxed text-slate-500">{t.desc}</p>
+                  <p className="mt-auto pt-2 text-xs font-semibold text-slate-400">{countLabel(n)}</p>
+                </Link>
+              );
+            })}
+          </div>
+
+          {freeGuides.length > 0 && (
+            <div className="flex flex-col gap-5">
+              <h3 className="text-sm font-bold uppercase tracking-[0.14em] text-slate-500">Bài mới nhất</h3>
+              <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                {freeGuides.slice(0, 3).map((g) => (
+                  <GuideCard key={g.id} guide={g} cta="Đọc hướng dẫn" />
+                ))}
               </div>
             </div>
+          )}
+        </div>
+      </section>
+
+      {/* ============================================================ */}
+      {/* 02 KHO TÀI LIỆU                                               */}
+      {/* ============================================================ */}
+      <section className="section bg-[#0B1220]">
+        <div className="container-x flex flex-col gap-10">
+          <SectionHead
+            dark
+            no="02"
+            label="Kho tài liệu"
+            title="Prompt, workflow, skill: lấy về dùng ngay"
+            lead="Những thứ tôi đang dùng trong công việc hằng ngày, chia sẻ lại để bạn đỡ phải bắt đầu từ con số 0."
+            link={{ href: '/kho-tai-lieu', text: 'Mở kho tài liệu' }}
+          />
+          <div className="grid gap-4 md:grid-cols-3">
+            {resourceTypes.map((t) => {
+              const n = resources.filter((g) => matchesTopic(g.category, t)).length;
+              return (
+                <Link
+                  key={t.slug}
+                  href={`/kho-tai-lieu?loai=${t.slug}`}
+                  className="group flex flex-col gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-6 transition-colors hover:border-sky-300/40 hover:bg-white/[0.07] sm:p-7"
+                >
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-sky-400/10 text-sky-300">{resourceIcons[t.slug]}</span>
+                  <div className="flex flex-col gap-1.5">
+                    <h3 className="text-xl font-extrabold text-white">{t.name}</h3>
+                    <p className="text-sm leading-relaxed text-white/55">{t.desc}</p>
+                  </div>
+                  <div className="mt-auto flex items-center justify-between pt-2 text-xs font-semibold">
+                    <span className="text-white/40">{countLabel(n)}</span>
+                    <span className="inline-flex items-center gap-1 text-white group-hover:text-sky-300">
+                      Xem <ArrowUpRight className="h-4 w-4" />
+                    </span>
+                  </div>
+                </Link>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* ============================================ */}
-      {/* 2. TÔI LÀM GÌ */}
-      {/* ============================================ */}
+      {/* ============================================================ */}
+      {/* 03 NHỮNG VIỆC TÔI LÀM                                         */}
+      {/* ============================================================ */}
       <section className="section bg-white">
-        <div className="container-x flex flex-col gap-10 md:gap-14">
-          <div className="text-center max-w-3xl mx-auto flex flex-col gap-4">
-            <h2 className="section-title">
-              Những việc <span className="text-gradient">tôi làm</span>
-            </h2>
-            <p className="section-lead">
-              Bốn mảng tôi làm hằng ngày trong công việc và các dự án cá nhân.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
-            {pillars.map((item) => (
-              <div key={item.title} className="glass-panel card-lift p-6 sm:p-8 flex flex-col gap-4 group">
-                <div className="w-14 h-14 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
-                  {item.icon}
-                </div>
-                <h3 className="text-xl font-bold text-slate-800">{item.title}</h3>
-                <p className="text-slate-500 text-sm leading-relaxed">{item.desc}</p>
-                <div className="flex flex-wrap gap-2 mt-auto pt-2">
-                  {item.tags.map((t) => (
-                    <span key={t} className="text-xs bg-blue-50 text-blue-600 px-3 py-1 rounded-full border border-blue-100 font-medium">
-                      {t}
-                    </span>
-                  ))}
-                </div>
+        <div className="container-x flex flex-col gap-10">
+          <SectionHead
+            no="03"
+            label="Những việc tôi làm"
+            title="Viết code, nối AI vào quy trình thật"
+            link={{ href: '/gioi-thieu', text: 'Tìm hiểu về tôi' }}
+          />
+          <div className="grid gap-px overflow-hidden rounded-2xl border border-slate-200 bg-slate-200 sm:grid-cols-2 lg:grid-cols-4">
+            {pillars.map((p) => (
+              <div key={p.title} className="flex flex-col gap-4 bg-white p-6 sm:p-7">
+                <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-blue-700">{p.icon}</span>
+                <h3 className="text-lg font-bold text-slate-900">{p.title}</h3>
+                <p className="text-sm leading-relaxed text-slate-500">{p.desc}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ============================================ */}
-      {/* 3. DỰ ÁN TIÊU BIỂU */}
-      {/* ============================================ */}
-      <FeaturedProjects className="bg-blue-50/45" />
-
-      {/* ============================================ */}
-      {/* 4. BÀI VIẾT & HƯỚNG DẪN */}
-      {/* ============================================ */}
-      <section className="section bg-white">
-        <div className="container-x grid grid-cols-1 lg:grid-cols-2 gap-12">
-          <div className="flex flex-col gap-8">
-            <div className="flex items-center justify-between">
-              <h2 className="text-xl sm:text-2xl md:text-3xl font-extrabold">Tin tức công nghệ</h2>
-              <Link href="/tin-tuc" className="text-blue-500 text-sm font-semibold hover:text-blue-700 transition-colors">Xem tất cả</Link>
-            </div>
-            <div className="flex flex-col gap-4">
-              {!loading && posts.length === 0 && <EmptyState text="Chưa có bài viết mới." href="/tin-tuc" cta="Đến trang tin tức" />}
-              {posts.map((post) => (
-                <div key={post.id} className="glass-panel card-lift p-5 sm:p-6 flex flex-col gap-3">
-                  <span className="text-xs text-blue-500 font-semibold uppercase tracking-wider">{post.category}</span>
-                  <h3 className="text-lg font-bold text-slate-800 hover:text-blue-600 transition-colors">
-                    <Link href={`/tin-tuc/${post.slug}`}>{post.title}</Link>
-                  </h3>
-                  <p className="text-slate-500 text-sm leading-relaxed line-clamp-2">{post.summary}</p>
-                  <div className="flex justify-between items-center text-xs text-slate-400 mt-2">
-                    <span>Lê Minh Thắng</span>
-                    <span>{new Date(post.created_at).toLocaleDateString('vi-VN')}</span>
-                  </div>
+      {/* ============================================================ */}
+      {/* 04 DỰ ÁN                                                       */}
+      {/* ============================================================ */}
+      <section className="section">
+        <div className="container-x flex flex-col gap-10">
+          <SectionHead
+            no="04"
+            label="Dự án"
+            title="Một vài dự án tôi đã làm"
+            lead="Tool AI video, landing page chiến dịch và chatbot đã chạy thực tế. Chi tiết từng dự án có trong Portfolio."
+            link={{ href: '/portfolio#du-an', text: 'Xem chi tiết trong Portfolio' }}
+          />
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {featuredProjects.map((p) => (
+              <Link
+                key={p.title}
+                href="/portfolio#du-an"
+                className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all hover:-translate-y-0.5 hover:shadow-[0_18px_40px_rgba(15,23,42,0.08)]"
+              >
+                <div className="aspect-[16/10] overflow-hidden border-b border-slate-100 bg-slate-50">
+                  <img
+                    src={p.images[0]}
+                    alt={p.title}
+                    loading="lazy"
+                    className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                  />
                 </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="flex flex-col gap-8">
-            <div className="flex items-center justify-between">
-              <h2 className="text-xl sm:text-2xl md:text-3xl font-extrabold">Hướng dẫn lập trình</h2>
-              <Link href="/huong-dan" className="text-blue-500 text-sm font-semibold hover:text-blue-700 transition-colors">Xem tất cả</Link>
-            </div>
-            <div className="flex flex-col gap-4">
-              {!loading && guides.length === 0 && <EmptyState text="Chưa có bài hướng dẫn mới." href="/huong-dan" cta="Đến trang hướng dẫn" />}
-              {guides.map((guide) => (
-                <div key={guide.id} className="glass-panel card-lift overflow-hidden flex flex-col">
-                  {guide.thumbnail_url && (
-                    <Link href={`/huong-dan/${guide.slug}`} className="block aspect-[16/9] overflow-hidden bg-blue-50/50">
-                      <img
-                        src={guide.thumbnail_url}
-                        alt={guide.title}
-                        className="h-full w-full object-cover transition-transform duration-300 hover:scale-105"
-                        loading="lazy"
-                        onError={(event) => {
-                          event.currentTarget.style.display = 'none';
-                        }}
-                      />
-                    </Link>
-                  )}
-                  <div className="flex flex-col gap-3 p-5 sm:p-6">
-                    <div className="flex justify-between items-center">
-                      <span className="text-xs text-blue-500 font-semibold uppercase tracking-wider">{guide.category}</span>
-                      <span className="text-xs bg-blue-50 text-blue-600 px-2 py-0.5 rounded-full border border-blue-100">{guide.level}</span>
-                    </div>
-                    <h3 className="text-lg font-bold text-slate-800 hover:text-blue-600 transition-colors">
-                      <Link href={`/huong-dan/${guide.slug}`}>{guide.title}</Link>
-                    </h3>
-                    <p className="text-slate-500 text-sm leading-relaxed line-clamp-2">{guide.summary}</p>
-                    <div className="flex justify-between items-center text-xs text-slate-400 mt-2">
-                      <span className="flex items-center gap-1">
-                        <BookOpen className="w-3.5 h-3.5" />
-                        <span>Bài chia sẻ miễn phí</span>
-                      </span>
-                      <span>{new Date(guide.created_at).toLocaleDateString('vi-VN')}</span>
-                    </div>
-                  </div>
+                <div className="flex flex-1 flex-col gap-2 p-5">
+                  <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-blue-700">{p.category}</p>
+                  <h3 className="font-bold leading-snug text-slate-900">{p.title}</h3>
+                  <p className="mt-auto pt-1 text-xs text-slate-500">{p.client}</p>
                 </div>
-              ))}
-            </div>
+              </Link>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* ============================================ */}
-      {/* 5. LIÊN HỆ */}
-      {/* ============================================ */}
-      <section id="lien-he" className="section bg-gradient-to-b from-blue-50/50 to-white scroll-mt-20">
+      {/* ============================================================ */}
+      {/* 05 TIN TỨC                                                     */}
+      {/* ============================================================ */}
+      <section className="section bg-white">
+        <div className="container-x flex flex-col gap-8">
+          <SectionHead no="05" label="Tin tức" title="Ghi chép & tin công nghệ" link={{ href: '/tin-tuc', text: 'Tất cả bài viết' }} />
+          {loaded && posts.length === 0 ? (
+            <p className="rounded-2xl border border-dashed border-slate-300 px-6 py-10 text-center text-sm text-slate-500">Chưa có bài viết mới.</p>
+          ) : (
+            <ul className="divide-y divide-slate-200 border-y border-slate-200">
+              {posts.slice(0, 4).map((post) => (
+                <li key={post.id}>
+                  <Link
+                    href={`/tin-tuc/${post.slug}`}
+                    className="group grid gap-2 py-5 sm:grid-cols-[8rem_1fr_auto] sm:items-center sm:gap-6 sm:py-6"
+                  >
+                    <span className="text-xs font-semibold tabular-nums text-slate-400">
+                      {new Date(post.published_at || post.created_at).toLocaleDateString('vi-VN')}
+                    </span>
+                    <span className="flex flex-col gap-1">
+                      <span className="text-lg font-bold leading-snug text-slate-900 group-hover:text-blue-700">{post.title}</span>
+                      {post.summary && <span className="line-clamp-1 text-sm text-slate-500">{post.summary}</span>}
+                    </span>
+                    <ArrowUpRight className="hidden h-5 w-5 text-slate-300 group-hover:text-blue-700 sm:block" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </section>
+
+      {/* ============================================================ */}
+      {/* 06 KẾT NỐI                                                     */}
+      {/* ============================================================ */}
+      <section id="lien-he" className="section scroll-mt-20">
         <div className="container-x">
-          <div className="relative overflow-hidden rounded-3xl border border-blue-100 bg-white shadow-[0_24px_80px_rgba(37,99,235,0.10)]">
-            <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-blue-500 via-cyan-400 to-blue-600" />
-            <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_1fr]">
-              <div className="flex flex-col gap-4 p-6 sm:p-10">
-                <span className="eyebrow">
-                  <Sparkles className="w-3.5 h-3.5" />
-                  Kết nối
-                </span>
-                <h2 className="section-title">
-                  Kết nối với <span className="text-gradient">tôi</span>
-                </h2>
-                <p className="section-lead">
-                  Muốn trao đổi về lập trình, AI hay automation, hoặc chỉ muốn làm quen? Nhắn cho tôi qua các kênh bên cạnh. Bạn cũng có thể hỏi
-                  chatbot AI ở góc phải màn hình về kinh nghiệm và dự án của tôi.
-                </p>
-                <Link href="/portfolio" className="secondary-btn w-full sm:w-fit mt-2">
-                  Xem Portfolio <ArrowRight className="w-4 h-4" />
-                </Link>
-              </div>
-              <ul className="flex flex-col divide-y divide-slate-100 border-t border-slate-100 bg-slate-50/60 p-2 sm:p-4 lg:border-l lg:border-t-0">
+          <div className="grid overflow-hidden rounded-3xl border border-slate-200 bg-white lg:grid-cols-[1.2fr_1fr]">
+            <div className="flex flex-col gap-6 p-6 sm:p-10">
+              <SectionHead
+                no="06"
+                label="Kết nối"
+                title="Cùng trao đổi về AI & automation"
+                lead="Muốn hỏi về lập trình, AI hay automation, hoặc chỉ muốn làm quen? Nhắn cho tôi, hoặc vào nhóm Zalo cộng đồng để cùng học."
+              />
+              <ul className="divide-y divide-slate-200 border-y border-slate-200">
                 {contacts.map((c) => (
                   <li key={c.label}>
-                    <a
-                      href={c.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group flex items-center justify-between gap-4 rounded-xl px-4 py-4 transition-colors hover:bg-white"
-                    >
+                    <a href={c.href} target="_blank" rel="noopener noreferrer" className="group flex items-center justify-between gap-4 py-4">
                       <span className="flex flex-col">
-                        <span className="text-xs font-bold uppercase tracking-wider text-slate-400">{c.label}</span>
-                        <span className="mt-0.5 font-semibold text-slate-800 group-hover:text-blue-700">{c.value}</span>
+                        <span className="text-xs font-bold uppercase tracking-[0.12em] text-slate-400">{c.label}</span>
+                        <span className="mt-0.5 font-semibold text-slate-900 group-hover:text-blue-700">{c.value}</span>
                       </span>
-                      <ArrowUpRight className="h-5 w-5 text-slate-300 transition-colors group-hover:text-blue-600" />
+                      <ArrowUpRight className="h-5 w-5 text-slate-300 transition-colors group-hover:text-blue-700" />
                     </a>
                   </li>
                 ))}
               </ul>
             </div>
+            <div className="flex flex-col items-center justify-center gap-4 border-t border-slate-200 bg-slate-50 p-8 text-center lg:border-l lg:border-t-0">
+              <img
+                src="/contact/zalo-community-qr.jpg"
+                alt="Mã QR nhóm Zalo cộng đồng ThangDz"
+                className="w-48 rounded-2xl border border-slate-200 bg-white p-2 sm:w-56"
+              />
+              <div className="flex flex-col gap-1">
+                <p className="font-bold text-slate-900">Nhóm Zalo cộng đồng</p>
+                <p className="text-sm text-slate-500">Quét mã để vào nhóm trao đổi miễn phí</p>
+              </div>
+              <a
+                href="https://zalo.me/g/tqdteq297"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-700 hover:underline"
+              >
+                Hoặc mở link nhóm <ArrowUpRight className="h-4 w-4" />
+              </a>
+            </div>
           </div>
         </div>
       </section>
-    </div>
-  );
-}
-
-function EmptyState({ text, href, cta }: { text: string; href: string; cta: string }) {
-  return (
-    <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-slate-300 bg-white/60 px-6 py-10 text-center">
-      <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-500">
-        <Sparkles className="h-5 w-5" />
-      </div>
-      <p className="text-sm text-slate-500">{text}</p>
-      <Link href={href} className="text-sm font-semibold text-blue-600 hover:text-blue-700 inline-flex items-center gap-1">
-        {cta} <ArrowRight className="h-4 w-4" />
-      </Link>
     </div>
   );
 }

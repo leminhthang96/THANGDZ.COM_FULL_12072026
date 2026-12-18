@@ -249,10 +249,27 @@ export default function EditGuidePage() {
             <input
               type="text"
               className="input"
-              placeholder="VD: Lập trình, Thiết kế, Marketing"
+              placeholder="Chọn hoặc gõ: n8n, Claude, Prompt, Workflow..."
+              list="guide-category-options"
               value={form.category}
               onChange={(e) => setField('category', e.target.value)}
             />
+            <datalist id="guide-category-options">
+              {/* Hướng dẫn free cho cộng đồng */}
+              <option value="n8n" />
+              <option value="Vibe coding" />
+              <option value="Claude" />
+              <option value="OpenClaw" />
+              <option value="Hermes Agent" />
+              <option value="Muse" />
+              {/* Kho tài liệu */}
+              <option value="Prompt" />
+              <option value="Workflow" />
+              <option value="Skill" />
+            </datalist>
+            <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '0.375rem' }}>
+              Prompt / Workflow / Skill hiện ở &quot;Kho tài liệu&quot;; các danh mục khác hiện ở &quot;Hướng dẫn free cho cộng đồng&quot;.
+            </p>
           </div>
 
           {/* Level & Status row */}

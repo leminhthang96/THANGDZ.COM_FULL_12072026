@@ -7,6 +7,7 @@ import Link from 'next/link';
 import { api, Guide } from '@/lib/api';
 import { Calendar, ArrowLeft, BookOpen, Clock, Loader2 } from 'lucide-react';
 import PostContent from '@/components/PostContent';
+import { isResource } from '@/lib/topics';
 
 export default function GuideDetail() {
   const params = useParams();
@@ -67,9 +68,12 @@ export default function GuideDetail() {
     <div className="max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-12 flex flex-col gap-8">
       {/* Back link */}
       <div>
-        <Link href="/huong-dan" className="inline-flex items-center gap-1.5 text-sm text-slate-400 hover:text-blue-500 transition-colors">
+        <Link
+          href={isResource(guide.category) ? '/kho-tai-lieu' : '/huong-dan'}
+          className="inline-flex items-center gap-1.5 text-sm text-slate-400 hover:text-blue-500 transition-colors"
+        >
           <ArrowLeft className="w-4 h-4" />
-          <span>Quay lại tất cả hướng dẫn</span>
+          <span>{isResource(guide.category) ? 'Quay lại Kho tài liệu' : 'Quay lại tất cả hướng dẫn'}</span>
         </Link>
       </div>
 

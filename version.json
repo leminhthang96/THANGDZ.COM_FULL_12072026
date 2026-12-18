@@ -1,5 +1,5 @@
 {
-  "version": "1.2.35",
+  "version": "1.2.36",
   "update_url": "https://pub-0465623ce76c44d1b5c3be680aaf56f7.r2.dev/thangdz_update",
-  "changelog": "Sua loi 502 khi cap nhat 1.2.34: update.sh tu xoa file frontend cu khong con dung (trang giai-phap, thanh-toan, dich vu, don hang, thanh toan, lich hen). Website chuyen thanh trang thong tin ca nhan."
+  "changelog": "Lam lai trang chu; menu Huong dan free cho cong dong (n8n, Vibe coding, Claude, OpenClaw, Hermes Agent, Muse); them Kho tai lieu (Prompt, Workflow, Skill); goi y danh muc khi viet bai trong admin."
 }

@@ -12,7 +12,7 @@ type FeaturedProject = {
   tags: string[];
 };
 
-const featuredProjects: FeaturedProject[] = [
+export const featuredProjects: FeaturedProject[] = [
   {
     title: 'Tool tạo video AI hàng loạt (PLT C&P)',
     client: 'Dự án tại PLT C&P',
