@@ -26,7 +26,7 @@ export const navItems: NavItem[] = [
     ],
   },
   {
-    name: 'Học miễn phí',
+    name: 'Hướng dẫn miễn phí',
     path: '/huong-dan',
     children: [
       { name: 'Tất cả hướng dẫn', path: '/huong-dan', desc: 'Toàn bộ bài hướng dẫn miễn phí' },

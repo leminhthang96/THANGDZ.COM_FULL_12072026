@@ -1,5 +1,5 @@
 {
-  "version": "1.2.37",
+  "version": "1.2.38",
   "update_url": "https://pub-0465623ce76c44d1b5c3be680aaf56f7.r2.dev/thangdz_update",
-  "changelog": "Anh chan dung moi tren Trang chu va Portfolio; menu 5 muc (Gioi thieu, Hoc mien phi, Kho tai lieu, Tin tuc, Hoi dap); them trang Hoi dap; lam lai trang Gioi thieu va Navbar."
+  "changelog": "Doi mau den sang xanh duong cu tren menu, Trang chu, Gioi thieu, Hoi dap, Huong dan va Portfolio; them anh ao so mi xanh vao muc Nhung viec toi lam; doi menu Hoc mien phi thanh Huong dan mien phi."
 }

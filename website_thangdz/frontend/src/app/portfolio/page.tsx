@@ -24,7 +24,7 @@ const YOUTUBE_ID = 's-F03IyzzNs';
 /* Palette                                                             */
 /* ------------------------------------------------------------------ */
 // ink #0F172A · body #475569 · muted #64748B · line #E2E8F0
-// accent teal #0F766E / #14B8A6 · surface #F8FAFC · dark #0B1220
+// accent blue #2563EB / #1D4ED8 / #3B82F6 · surface #F8FAFC · deep blue #1E3A8A
 
 /* ------------------------------------------------------------------ */
 /* Data                                                                */
@@ -301,8 +301,8 @@ const MONO = 'font-[family-name:var(--font-mono)]';
 
 function Eyebrow({ no, children, dark = false }: { no?: string; children: ReactNode; dark?: boolean }) {
   return (
-    <p className={`${MONO} flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] ${dark ? 'text-white/55' : 'text-[#64748B]'}`}>
-      {no && <span className={dark ? 'text-[#5EEAD4]' : 'text-[#0F766E]'}>{no} /</span>}
+    <p className={`${MONO} flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] ${dark ? 'text-blue-100' : 'text-[#64748B]'}`}>
+      {no && <span className={dark ? 'text-[#93C5FD]' : 'text-[#1D4ED8]'}>{no} /</span>}
       {children}
     </p>
   );
@@ -330,7 +330,7 @@ function Flow({ steps }: { steps: string[] }) {
         {steps.map((s, i) => (
           <li key={s} className="flex items-center gap-1.5">
             <span className="rounded-lg border border-[#E2E8F0] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#1E293B]">
-              <span className={`${MONO} mr-1.5 text-[#0F766E]`}>{i + 1}</span>
+              <span className={`${MONO} mr-1.5 text-[#1D4ED8]`}>{i + 1}</span>
               {s}
             </span>
             {i < steps.length - 1 && <span className="text-[#CBD5E1]">→</span>}
@@ -367,8 +367,8 @@ export default function PortfolioPage() {
         />
         <div className="container-x relative grid items-center gap-10 py-12 sm:py-16 md:grid-cols-[1.35fr_1fr] lg:gap-16 lg:py-24">
           <div className="flex flex-col gap-6">
-            <p className={`${MONO} inline-flex w-fit items-center gap-2 rounded-full border border-[#99F6E4] bg-[#F0FDFA] px-3 py-1 text-xs font-semibold text-[#0F766E]`}>
-              <span className="h-1.5 w-1.5 rounded-full bg-[#14B8A6]" />
+            <p className={`${MONO} inline-flex w-fit items-center gap-2 rounded-full border border-[#BFDBFE] bg-[#EFF6FF] px-3 py-1 text-xs font-semibold text-[#1D4ED8]`}>
+              <span className="h-1.5 w-1.5 rounded-full bg-[#3B82F6]" />
               Developer · AI Automation · AI Agent
             </p>
             <h1 className="text-[2.9rem] font-extrabold leading-[1.02] tracking-[-0.035em] text-[#0F172A] sm:text-[4rem] lg:text-[4.8rem]">
@@ -387,13 +387,13 @@ export default function PortfolioPage() {
             <div className="flex flex-col gap-3 sm:flex-row">
               <a
                 href="#du-an"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0F172A] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#0F766E]"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#2563EB] px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-blue-600/25 transition-colors hover:bg-[#1D4ED8]"
               >
                 Xem dự án <ArrowRight className="h-4 w-4" />
               </a>
               <a
                 href="#lien-he"
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#CBD5E1] bg-white px-6 py-3.5 text-sm font-semibold text-[#0F172A] transition-colors hover:border-[#0F172A]"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#CBD5E1] bg-white px-6 py-3.5 text-sm font-semibold text-[#1D4ED8] transition-colors hover:border-[#2563EB] hover:bg-[#EFF6FF]"
               >
                 Liên hệ với tôi
               </a>
@@ -424,7 +424,7 @@ export default function PortfolioPage() {
                 <p className="text-sm font-bold text-[#0F172A]">Lê Minh Thắng</p>
                 <p className={`${MONO} mt-0.5 text-[11px] text-[#64748B]`}>Leader AI Automation · PLT C&amp;P</p>
               </div>
-              <span className={`${MONO} rounded-md bg-[#F0FDFA] px-2 py-1 text-[10px] font-semibold text-[#0F766E]`}>GMT+7</span>
+              <span className={`${MONO} rounded-md bg-[#EFF6FF] px-2 py-1 text-[10px] font-semibold text-[#1D4ED8]`}>GMT+7</span>
             </figcaption>
           </figure>
         </div>
@@ -460,7 +460,7 @@ export default function PortfolioPage() {
             {pillars.map((p) => (
               <div key={p.no} className={`${CARD} flex flex-col gap-3 rounded-2xl p-5 sm:p-7`}>
                 <div className="flex items-center justify-between">
-                  <span className={`${MONO} text-sm font-semibold text-[#0F766E]`}>{p.no}</span>
+                  <span className={`${MONO} text-sm font-semibold text-[#1D4ED8]`}>{p.no}</span>
                 </div>
                 <h3 className="text-xl font-bold text-[#0F172A]">{p.title}</h3>
                 <p className="text-[0.95rem] leading-relaxed text-[#475569]">{p.desc}</p>
@@ -489,7 +489,7 @@ export default function PortfolioPage() {
           </div>
 
           {/* Video demo */}
-          <div className="grid gap-6 overflow-hidden rounded-3xl bg-[#0B1220] p-4 text-white sm:p-6 lg:grid-cols-[1.5fr_1fr] lg:items-center lg:gap-10 lg:p-8">
+          <div className="grid gap-6 overflow-hidden rounded-3xl bg-gradient-to-br from-[#1E3A8A] via-[#1E40AF] to-[#2563EB] p-4 text-white sm:p-6 lg:grid-cols-[1.5fr_1fr] lg:items-center lg:gap-10 lg:p-8">
             <div className="relative aspect-video overflow-hidden rounded-2xl bg-black">
               <iframe
                 className="absolute inset-0 h-full w-full"
@@ -502,11 +502,11 @@ export default function PortfolioPage() {
               />
             </div>
             <div className="flex flex-col gap-4 px-1 pb-2 lg:pb-0">
-              <p className={`${MONO} inline-flex w-fit items-center gap-2 rounded-full border border-white/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#5EEAD4]`}>
+              <p className={`${MONO} inline-flex w-fit items-center gap-2 rounded-full border border-white/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#93C5FD]`}>
                 <Play className="h-3 w-3 fill-current" /> Video demo
               </p>
               <h3 className="text-2xl font-bold leading-snug tracking-[-0.02em] sm:text-3xl">Demo các dự án tôi đã làm.</h3>
-              <p className="text-[0.95rem] leading-relaxed text-white/70">
+              <p className="text-[0.95rem] leading-relaxed text-blue-50/90">
                 Màn hình thật, thao tác thật: AI Agent, chatbot, tool tạo video AI và các workflow tự động hoá.
               </p>
               <a
@@ -524,17 +524,17 @@ export default function PortfolioPage() {
           <article className="grid gap-6 rounded-3xl border border-[#E2E8F0] bg-[#F8FAFC] p-5 sm:p-8 lg:grid-cols-2 lg:gap-10">
             <div className="flex flex-col gap-4">
               <div className="flex flex-wrap items-center gap-2">
-                <span className={`${MONO} text-[11px] font-semibold uppercase tracking-[0.12em] text-[#0F766E]`}>{featured.label}</span>
+                <span className={`${MONO} text-[11px] font-semibold uppercase tracking-[0.12em] text-[#1D4ED8]`}>{featured.label}</span>
                 <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700">{featured.status}</span>
               </div>
               <h3 className="text-2xl font-bold leading-snug tracking-[-0.02em] text-[#0F172A] sm:text-[1.85rem]">{featured.title}</h3>
               <p className="text-sm text-[#64748B]">{featured.context}</p>
               <p className="text-[0.95rem] leading-relaxed text-[#475569]">{featured.solution}</p>
-              <p className="border-l-2 border-[#14B8A6] pl-4 text-[0.95rem] font-medium leading-relaxed text-[#0F172A]">{featured.result}</p>
+              <p className="border-l-2 border-[#3B82F6] pl-4 text-[0.95rem] font-medium leading-relaxed text-[#0F172A]">{featured.result}</p>
             </div>
             <div className="flex flex-col gap-4">
-              <div className="rounded-2xl bg-[#0B1220] p-4 sm:p-5">
-                <p className={`${MONO} mb-4 text-[10px] font-semibold uppercase tracking-[0.16em] text-white/45`}>Kiến trúc hệ thống</p>
+              <div className="rounded-2xl bg-gradient-to-br from-[#1E40AF] to-[#2563EB] p-4 sm:p-5">
+                <p className={`${MONO} mb-4 text-[10px] font-semibold uppercase tracking-[0.16em] text-blue-100/70`}>Kiến trúc hệ thống</p>
                 <div className={`${MONO} grid gap-3 text-[11px] font-medium text-white/85 sm:text-xs`}>
                   {[
                     ['Website Next.js', 'API FastAPI', 'PostgreSQL'],
@@ -546,12 +546,12 @@ export default function PortfolioPage() {
                         <span key={cell} className="contents">
                           <span
                             className={`rounded-lg border px-2 py-2.5 text-center ${
-                              i === 1 ? 'border-[#14B8A6]/50 bg-[#14B8A6]/10 text-[#5EEAD4]' : 'border-white/10 bg-white/5'
+                              i === 1 ? 'border-white/50 bg-white/20 text-white' : 'border-white/20 bg-white/10'
                             }`}
                           >
                             {cell}
                           </span>
-                          {i < row.length - 1 && <span className="text-white/30">→</span>}
+                          {i < row.length - 1 && <span className="text-white/60">→</span>}
                         </span>
                       ))}
                     </div>
@@ -590,7 +590,7 @@ export default function PortfolioPage() {
 
                   <div className="flex flex-col gap-4 p-5 sm:p-8">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className={`${MONO} text-[11px] font-semibold uppercase tracking-[0.12em] text-[#0F766E]`}>{c.label}</span>
+                      <span className={`${MONO} text-[11px] font-semibold uppercase tracking-[0.12em] text-[#1D4ED8]`}>{c.label}</span>
                       <span className="rounded-full bg-[#F1F5F9] px-2 py-0.5 text-[11px] font-semibold text-[#475569]">{c.status}</span>
                     </div>
                     <h3 className="text-2xl font-bold leading-snug tracking-[-0.02em] text-[#0F172A] sm:text-[1.7rem]">{c.title}</h3>
@@ -621,7 +621,7 @@ export default function PortfolioPage() {
                         ))}
                       </div>
                       {c.link && (
-                        <Link href={c.link.href} className="inline-flex items-center gap-1 text-sm font-semibold text-[#0F766E] hover:underline">
+                        <Link href={c.link.href} className="inline-flex items-center gap-1 text-sm font-semibold text-[#1D4ED8] hover:underline">
                           {c.link.text} <ArrowUpRight className="h-4 w-4" />
                         </Link>
                       )}
@@ -641,7 +641,7 @@ export default function PortfolioPage() {
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {moreWork.map((g) => (
                 <div key={g.group} className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-5">
-                  <p className={`${MONO} mb-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#0F766E]`}>{g.group}</p>
+                  <p className={`${MONO} mb-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#1D4ED8]`}>{g.group}</p>
                   <ul className="flex flex-col divide-y divide-[#E2E8F0]">
                     {g.items.map((it) => (
                       <li key={it.title} className="py-2.5 first:pt-0 last:pb-0">
@@ -670,10 +670,10 @@ export default function PortfolioPage() {
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {toolkit.map((t) => (
               <div key={t.title} className={`${CARD} rounded-2xl p-5`}>
-                <p className={`${MONO} text-[11px] font-semibold uppercase tracking-[0.12em] text-[#0F766E]`}>{t.title}</p>
+                <p className={`${MONO} text-[11px] font-semibold uppercase tracking-[0.12em] text-[#1D4ED8]`}>{t.title}</p>
                 <div className="mt-3 flex flex-wrap gap-1.5">
                   {t.daily.map((d) => (
-                    <span key={d} className="rounded-md bg-[#0F172A] px-2 py-1 text-xs font-semibold text-white">
+                    <span key={d} className="rounded-md bg-[#2563EB] px-2 py-1 text-xs font-semibold text-white">
                       {d}
                     </span>
                   ))}
@@ -716,11 +716,11 @@ export default function PortfolioPage() {
                 </p>
                 <div>
                   <h3 className="text-lg font-bold text-[#0F172A]">{e.role}</h3>
-                  <p className="text-[0.95rem] font-medium text-[#0F766E]">{e.company}</p>
+                  <p className="text-[0.95rem] font-medium text-[#1D4ED8]">{e.company}</p>
                   <ul className="mt-3 flex flex-col gap-1.5">
                     {e.points.map((p) => (
                       <li key={p} className="flex gap-2.5 text-[0.93rem] leading-relaxed text-[#475569]">
-                        <span className="mt-[0.6rem] h-1 w-1 shrink-0 rounded-full bg-[#14B8A6]" />
+                        <span className="mt-[0.6rem] h-1 w-1 shrink-0 rounded-full bg-[#3B82F6]" />
                         <span>{p}</span>
                       </li>
                     ))}
@@ -747,7 +747,7 @@ export default function PortfolioPage() {
                   {/* Info */}
                   <div className="flex flex-col gap-4 p-5 sm:p-8">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className={`${MONO} text-sm font-semibold text-[#0F766E]`}>{String(idx + 1).padStart(2, '0')}</span>
+                      <span className={`${MONO} text-sm font-semibold text-[#1D4ED8]`}>{String(idx + 1).padStart(2, '0')}</span>
                       {c.status === 'pending' ? (
                         <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-700">
                           <Clock3 className="h-3.5 w-3.5" /> Chờ nhận chứng chỉ
@@ -843,7 +843,7 @@ export default function PortfolioPage() {
           <div className="flex flex-col gap-5">
             <Eyebrow no="05">Cách tôi làm việc</Eyebrow>
             <Title>
-              Viết code để doanh nghiệp <span className="text-[#0F766E]">bớt việc tay.</span>
+              Viết code để doanh nghiệp <span className="text-[#1D4ED8]">bớt việc tay.</span>
             </Title>
             <div className="flex flex-col gap-4 text-[1rem] leading-relaxed text-[#475569]">
               <p>
@@ -856,7 +856,7 @@ export default function PortfolioPage() {
               </p>
               <p>
                 Ngoài giờ làm, tôi chạy bộ (21 km trong khoảng 2 giờ 20 phút), đá bóng và đọc sách.{' '}
-                <Link href="/gioi-thieu" className="font-semibold text-[#0F766E] underline decoration-[#0F766E]/30 underline-offset-4 hover:decoration-[#0F766E]">
+                <Link href="/gioi-thieu" className="font-semibold text-[#1D4ED8] underline decoration-[#1D4ED8]/30 underline-offset-4 hover:decoration-[#1D4ED8]">
                   Đọc thêm về tôi
                 </Link>
               </p>
@@ -878,25 +878,25 @@ export default function PortfolioPage() {
       </section>
 
       {/* ============================== CONTACT ============================== */}
-      <section id="lien-he" className="scroll-mt-20 bg-[#0B1220] py-16 text-white sm:py-20 lg:py-24">
+      <section id="lien-he" className="scroll-mt-20 bg-gradient-to-br from-[#1E3A8A] via-[#1D4ED8] to-[#2563EB] py-16 text-white sm:py-20 lg:py-24">
         <div className="container-x grid gap-10 lg:grid-cols-[1.3fr_1fr] lg:items-end lg:gap-16">
           <div className="flex flex-col gap-5">
             <Eyebrow no="06" dark>
               Liên hệ
             </Eyebrow>
             <h2 className="text-[2.1rem] font-extrabold leading-[1.1] tracking-[-0.03em] text-white sm:text-5xl lg:text-[3.4rem]">
-              Muốn trao đổi về <span className="text-[#5EEAD4]">AI &amp; automation?</span>
+              Muốn trao đổi về <span className="text-[#BFDBFE]">AI &amp; automation?</span>
             </h2>
-            <p className="max-w-xl text-white/70">
+            <p className="max-w-xl text-blue-50/90">
               Tôi luôn vui khi được kết nối với người cùng quan tâm đến lập trình, AI Agent và tự động hoá. Nhắn cho tôi qua các kênh bên cạnh.
             </p>
           </div>
-          <ul className="flex flex-col divide-y divide-white/10 border-y border-white/10">
+          <ul className="flex flex-col divide-y divide-white/20 border-y border-white/20">
             {contacts.map((c) => (
               <li key={c.label}>
                 <a href={c.href} target="_blank" rel="noopener noreferrer" className="group flex items-center justify-between gap-4 py-4">
-                  <span className={`${MONO} text-[11px] font-semibold uppercase tracking-[0.14em] text-white/50`}>{c.label}</span>
-                  <span className="inline-flex items-center gap-1.5 font-semibold text-white group-hover:text-[#5EEAD4]">
+                  <span className={`${MONO} text-[11px] font-semibold uppercase tracking-[0.14em] text-blue-100/80`}>{c.label}</span>
+                  <span className="inline-flex items-center gap-1.5 font-semibold text-white group-hover:text-[#BFDBFE]">
                     {c.value} <ArrowUpRight className="h-4 w-4" />
                   </span>
                 </a>

@@ -76,15 +76,15 @@ export default function About() {
             <div className="flex flex-col gap-3 sm:flex-row">
               <Link
                 href="/portfolio"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-slate-900 px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-blue-700"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-blue-600 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-blue-600/25 transition-colors hover:bg-blue-700"
               >
                 Xem Portfolio <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 href="/huong-dan"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-slate-300 bg-white px-6 py-3.5 text-sm font-semibold text-slate-900 transition-colors hover:border-slate-900"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-blue-200 bg-white px-6 py-3.5 text-sm font-semibold text-blue-700 transition-colors hover:border-blue-600 hover:bg-blue-50"
               >
-                Học miễn phí
+                Hướng dẫn miễn phí
               </Link>
             </div>
           </div>
@@ -199,22 +199,22 @@ export default function About() {
       {/* ============================== CTA ============================== */}
       <section className="pb-16 sm:pb-24">
         <div className="container-x">
-          <div className="grid gap-px overflow-hidden rounded-3xl bg-slate-800 md:grid-cols-3">
+          <div className="grid gap-px overflow-hidden rounded-3xl bg-blue-400/40 md:grid-cols-3">
             {[
               { href: '/portfolio', title: 'Portfolio', desc: 'Kinh nghiệm, dự án và chứng chỉ' },
-              { href: '/huong-dan', title: 'Học miễn phí', desc: 'Hướng dẫn n8n, Claude, AI agent' },
+              { href: '/huong-dan', title: 'Hướng dẫn miễn phí', desc: 'Hướng dẫn n8n, Claude, AI agent' },
               { href: 'https://zalo.me/g/tqdteq297', title: 'Nhóm Zalo cộng đồng', desc: 'Cùng học, cùng hỏi đáp', external: true },
             ].map((c) => {
               const inner = (
                 <>
                   <span className="flex flex-col gap-1">
                     <span className="text-lg font-bold text-white">{c.title}</span>
-                    <span className="text-sm text-white/55">{c.desc}</span>
+                    <span className="text-sm text-blue-100">{c.desc}</span>
                   </span>
-                  <ArrowUpRight className="h-5 w-5 text-white/40 transition-colors group-hover:text-sky-300" />
+                  <ArrowUpRight className="h-5 w-5 text-blue-200 transition-colors group-hover:text-white" />
                 </>
               );
-              const cls = 'group flex items-center justify-between gap-4 bg-slate-900 p-6 transition-colors hover:bg-[#111a2e] sm:p-8';
+              const cls = 'group flex items-center justify-between gap-4 bg-blue-600 p-6 transition-colors hover:bg-blue-700 sm:p-8';
               return c.external ? (
                 <a key={c.title} href={c.href} target="_blank" rel="noopener noreferrer" className={cls}>
                   {inner}

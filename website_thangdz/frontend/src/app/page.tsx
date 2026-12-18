@@ -91,19 +91,19 @@ function SectionHead({
   return (
     <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
       <div className="flex max-w-2xl flex-col gap-3">
-        <p className={`flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] ${dark ? 'text-white/50' : 'text-slate-500'}`}>
-          <span className={dark ? 'text-sky-300' : 'text-blue-700'}>{no} /</span>
+        <p className={`flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] ${dark ? 'text-blue-100' : 'text-slate-500'}`}>
+          <span className={dark ? 'text-white' : 'text-blue-700'}>{no} /</span>
           {label}
         </p>
         <h2 className={`text-[1.75rem] font-extrabold leading-[1.15] tracking-[-0.025em] sm:text-[2.25rem] lg:text-[2.5rem] ${dark ? 'text-white' : 'text-slate-900'}`}>
           {title}
         </h2>
-        {lead && <p className={`text-base leading-relaxed ${dark ? 'text-white/60' : 'text-slate-500'}`}>{lead}</p>}
+        {lead && <p className={`text-base leading-relaxed ${dark ? 'text-blue-100' : 'text-slate-500'}`}>{lead}</p>}
       </div>
       {link && (
         <Link
           href={link.href}
-          className={`group inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold ${dark ? 'text-white hover:text-sky-300' : 'text-slate-900 hover:text-blue-700'}`}
+          className={`group inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold ${dark ? 'text-white hover:text-blue-100' : 'text-slate-900 hover:text-blue-700'}`}
         >
           {link.text}
           <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
@@ -114,9 +114,9 @@ function SectionHead({
 }
 
 const btnPrimary =
-  'inline-flex items-center justify-center gap-2 rounded-full bg-slate-900 px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-blue-700';
+  'inline-flex items-center justify-center gap-2 rounded-full bg-blue-600 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-blue-600/25 transition-colors hover:bg-blue-700';
 const btnSecondary =
-  'inline-flex items-center justify-center gap-2 rounded-full border border-slate-300 bg-white px-6 py-3.5 text-sm font-semibold text-slate-900 transition-colors hover:border-slate-900';
+  'inline-flex items-center justify-center gap-2 rounded-full border border-blue-200 bg-white px-6 py-3.5 text-sm font-semibold text-blue-700 transition-colors hover:border-blue-600 hover:bg-blue-50';
 
 /* ------------------------------------------------------------------ */
 /* Page                                                                */
@@ -176,7 +176,7 @@ export default function Home() {
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link href="/huong-dan" className={btnSecondary}>
-                Học miễn phí
+                Hướng dẫn miễn phí
               </Link>
             </div>
 
@@ -208,7 +208,7 @@ export default function Home() {
                   <span className="text-sm font-bold text-slate-900">Lê Minh Thắng</span>
                   <span className="text-xs text-slate-500">Hỏi chatbot AI để biết thêm về tôi</span>
                 </span>
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-slate-900 text-white">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-600 text-white">
                   <MessageCircle className="h-4 w-4" />
                 </span>
               </figcaption>
@@ -241,7 +241,7 @@ export default function Home() {
         <div className="container-x flex flex-col gap-10">
           <SectionHead
             no="01"
-            label="Học miễn phí"
+            label="Hướng dẫn miễn phí"
             title="Học AI & automation từ việc làm thật"
             lead="Mỗi chủ đề là những gì tôi đã tự cài, tự chạy và gặp lỗi, viết lại thành hướng dẫn từng bước. Miễn phí cho tất cả mọi người."
             link={{ href: '/huong-dan', text: 'Tất cả hướng dẫn' }}
@@ -284,7 +284,7 @@ export default function Home() {
       {/* ============================================================ */}
       {/* 02 KHO TÀI LIỆU                                               */}
       {/* ============================================================ */}
-      <section className="section bg-[#0B1220]">
+      <section className="section relative overflow-hidden bg-gradient-to-br from-[#1E40AF] via-[#1D4ED8] to-[#2563EB]">
         <div className="container-x flex flex-col gap-10">
           <SectionHead
             dark
@@ -301,16 +301,16 @@ export default function Home() {
                 <Link
                   key={t.slug}
                   href={`/kho-tai-lieu?loai=${t.slug}`}
-                  className="group flex flex-col gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-6 transition-colors hover:border-sky-300/40 hover:bg-white/[0.07] sm:p-7"
+                  className="group flex flex-col gap-4 rounded-2xl border border-white/20 bg-white/10 p-6 backdrop-blur transition-colors hover:border-white/40 hover:bg-white/15 sm:p-7"
                 >
-                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-sky-400/10 text-sky-300">{resourceIcons[t.slug]}</span>
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-white text-blue-700">{resourceIcons[t.slug]}</span>
                   <div className="flex flex-col gap-1.5">
                     <h3 className="text-xl font-extrabold text-white">{t.name}</h3>
-                    <p className="text-sm leading-relaxed text-white/55">{t.desc}</p>
+                    <p className="text-sm leading-relaxed text-blue-100">{t.desc}</p>
                   </div>
                   <div className="mt-auto flex items-center justify-between pt-2 text-xs font-semibold">
-                    <span className="text-white/40">{countLabel(n)}</span>
-                    <span className="inline-flex items-center gap-1 text-white group-hover:text-sky-300">
+                    <span className="text-blue-200">{countLabel(n)}</span>
+                    <span className="inline-flex items-center gap-1 text-white group-hover:underline">
                       Xem <ArrowUpRight className="h-4 w-4" />
                     </span>
                   </div>
@@ -332,14 +332,40 @@ export default function Home() {
             title="Viết code, nối AI vào quy trình thật"
             link={{ href: '/gioi-thieu', text: 'Tìm hiểu về tôi' }}
           />
-          <div className="grid gap-px overflow-hidden rounded-2xl border border-slate-200 bg-slate-200 sm:grid-cols-2 lg:grid-cols-4">
-            {pillars.map((p) => (
-              <div key={p.title} className="flex flex-col gap-4 bg-white p-6 sm:p-7">
-                <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-blue-700">{p.icon}</span>
-                <h3 className="text-lg font-bold text-slate-900">{p.title}</h3>
-                <p className="text-sm leading-relaxed text-slate-500">{p.desc}</p>
+          <div className="grid items-stretch gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+            {/* Ảnh chân dung trên nền xanh */}
+            <div className="relative mx-auto flex w-full max-w-[420px] items-end overflow-hidden rounded-3xl bg-gradient-to-br from-blue-500 via-blue-600 to-blue-800 px-6 pt-10 lg:max-w-none">
+              <div aria-hidden className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-white/10" />
+              <div aria-hidden className="pointer-events-none absolute -bottom-20 -left-10 h-48 w-48 rounded-full bg-sky-300/20" />
+              <div className="absolute left-5 top-5 z-10 flex flex-col gap-1 text-white">
+                <span className="text-xs font-semibold uppercase tracking-[0.16em] text-blue-100">Lê Minh Thắng</span>
+                <span className="text-sm font-bold">Developer · AI Automation</span>
               </div>
-            ))}
+              <img
+                src="/chandung-somi.webp"
+                alt="Lê Minh Thắng mặc áo sơ mi xanh"
+                width={696}
+                height={897}
+                loading="lazy"
+                className="relative mx-auto mt-6 h-auto w-[78%] max-w-[340px] drop-shadow-2xl"
+              />
+              <div className="absolute bottom-5 right-5 z-10 rounded-2xl bg-white/95 px-4 py-3 shadow-lg">
+                <div className="text-2xl font-extrabold leading-none text-blue-700">4+</div>
+                <div className="mt-1 text-[11px] font-medium text-slate-500">năm làm automation</div>
+              </div>
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2">
+              {pillars.map((p) => (
+                <div
+                  key={p.title}
+                  className="group flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-6 transition-all hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-lg hover:shadow-blue-600/10 sm:p-7"
+                >
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-700 transition-colors group-hover:bg-blue-600 group-hover:text-white">{p.icon}</span>
+                  <h3 className="text-lg font-bold text-slate-900">{p.title}</h3>
+                  <p className="text-sm leading-relaxed text-slate-500">{p.desc}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>

@@ -1,5 +1,5 @@
 // frontend/src/components/GuideLibrary.tsx
-// Danh sách bài cho 2 trang: "Học miễn phí" (/huong-dan) và "Kho tài liệu" (/kho-tai-lieu).
+// Danh sách bài cho 2 trang: "Hướng dẫn miễn phí" (/huong-dan) và "Kho tài liệu" (/kho-tai-lieu).
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
@@ -17,7 +17,7 @@ const CONFIG: Record<Kind, { basePath: string; param: string; topics: Topic[]; e
     param: 'chu-de',
     topics: guideTopics,
     eyebrow: 'Miễn phí · Cho cộng đồng',
-    title: 'Học miễn phí',
+    title: 'Hướng dẫn miễn phí',
     lead: 'Những gì tôi tự học và áp dụng thật với n8n, vibe coding, Claude, OpenClaw, Hermes Agent… viết lại thành hướng dẫn từng bước để ai cũng làm theo được.',
     empty: 'Chủ đề này chưa có bài. Tôi đang viết, bạn quay lại sau nhé.',
     cta: 'Đọc hướng dẫn',
@@ -80,7 +80,7 @@ export default function GuideLibrary({ kind }: { kind: Kind }) {
 
   const chip = (isOn: boolean) =>
     `inline-flex items-center gap-2 whitespace-nowrap rounded-full border px-4 py-2 text-sm font-semibold transition-colors ${
-      isOn ? 'border-slate-900 bg-slate-900 text-white' : 'border-slate-200 bg-white text-slate-600 hover:border-slate-400 hover:text-slate-900'
+      isOn ? 'border-blue-600 bg-blue-600 text-white shadow-md shadow-blue-600/20' : 'border-slate-200 bg-white text-slate-600 hover:border-blue-300 hover:text-blue-700'
     }`;
 
   return (
@@ -188,7 +188,7 @@ export function GuideCard({ guide, cta }: { guide: Guide; cta: string }) {
         {guide.summary && <p className="line-clamp-3 text-sm leading-relaxed text-slate-500">{guide.summary}</p>}
         <div className="mt-auto flex items-center justify-between border-t border-slate-100 pt-4 text-xs text-slate-400">
           <span>{new Date(guide.published_at || guide.created_at).toLocaleDateString('vi-VN')}</span>
-          <Link href={href} className="inline-flex items-center gap-1 text-sm font-semibold text-slate-900 group-hover:text-blue-700">
+          <Link href={href} className="inline-flex items-center gap-1 text-sm font-semibold text-blue-700 group-hover:text-blue-800">
             {cta}
             <ArrowUpRight className="h-4 w-4" />
           </Link>

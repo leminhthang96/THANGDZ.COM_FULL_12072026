@@ -42,7 +42,7 @@ const groups: Group[] = [
         text: 'Không. Toàn bộ hướng dẫn và tài liệu đều miễn phí. Website không bán hàng, không bán khóa học và không cung cấp dịch vụ.',
         a: (
           <>
-            Không. Toàn bộ bài trong {link('/huong-dan', 'Học miễn phí')} và {link('/kho-tai-lieu', 'Kho tài liệu')} đều miễn phí. Website không bán
+            Không. Toàn bộ bài trong {link('/huong-dan', 'Hướng dẫn miễn phí')} và {link('/kho-tai-lieu', 'Kho tài liệu')} đều miễn phí. Website không bán
             hàng, không bán khóa học và không cung cấp dịch vụ.
           </>
         ),
@@ -164,7 +164,7 @@ export default function FaqPage() {
           <ul className="sticky top-28 flex flex-col gap-1 border-l border-slate-200">
             {groups.map((g, i) => (
               <li key={g.title}>
-                <a href={`#nhom-${i + 1}`} className="-ml-px block border-l border-transparent py-1.5 pl-4 text-sm font-semibold text-slate-500 hover:border-slate-900 hover:text-slate-900">
+                <a href={`#nhom-${i + 1}`} className="-ml-px block border-l border-transparent py-1.5 pl-4 text-sm font-semibold text-slate-500 hover:border-blue-600 hover:text-blue-700">
                   {g.title}
                 </a>
               </li>
@@ -196,16 +196,16 @@ export default function FaqPage() {
             </section>
           ))}
 
-          <div className="flex flex-col items-start justify-between gap-4 rounded-2xl bg-slate-900 p-6 text-white sm:flex-row sm:items-center sm:p-8">
+          <div className="flex flex-col items-start justify-between gap-4 rounded-2xl bg-gradient-to-br from-blue-700 to-blue-500 p-6 text-white sm:flex-row sm:items-center sm:p-8">
             <div>
               <p className="text-lg font-bold">Vẫn còn thắc mắc?</p>
-              <p className="mt-1 text-sm text-white/60">Vào nhóm Zalo cộng đồng để hỏi trực tiếp, miễn phí.</p>
+              <p className="mt-1 text-sm text-blue-100">Vào nhóm Zalo cộng đồng để hỏi trực tiếp, miễn phí.</p>
             </div>
             <a
               href="https://zalo.me/g/tqdteq297"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-slate-900 hover:bg-blue-50"
+              className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-blue-700 hover:bg-blue-50"
             >
               Vào nhóm Zalo <ArrowUpRight className="h-4 w-4" />
             </a>
