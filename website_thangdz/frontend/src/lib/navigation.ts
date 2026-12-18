@@ -22,12 +22,11 @@ export const navItems: NavItem[] = [
     path: '/gioi-thieu',
     children: [
       { name: 'Giới thiệu bản thân', path: '/gioi-thieu', desc: 'Con người phía sau công nghệ' },
-      { name: 'Portfolio', path: '/portfolio', desc: 'Kinh nghiệm, kỹ năng và chứng chỉ' },
-      { name: 'Dự án đã làm', path: '/portfolio#du-an', desc: 'Tool, chatbot và workflow thực tế' },
+      { name: 'Portfolio', path: '/portfolio', desc: 'Kinh nghiệm, dự án và chứng chỉ' },
     ],
   },
   {
-    name: 'Hướng dẫn free cho cộng đồng',
+    name: 'Học miễn phí',
     path: '/huong-dan',
     children: [
       { name: 'Tất cả hướng dẫn', path: '/huong-dan', desc: 'Toàn bộ bài hướng dẫn miễn phí' },
@@ -43,4 +42,5 @@ export const navItems: NavItem[] = [
     ],
   },
   { name: 'Tin tức', path: '/tin-tuc' },
+  { name: 'Hỏi đáp', path: '/hoi-dap' },
 ];

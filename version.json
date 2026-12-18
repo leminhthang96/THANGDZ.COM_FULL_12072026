@@ -1,5 +1,5 @@
 {
-  "version": "1.2.36",
+  "version": "1.2.37",
   "update_url": "https://pub-0465623ce76c44d1b5c3be680aaf56f7.r2.dev/thangdz_update",
-  "changelog": "Lam lai trang chu; menu Huong dan free cho cong dong (n8n, Vibe coding, Claude, OpenClaw, Hermes Agent, Muse); them Kho tai lieu (Prompt, Workflow, Skill); goi y danh muc khi viet bai trong admin."
+  "changelog": "Anh chan dung moi tren Trang chu va Portfolio; menu 5 muc (Gioi thieu, Hoc mien phi, Kho tai lieu, Tin tuc, Hoi dap); them trang Hoi dap; lam lai trang Gioi thieu va Navbar."
 }

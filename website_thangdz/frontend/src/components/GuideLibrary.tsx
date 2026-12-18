@@ -1,5 +1,5 @@
 // frontend/src/components/GuideLibrary.tsx
-// Danh sách bài cho 2 trang: "Hướng dẫn free cho cộng đồng" (/huong-dan) và "Kho tài liệu" (/kho-tai-lieu).
+// Danh sách bài cho 2 trang: "Học miễn phí" (/huong-dan) và "Kho tài liệu" (/kho-tai-lieu).
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
@@ -17,7 +17,7 @@ const CONFIG: Record<Kind, { basePath: string; param: string; topics: Topic[]; e
     param: 'chu-de',
     topics: guideTopics,
     eyebrow: 'Miễn phí · Cho cộng đồng',
-    title: 'Hướng dẫn free cho cộng đồng',
+    title: 'Học miễn phí',
     lead: 'Những gì tôi tự học và áp dụng thật với n8n, vibe coding, Claude, OpenClaw, Hermes Agent… viết lại thành hướng dẫn từng bước để ai cũng làm theo được.',
     empty: 'Chủ đề này chưa có bài. Tôi đang viết, bạn quay lại sau nhé.',
     cta: 'Đọc hướng dẫn',

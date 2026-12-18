@@ -164,7 +164,7 @@ export default function CreateGuidePage() {
               onChange={(e) => setField('category', e.target.value)}
             />
             <datalist id="guide-category-options">
-              {/* Hướng dẫn free cho cộng đồng */}
+              {/* Học miễn phí */}
               <option value="n8n" />
               <option value="Vibe coding" />
               <option value="Claude" />
@@ -177,7 +177,7 @@ export default function CreateGuidePage() {
               <option value="Skill" />
             </datalist>
             <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '0.375rem' }}>
-              Prompt / Workflow / Skill hiện ở &quot;Kho tài liệu&quot;; các danh mục khác hiện ở &quot;Hướng dẫn free cho cộng đồng&quot;.
+              Prompt / Workflow / Skill hiện ở &quot;Kho tài liệu&quot;; các danh mục khác hiện ở &quot;Học miễn phí&quot;.
             </p>
           </div>
 

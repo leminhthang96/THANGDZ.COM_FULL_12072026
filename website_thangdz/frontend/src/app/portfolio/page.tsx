@@ -408,9 +408,16 @@ export default function PortfolioPage() {
             </div>
           </div>
 
-          <figure className={`${CARD} mx-auto w-full max-w-[340px] rounded-2xl p-3 shadow-[0_24px_60px_-28px_rgba(15,23,42,0.35)] md:max-w-none`}>
-            <div className="overflow-hidden rounded-xl bg-[#F1F5F9]">
-              <img src="/chandung.png" alt="Lê Minh Thắng" className="aspect-[4/5] w-full object-cover object-top" />
+          <figure className={`${CARD} mx-auto w-full max-w-[340px] rounded-2xl p-3 shadow-[0_24px_60px_-28px_rgba(15,23,42,0.35)] md:mx-0 md:max-w-[380px] md:justify-self-end lg:max-w-[420px]`}>
+            <div className="overflow-hidden rounded-xl bg-[#BFC2CD]">
+              <img
+                src="/chandung-vest.jpg"
+                alt="Lê Minh Thắng"
+                width={1000}
+                height={1250}
+                fetchPriority="high"
+                className="aspect-[4/5] w-full object-cover"
+              />
             </div>
             <figcaption className="flex items-center justify-between gap-3 px-1 pb-1 pt-3">
               <div>

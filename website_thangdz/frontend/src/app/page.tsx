@@ -176,7 +176,7 @@ export default function Home() {
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link href="/huong-dan" className={btnSecondary}>
-                Hướng dẫn free
+                Học miễn phí
               </Link>
             </div>
 
@@ -192,19 +192,27 @@ export default function Home() {
             </div>
           </div>
 
-          <figure className="mx-auto w-full max-w-[320px] md:mx-0 md:max-w-[340px] md:justify-self-end lg:max-w-[380px]">
-            <div className="overflow-hidden rounded-[1.75rem] border border-slate-200 bg-gradient-to-b from-slate-100 to-slate-200/70">
-              <img src="/chandung.png" alt="Lê Minh Thắng (ThangDz)" className="aspect-[4/5] w-full object-cover object-top" />
+          <figure className="relative mx-auto w-full max-w-[320px] md:mx-0 md:max-w-[350px] md:justify-self-end lg:max-w-[400px]">
+            <div aria-hidden className="absolute -right-3 -top-3 h-full w-full rounded-[1.75rem] border border-slate-200 bg-slate-50" />
+            <div className="relative overflow-hidden rounded-[1.75rem] border border-slate-200 bg-[#BFC2CD] shadow-[0_30px_60px_-30px_rgba(15,23,42,0.45)]">
+              <img
+                src="/chandung-vest.jpg"
+                alt="Lê Minh Thắng (ThangDz)"
+                width={1000}
+                height={1250}
+                fetchPriority="high"
+                className="aspect-[4/5] w-full object-cover"
+              />
+              <figcaption className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-3 rounded-2xl bg-white/90 px-4 py-3 backdrop-blur">
+                <span className="flex flex-col">
+                  <span className="text-sm font-bold text-slate-900">Lê Minh Thắng</span>
+                  <span className="text-xs text-slate-500">Hỏi chatbot AI để biết thêm về tôi</span>
+                </span>
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-slate-900 text-white">
+                  <MessageCircle className="h-4 w-4" />
+                </span>
+              </figcaption>
             </div>
-            <figcaption className="mt-3 flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3">
-              <span className="flex flex-col">
-                <span className="text-sm font-bold text-slate-900">ThangDz</span>
-                <span className="text-xs text-slate-500">Hỏi chatbot AI để biết thêm về tôi</span>
-              </span>
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-600 text-white">
-                <MessageCircle className="h-4 w-4" />
-              </span>
-            </figcaption>
           </figure>
         </div>
 
@@ -227,13 +235,13 @@ export default function Home() {
       </section>
 
       {/* ============================================================ */}
-      {/* 01 HƯỚNG DẪN FREE                                             */}
+      {/* 01 HỌC MIỄN PHÍ                                               */}
       {/* ============================================================ */}
       <section className="section">
         <div className="container-x flex flex-col gap-10">
           <SectionHead
             no="01"
-            label="Hướng dẫn free cho cộng đồng"
+            label="Học miễn phí"
             title="Học AI & automation từ việc làm thật"
             lead="Mỗi chủ đề là những gì tôi đã tự cài, tự chạy và gặp lỗi, viết lại thành hướng dẫn từng bước. Miễn phí cho tất cả mọi người."
             link={{ href: '/huong-dan', text: 'Tất cả hướng dẫn' }}

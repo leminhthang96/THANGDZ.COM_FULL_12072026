@@ -85,10 +85,13 @@ export default function Footer() {
               <Link href="/tin-tuc" className="hover:text-blue-600 transition-colors">Bài viết</Link>
             </li>
             <li>
-              <Link href="/huong-dan" className="hover:text-blue-600 transition-colors">Hướng dẫn free</Link>
+              <Link href="/huong-dan" className="hover:text-blue-600 transition-colors">Học miễn phí</Link>
             </li>
             <li>
               <Link href="/kho-tai-lieu" className="hover:text-blue-600 transition-colors">Kho tài liệu</Link>
+            </li>
+            <li>
+              <Link href="/hoi-dap" className="hover:text-blue-600 transition-colors">Hỏi đáp</Link>
             </li>
           </ul>
         </div>

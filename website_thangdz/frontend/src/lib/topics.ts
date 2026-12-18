@@ -1,7 +1,7 @@
 // frontend/src/lib/topics.ts
-// Chủ đề "Hướng dẫn free cho cộng đồng" và loại tài liệu trong "Kho tài liệu".
+// Chủ đề "Học miễn phí" và loại tài liệu trong "Kho tài liệu".
 // Cả hai đều là bài "Hướng dẫn" trong trang quản trị, phân loại theo ô "Danh mục" (category):
-//   - Danh mục n8n / Vibe coding / Claude / OpenClaw / Hermes Agent / Muse -> Hướng dẫn free
+//   - Danh mục n8n / Vibe coding / Claude / OpenClaw / Hermes Agent / Muse -> Học miễn phí
 //   - Danh mục Prompt / Workflow / Skill -> Kho tài liệu
 
 export type Topic = {

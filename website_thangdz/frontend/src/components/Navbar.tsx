@@ -140,22 +140,22 @@ export default function Navbar() {
         className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
           isScrolled || isOpen
             ? 'bg-white/90 backdrop-blur-xl border-b border-slate-200/70 shadow-[0_8px_30px_rgba(15,23,42,0.06)]'
-            : 'bg-white/50 backdrop-blur-md border-b border-transparent'
+            : 'bg-white/70 backdrop-blur-md border-b border-transparent'
         }`}
       >
         <div className="container-x flex h-16 sm:h-[4.5rem] items-center justify-between gap-4">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2.5 group shrink-0" aria-label="ThangDz - Trang chủ">
-            <div className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-blue-500 via-blue-600 to-indigo-700 flex items-center justify-center font-extrabold text-white text-lg shadow-lg shadow-blue-500/25 group-hover:scale-105 group-hover:rotate-[-4deg] transition-transform duration-300">
+            <div className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-900 flex items-center justify-center font-extrabold text-white text-lg transition-colors duration-300 group-hover:bg-blue-700">
               T
-              <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-white" />
+              <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-blue-500 ring-2 ring-white" />
             </div>
             <div className="flex flex-col">
               <span className="font-extrabold text-base sm:text-[1.05rem] tracking-tight text-slate-900 leading-none">
                 ThangDz
               </span>
-              <span className="text-[9px] sm:text-[10px] tracking-[0.18em] text-blue-600 uppercase font-bold mt-1">
-                AI Automation
+              <span className="text-[9px] sm:text-[10px] tracking-[0.16em] text-slate-500 uppercase font-bold mt-1">
+                Developer · AI Agent
               </span>
             </div>
           </Link>
@@ -163,14 +163,14 @@ export default function Navbar() {
           {/* Desktop Navigation */}
           <div
             ref={desktopNavRef}
-            className="hidden xl:flex items-center gap-1 rounded-full border border-slate-200/70 bg-white/70 p-1 shadow-sm"
+            className="hidden xl:flex items-center gap-1"
           >
             {navItems.map((item) => {
               const active = isGroupActive(item);
-              const pillClass = `px-3.5 2xl:px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap transition-all duration-200 ${
+              const pillClass = `relative px-3.5 2xl:px-4 py-2 rounded-lg text-[0.95rem] font-semibold whitespace-nowrap transition-colors duration-200 after:absolute after:left-3.5 after:right-3.5 after:-bottom-0.5 after:h-0.5 after:rounded-full after:transition-colors 2xl:after:left-4 2xl:after:right-4 ${
                 active
-                  ? 'bg-blue-600 text-white shadow-md shadow-blue-500/25'
-                  : 'text-slate-600 hover:text-blue-700 hover:bg-blue-50'
+                  ? 'text-slate-900 after:bg-blue-600'
+                  : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/70 after:bg-transparent'
               }`;
 
               if (!item.children) {
@@ -208,7 +208,7 @@ export default function Navbar() {
                   >
                     <div
                       role="menu"
-                      className={`rounded-2xl border border-slate-200/80 bg-white p-2 shadow-2xl shadow-slate-900/10 ${
+                      className={`rounded-2xl border border-slate-200 bg-white p-2 shadow-[0_24px_60px_-20px_rgba(15,23,42,0.25)] ${
                         wide ? 'grid grid-cols-2 gap-1 w-[34rem]' : 'flex flex-col gap-1 w-72'
                       }`}
                     >
@@ -222,10 +222,10 @@ export default function Navbar() {
                             aria-disabled={child.comingSoon || undefined}
                             onClick={handleLinkClick(child)}
                             className={`group/item flex items-start gap-3 rounded-xl px-3 py-2.5 transition-colors ${
-                              child.comingSoon ? 'cursor-default opacity-75' : childActive ? 'bg-blue-50' : 'hover:bg-slate-50'
+                              child.comingSoon ? 'cursor-default opacity-75' : childActive ? 'bg-slate-100' : 'hover:bg-slate-50'
                             }`}
                           >
-                            <span className={`mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full ${child.comingSoon ? 'bg-slate-300' : 'bg-blue-500'}`} />
+                            <span className={`mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full transition-colors ${child.comingSoon ? 'bg-slate-300' : 'bg-slate-300 group-hover/item:bg-blue-600'}`} />
                             <span className="flex min-w-0 flex-col">
                               <span className={`flex items-center gap-2 text-sm font-semibold ${child.comingSoon ? 'text-slate-500' : 'text-slate-800 group-hover/item:text-blue-700'}`}>
                                 {child.name}
@@ -274,12 +274,15 @@ export default function Navbar() {
             ) : (
               <Link
                 href="/tai-khoan?tab=login"
-                className="text-sm font-semibold text-slate-600 hover:text-blue-700 px-3 py-2 rounded-full hover:bg-blue-50 transition-colors"
+                className="text-sm font-semibold text-slate-600 hover:text-slate-900 px-3 py-2 rounded-lg hover:bg-slate-100/70 transition-colors"
               >
                 Đăng nhập
               </Link>
             )}
-            <button onClick={handleScrollToContact} className="glow-btn text-sm !py-2.5 !px-5">
+            <button
+              onClick={handleScrollToContact}
+              className="inline-flex items-center gap-2 rounded-full bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-700 cursor-pointer"
+            >
               <span>Liên hệ</span>
               <ArrowRight className="w-4 h-4" />
             </button>
@@ -287,7 +290,10 @@ export default function Navbar() {
 
           {/* Mobile / tablet actions */}
           <div className="flex xl:hidden items-center gap-2">
-            <button onClick={handleScrollToContact} className="hidden sm:inline-flex glow-btn text-xs !py-2 !px-4">
+            <button
+              onClick={handleScrollToContact}
+              className="hidden sm:inline-flex items-center rounded-full bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-700 cursor-pointer"
+            >
               Liên hệ
             </button>
             <button
@@ -321,7 +327,7 @@ export default function Navbar() {
                 const active = isGroupActive(item);
                 const rowClass = `flex w-full items-center justify-between rounded-xl px-4 py-3.5 text-base font-semibold transition-colors ${
                   active
-                    ? 'bg-blue-50 text-blue-700 border border-blue-100'
+                    ? 'bg-slate-100 text-slate-900 border border-slate-200'
                     : 'text-slate-700 border border-transparent hover:bg-slate-50'
                 }`;
 
@@ -354,7 +360,7 @@ export default function Navbar() {
                       }`}
                     >
                       <div className="overflow-hidden">
-                        <div className="ml-4 mt-1 mb-2 grid grid-cols-1 sm:grid-cols-2 gap-1 border-l-2 border-blue-100 pl-3">
+                        <div className="ml-4 mt-1 mb-2 grid grid-cols-1 sm:grid-cols-2 gap-1 border-l-2 border-slate-200 pl-3">
                           {item.children.map((child) => (
                             <Link
                               key={child.path}
@@ -415,7 +421,10 @@ export default function Navbar() {
                   Đăng nhập
                 </Link>
               )}
-              <button onClick={handleScrollToContact} className="glow-btn w-full !py-3.5">
+              <button
+                onClick={handleScrollToContact}
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-slate-900 py-3.5 font-semibold text-white hover:bg-blue-700 cursor-pointer"
+              >
                 <span>Liên hệ với tôi</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
