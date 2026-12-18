@@ -1,173 +1,198 @@
 'use client';
 
-function isImageUrl(value: string) {
-  try {
-    const url = new URL(value);
-    return /\.(png|jpe?g|webp|gif|avif)$/i.test(url.pathname);
-  } catch {
-    return false;
-  }
-}
+import { useState } from 'react';
+import { Check, Copy } from 'lucide-react';
+import { parseInline, parseMarkdown, type MdBlock } from '@/lib/markdown';
 
-function renderInlineText(text: string) {
-  const parts = text.split(/(\*\*[^*]+\*\*|__[^_]+__|\*[^*]+\*|_[^_]+_|`[^`]+`|\[[^\]]+\]\(https?:\/\/[^\s)]+\)|https?:\/\/[^\s]+)/g);
-
-  return parts.map((part, index) => {
-    if (!part) return null;
-
-    if ((part.startsWith('**') && part.endsWith('**')) || (part.startsWith('__') && part.endsWith('__'))) {
-      return (
-        <strong key={`${part}-${index}`} className="font-extrabold text-slate-900">
-          {part.slice(2, -2)}
-        </strong>
-      );
-    }
-
-    if ((part.startsWith('*') && part.endsWith('*')) || (part.startsWith('_') && part.endsWith('_'))) {
-      return (
-        <em key={`${part}-${index}`} className="text-slate-700">
-          {part.slice(1, -1)}
-        </em>
-      );
-    }
-
-    if (part.startsWith('`') && part.endsWith('`')) {
-      return (
-        <code key={`${part}-${index}`} className="rounded bg-slate-100 px-1.5 py-0.5 text-blue-700">
-          {part.slice(1, -1)}
-        </code>
-      );
-    }
-
-    const markdownLink = part.match(/^\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)$/);
-    if (markdownLink) {
-      return (
-        <a
-          key={`${part}-${index}`}
-          href={markdownLink[2]}
-          target="_blank"
-          rel="noreferrer"
-          className="text-blue-600 underline decoration-cyan-400/40 underline-offset-4 hover:text-blue-700"
-        >
-          {markdownLink[1]}
-        </a>
-      );
-    }
-
-    if (part.startsWith('http')) {
-      return (
-        <a
-          key={`${part}-${index}`}
-          href={part}
-          target="_blank"
-          rel="noreferrer"
-          className="text-blue-600 underline decoration-cyan-400/40 underline-offset-4 hover:text-blue-700"
-        >
-          {part}
-        </a>
-      );
-    }
-
-    return part;
-  });
-}
-
-function ImageBlock({ src, alt }: { src: string; alt: string }) {
+function Inline({ text }: { text: string }) {
   return (
-    <div className="my-4 flex justify-center">
-      <img
-        src={src}
-        alt={alt}
-        className="max-h-[560px] max-w-full rounded-xl object-contain"
-        loading="lazy"
-        onError={(event) => {
-          event.currentTarget.style.display = 'none';
-        }}
-      />
+    <>
+      {parseInline(text).map((node, i) => {
+        switch (node.type) {
+          case 'strong':
+            return <strong key={i} className="font-bold text-slate-900">{node.text}</strong>;
+          case 'em':
+            return <em key={i}>{node.text}</em>;
+          case 'code':
+            return (
+              <code key={i} className="rounded-md bg-blue-50 px-1.5 py-0.5 font-mono text-[0.88em] text-blue-700">
+                {node.text}
+              </code>
+            );
+          case 'link': {
+            const external = /^https?:\/\//.test(node.href);
+            return (
+              <a
+                key={i}
+                href={node.href}
+                {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                className="font-medium text-blue-600 underline decoration-blue-300 underline-offset-4 hover:text-blue-800"
+              >
+                {node.text}
+              </a>
+            );
+          }
+          default:
+            return <span key={i}>{node.text}</span>;
+        }
+      })}
+    </>
+  );
+}
+
+function CodeBlock({ lang, text }: { lang: string; text: string }) {
+  const [copied, setCopied] = useState(false);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1500);
+    } catch {
+      /* trình duyệt chặn clipboard thì thôi */
+    }
+  };
+  return (
+    <div className="overflow-hidden rounded-xl border border-slate-800 bg-[#0F172A]">
+      <div className="flex items-center justify-between border-b border-white/10 px-4 py-2">
+        <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-400">{lang || 'code'}</span>
+        <button
+          type="button"
+          onClick={copy}
+          className="inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium text-slate-300 transition-colors hover:bg-white/10 hover:text-white"
+        >
+          {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+          {copied ? 'Đã chép' : 'Sao chép'}
+        </button>
+      </div>
+      <pre className="overflow-x-auto p-4 text-[13px] leading-relaxed text-slate-100 sm:text-sm">
+        <code className="font-mono">{text}</code>
+      </pre>
     </div>
   );
 }
 
-export default function PostContent({ content }: { content: string }) {
-  const lines = content.split(/\r?\n/);
-
-  return (
-    <div className="flex flex-col gap-4 text-base leading-8 md:text-lg md:leading-9">
-      {lines.map((rawLine, index) => {
-        const line = rawLine.trim();
-
-        if (!line) {
-          return <div key={index} className="h-2" />;
-        }
-
-        const markdownImage = line.match(/^!\[([^\]]*)\]\((https?:\/\/[^\s)]+)\)$/i);
-        if (markdownImage) {
-          return (
-            <ImageBlock
-              key={index}
-              src={markdownImage[2]}
-              alt={markdownImage[1] || 'Anh bai viet'}
-            />
-          );
-        }
-
-        if (isImageUrl(line)) {
-          return <ImageBlock key={index} src={line} alt="Anh bai viet" />;
-        }
-
-        if (/^(-{3,}|\*{3,}|_{3,})$/.test(line)) {
-          return <hr key={index} className="my-4 border-slate-200" />;
-        }
-
-        if (line.startsWith('### ')) {
-          return (
-            <h3 key={index} className="pt-3 text-2xl font-extrabold leading-snug text-slate-900">
-              {renderInlineText(line.slice(4))}
-            </h3>
-          );
-        }
-
-        if (line.startsWith('## ')) {
-          return (
-            <h2 key={index} className="pt-5 text-3xl font-extrabold leading-tight text-slate-900 md:text-4xl">
-              {renderInlineText(line.slice(3))}
-            </h2>
-          );
-        }
-
-        if (line.startsWith('# ')) {
-          return (
-            <h2 key={index} className="pt-6 text-4xl font-extrabold leading-tight text-slate-900 md:text-5xl">
-              {renderInlineText(line.slice(2))}
-            </h2>
-          );
-        }
-
-        if (line.startsWith('- ') || line.startsWith('* ')) {
-          return (
-            <div key={index} className="flex gap-3 text-slate-600">
-              <span className="mt-3 h-2 w-2 flex-none rounded-full bg-cyan-300" />
-              <p className="flex-1">{renderInlineText(line.slice(2))}</p>
-            </div>
-          );
-        }
-
-        const numberedItem = line.match(/^(\d+)\.\s+(.+)$/);
-        if (numberedItem) {
-          return (
-            <div key={index} className="flex gap-3 text-slate-600">
-              <span className="min-w-7 flex-none font-extrabold text-blue-600">{numberedItem[1]}.</span>
-              <p className="flex-1">{renderInlineText(numberedItem[2])}</p>
-            </div>
-          );
-        }
-
+function Block({ block }: { block: MdBlock }) {
+  switch (block.type) {
+    case 'heading': {
+      if (block.level <= 2) {
         return (
-          <p key={index} className="text-slate-600">
-            {renderInlineText(line)}
-          </p>
+          <h2 className="mt-6 text-2xl font-extrabold leading-tight tracking-[-0.02em] text-slate-900 md:text-[1.75rem]">
+            <Inline text={block.text} />
+          </h2>
         );
-      })}
+      }
+      if (block.level === 3) {
+        return (
+          <h3 className="mt-3 text-xl font-bold leading-snug text-slate-900">
+            <Inline text={block.text} />
+          </h3>
+        );
+      }
+      return (
+        <h4 className="mt-2 text-lg font-bold text-slate-900">
+          <Inline text={block.text} />
+        </h4>
+      );
+    }
+    case 'paragraph':
+      return (
+        <p className="text-slate-600">
+          <Inline text={block.text} />
+        </p>
+      );
+    case 'code':
+      return <CodeBlock lang={block.lang} text={block.text} />;
+    case 'quote':
+      return (
+        <blockquote className="rounded-r-xl border-l-4 border-blue-500 bg-blue-50/70 px-5 py-4 text-slate-700">
+          {block.lines.map((l, i) => (
+            <p key={i} className={l ? '' : 'h-2'}>
+              <Inline text={l} />
+            </p>
+          ))}
+        </blockquote>
+      );
+    case 'ul':
+      return (
+        <ul className="flex flex-col gap-2 text-slate-600">
+          {block.items.map((item, i) => (
+            <li key={i} className="flex gap-3">
+              <span className="mt-[0.7em] h-1.5 w-1.5 flex-none rounded-full bg-blue-500" />
+              <span className="flex-1">
+                <Inline text={item} />
+              </span>
+            </li>
+          ))}
+        </ul>
+      );
+    case 'ol':
+      return (
+        <ol className="flex flex-col gap-2 text-slate-600">
+          {block.items.map((item, i) => (
+            <li key={i} className="flex gap-3">
+              <span className="min-w-6 flex-none font-bold text-blue-600">{block.start + i}.</span>
+              <span className="flex-1">
+                <Inline text={item} />
+              </span>
+            </li>
+          ))}
+        </ol>
+      );
+    case 'image':
+      return (
+        <figure className="flex flex-col items-center gap-2">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={block.src}
+            alt={block.alt || 'Ảnh minh hoạ'}
+            loading="lazy"
+            className="max-h-[600px] max-w-full rounded-xl border border-slate-200 object-contain"
+            onError={(e) => {
+              e.currentTarget.style.display = 'none';
+            }}
+          />
+          {block.alt && <figcaption className="text-center text-sm text-slate-500">{block.alt}</figcaption>}
+        </figure>
+      );
+    case 'table':
+      return (
+        <div className="overflow-x-auto rounded-xl border border-slate-200">
+          <table className="w-full min-w-[480px] border-collapse text-left text-[0.95rem]">
+            <thead className="bg-slate-50">
+              <tr>
+                {block.head.map((h, i) => (
+                  <th key={i} className="border-b border-slate-200 px-4 py-3 font-semibold text-slate-900">
+                    <Inline text={h} />
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {block.rows.map((row, r) => (
+                <tr key={r} className="border-b border-slate-100 last:border-0">
+                  {row.map((cell, c) => (
+                    <td key={c} className="px-4 py-3 align-top text-slate-600">
+                      <Inline text={cell} />
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      );
+    case 'hr':
+      return <hr className="my-2 border-slate-200" />;
+  }
+}
+
+export default function PostContent({ content }: { content: string }) {
+  const blocks = parseMarkdown(content);
+  return (
+    <div className="flex flex-col gap-5 text-base leading-8 md:text-[1.07rem] md:leading-[1.9]">
+      {blocks.map((block, i) => (
+        <Block key={i} block={block} />
+      ))}
     </div>
   );
 }

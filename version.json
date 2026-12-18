@@ -1,5 +1,5 @@
 {
-  "version": "1.2.38",
+  "version": "1.2.39",
   "update_url": "https://pub-0465623ce76c44d1b5c3be680aaf56f7.r2.dev/thangdz_update",
-  "changelog": "Doi mau den sang xanh duong cu tren menu, Trang chu, Gioi thieu, Hoi dap, Huong dan va Portfolio; them anh ao so mi xanh vao muc Nhung viec toi lam; doi menu Hoc mien phi thanh Huong dan mien phi."
+  "changelog": "Admin soan bai kieu WordPress: xem truoc song song, chen anh (nut, dan, keo tha), anh dai dien, thu vien Media that; sua link anh upload; website hien thi khoi code, bang, trich dan; them 30 bai mau co anh bia cho Huong dan mien phi, Kho tai lieu, Tin tuc."
 }

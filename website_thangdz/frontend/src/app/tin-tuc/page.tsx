@@ -5,6 +5,7 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { api, Post } from '@/lib/api';
 import { Calendar, User, BookOpen, Clock, Loader2 } from 'lucide-react';
+import { normalizeMediaUrl } from '@/lib/markdown';
 
 export default function Blog() {
   const [posts, setPosts] = useState<Post[]>([]);
@@ -78,7 +79,7 @@ export default function Blog() {
               {post.thumbnail_url && (
                 <Link href={`/tin-tuc/${post.slug}`} className="block aspect-[16/9] overflow-hidden bg-slate-50">
                   <img
-                    src={post.thumbnail_url}
+                    src={normalizeMediaUrl(post.thumbnail_url)}
                     alt={post.title}
                     className="h-full w-full object-cover transition-transform duration-300 hover:scale-105"
                     loading="lazy"

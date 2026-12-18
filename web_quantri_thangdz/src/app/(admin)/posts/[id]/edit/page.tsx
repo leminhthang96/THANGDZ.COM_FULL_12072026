@@ -8,6 +8,7 @@ import { useToast } from '@/contexts/ToastContext';
 import LoadingSpinner from '@/components/shared/LoadingSpinner';
 import { ArrowLeft, Save, Trash2, Globe, Archive } from 'lucide-react';
 import MarkdownEditor from '@/components/shared/MarkdownEditor';
+import ImageField from '@/components/shared/ImageField';
 
 function generateSlug(title: string): string {
   return title
@@ -246,21 +247,7 @@ export default function EditPostPage() {
           </div>
 
           {/* Thumbnail URL */}
-          <div className="form-group">
-            <label className="label" htmlFor="thumbnail_url">Ảnh thumbnail</label>
-            <input
-              id="thumbnail_url"
-              type="text"
-              name="thumbnail_url"
-              className="input"
-              placeholder="https://..."
-              value={form.thumbnail_url}
-              onChange={handleChange}
-            />
-            <p className="label-muted" style={{ marginTop: '0.5rem', fontSize: '0.8125rem' }}>
-              Image direct URL, for example: https://iili.io/C7aipyb.jpg
-            </p>
-          </div>
+          <ImageField value={form.thumbnail_url} onChange={(url) => setForm((prev) => ({ ...prev, thumbnail_url: url }))} />
 
           {/* Content */}
           <div className="form-group">

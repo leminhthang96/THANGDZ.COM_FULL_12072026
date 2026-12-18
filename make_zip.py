@@ -7,7 +7,7 @@ EXCLUDE_DIRS = {
     '__pycache__', '.agents', '.gemini', 'tmp', 'temp'
 }
 EXCLUDE_FILES = {
-    '.env', '.env.local', 'update.zip', 'make_zip.py',
+    '.env', '.env.local', 'update.zip', 'make_zip.py', '.sample_content_v1.done',
     'update.log', 'update.lock', '.DS_Store'
 }
 

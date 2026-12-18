@@ -7,6 +7,7 @@ import Link from 'next/link';
 import { api, Post } from '@/lib/api';
 import { Calendar, ArrowLeft, User, Eye, Loader2 } from 'lucide-react';
 import PostContent from '@/components/PostContent';
+import { normalizeMediaUrl } from '@/lib/markdown';
 
 export default function PostDetail() {
   const params = useParams();
@@ -89,7 +90,7 @@ export default function PostDetail() {
       {post.thumbnail_url && (
         <div className="overflow-hidden rounded-3xl border border-slate-200 bg-slate-50">
           <img
-            src={post.thumbnail_url}
+            src={normalizeMediaUrl(post.thumbnail_url)}
             alt={post.title}
             className="max-h-[520px] w-full object-cover"
             loading="eager"

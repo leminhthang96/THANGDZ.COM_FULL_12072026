@@ -8,6 +8,7 @@ import { useToast } from '@/contexts/ToastContext';
 import LoadingSpinner from '@/components/shared/LoadingSpinner';
 import { ArrowLeft, Save, Trash2, Send } from 'lucide-react';
 import MarkdownEditor from '@/components/shared/MarkdownEditor';
+import ImageField from '@/components/shared/ImageField';
 
 const LEVELS = [
   { value: 'beginner', label: 'Sơ cấp' },
@@ -304,16 +305,7 @@ export default function EditGuidePage() {
           </div>
 
           {/* Thumbnail URL */}
-          <div className="form-group">
-            <label className="label">URL hình thumbnail</label>
-            <input
-              type="url"
-              className="input"
-              placeholder="https://example.com/image.jpg"
-              value={form.thumbnail_url}
-              onChange={(e) => setField('thumbnail_url', e.target.value)}
-            />
-          </div>
+          <ImageField value={form.thumbnail_url} onChange={(url) => setField('thumbnail_url', url)} />
 
           {/* Content */}
           <div className="form-group">

@@ -134,6 +134,14 @@ def seed_db():
     else:
         print("Guides already seeded.")
 
+    # 5. Bai mau cho Huong dan mien phi / Kho tai lieu / Tin tuc (chi nap 1 lan)
+    try:
+        from app.sample_content import seed_sample_content
+        seed_sample_content(db, admin.id)
+    except Exception as e:
+        db.rollback()
+        print(f"Error seeding sample content: {e}")
+
     print("Database seeding completed successfully!")
     db.close()
 

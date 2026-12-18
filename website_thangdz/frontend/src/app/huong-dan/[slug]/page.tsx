@@ -8,6 +8,7 @@ import { api, Guide } from '@/lib/api';
 import { Calendar, ArrowLeft, BookOpen, Clock, Loader2 } from 'lucide-react';
 import PostContent from '@/components/PostContent';
 import { isResource } from '@/lib/topics';
+import { normalizeMediaUrl } from '@/lib/markdown';
 
 export default function GuideDetail() {
   const params = useParams();
@@ -111,7 +112,7 @@ export default function GuideDetail() {
       {guide.thumbnail_url && (
         <div className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-50">
           <img
-            src={guide.thumbnail_url}
+            src={normalizeMediaUrl(guide.thumbnail_url)}
             alt={guide.title}
             className="max-h-[520px] w-full object-cover"
             loading="lazy"

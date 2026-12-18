@@ -1,5 +1,5 @@
 # backend/app/api/admin.py
-from fastapi import APIRouter, Depends, File, HTTPException, Query, UploadFile, status
+from fastapi import APIRouter, Depends, File, HTTPException, Query, Request, UploadFile, status
 from sqlalchemy.orm import Session
 from sqlalchemy import func
 from pydantic import BaseModel
@@ -116,8 +116,62 @@ def read_log_tail(log_file: Path, max_bytes: int = UPDATE_LOG_TAIL_BYTES) -> str
         return "Loi khi doc file log."
 
 
+MEDIA_SUFFIXES = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".avif"}
+MAX_UPLOAD_BYTES = 15 * 1024 * 1024
+
+
+def media_public_url(request: Request, filename: str) -> str:
+    """Duong dan cong khai cua anh.
+
+    Tren VPS backend chay voi --root-path /api sau Nginx, nen tra ve duong dan
+    tuong doi /api/uploads/<file> (dung duoc o ca website lan admin cung domain).
+    Khi chay local khong co root_path thi tra ve link day du toi backend.
+    """
+    root_path = (request.scope.get("root_path") or request.headers.get("x-forwarded-prefix") or "").rstrip("/")
+    if root_path:
+        return f"{root_path}/uploads/{filename}"
+    return f"{str(request.base_url).rstrip('/')}/uploads/{filename}"
+
+
+@router.get("/media")
+def list_media(
+    request: Request,
+    current_user: User = Depends(check_admin),
+):
+    UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
+    items = []
+    for f in UPLOAD_DIR.iterdir():
+        if not f.is_file() or f.suffix.lower() not in MEDIA_SUFFIXES:
+            continue
+        st = f.stat()
+        items.append({
+            "filename": f.name,
+            "url": media_public_url(request, f.name),
+            "size": st.st_size,
+            "modified_at": datetime.fromtimestamp(st.st_mtime, tz=timezone.utc).isoformat(),
+        })
+    items.sort(key=lambda x: x["modified_at"], reverse=True)
+    return ok_response(items, "OK")
+
+
+@router.delete("/media/{filename}")
+def delete_media(
+    filename: str,
+    current_user: User = Depends(check_admin),
+):
+    safe = Path(filename).name
+    if safe != filename or Path(safe).suffix.lower() not in MEDIA_SUFFIXES:
+        raise HTTPException(status_code=400, detail="Ten file khong hop le.")
+    target = UPLOAD_DIR / safe
+    if not target.is_file():
+        raise HTTPException(status_code=404, detail="Khong tim thay file.")
+    target.unlink()
+    return ok_response({"filename": safe}, "Da xoa anh.")
+
+
 @router.post("/media/upload")
 def upload_media(
+    request: Request,
     file: UploadFile = File(...),
     current_user: User = Depends(check_admin),
 ):
@@ -136,9 +190,13 @@ def upload_media(
     with target.open("wb") as buffer:
         shutil.copyfileobj(file.file, buffer)
 
+    if target.stat().st_size > MAX_UPLOAD_BYTES:
+        target.unlink(missing_ok=True)
+        raise HTTPException(status_code=400, detail="Anh qua lon (toi da 15MB).")
+
     return ok_response({
         "filename": filename,
-        "url": f"http://localhost:8000/uploads/{filename}",
+        "url": media_public_url(request, filename),
     }, "Upload thanh cong.")
 
 

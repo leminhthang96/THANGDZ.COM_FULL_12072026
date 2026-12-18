@@ -8,6 +8,7 @@ import { useSearchParams } from 'next/navigation';
 import { ArrowUpRight, Search } from 'lucide-react';
 import { api, Guide } from '@/lib/api';
 import { findTopic, guideTopics, isResource, matchesTopic, resourceTypes, Topic } from '@/lib/topics';
+import { normalizeMediaUrl } from '@/lib/markdown';
 
 type Kind = 'guides' | 'resources';
 
@@ -165,7 +166,7 @@ export function GuideCard({ guide, cta }: { guide: Guide; cta: string }) {
       {guide.thumbnail_url && (
         <Link href={href} className="block aspect-[16/9] overflow-hidden border-b border-slate-100 bg-slate-50">
           <img
-            src={guide.thumbnail_url}
+            src={normalizeMediaUrl(guide.thumbnail_url)}
             alt={guide.title}
             loading="lazy"
             className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"

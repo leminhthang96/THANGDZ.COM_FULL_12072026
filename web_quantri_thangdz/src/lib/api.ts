@@ -173,6 +173,9 @@ export const api = {
     formData.append('file', file);
     return uploadFetch('/admin/media/upload', formData);
   },
+  listMedia: () => apiFetch('/admin/media'),
+  deleteMedia: (filename: string) =>
+    apiFetch(`/admin/media/${encodeURIComponent(filename)}`, { method: 'DELETE' }),
 
   // System Update
   checkUpdate: () => apiFetch('/admin/update/check'),
