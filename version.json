@@ -1,5 +1,5 @@
 {
-  "version": "1.2.33",
+  "version": "1.2.35",
   "update_url": "https://pub-0465623ce76c44d1b5c3be680aaf56f7.r2.dev/thangdz_update",
-  "changelog": "Chinh lai giao dien dat lich tu van tren trang chu: doi tieu de thanh Tu Van 1-1, lam moi bo cuc form va tang do de nhin cua khu vuc dat lich."
+  "changelog": "Sua loi 502 khi cap nhat 1.2.34: update.sh tu xoa file frontend cu khong con dung (trang giai-phap, thanh-toan, dich vu, don hang, thanh toan, lich hen). Website chuyen thanh trang thong tin ca nhan."
 }

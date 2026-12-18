@@ -122,6 +122,29 @@ for item in "$EXTRACT_DIR"/*; do
 done
 echo "Sao chép mã nguồn hoàn tất."
 
+# 5a. Xóa các file mã nguồn frontend đã bị xóa trong phiên bản mới.
+# cp -rf chỉ chép đè, không xóa file cũ; file cũ còn sót lại có thể import thứ đã bị gỡ
+# và làm hỏng next build (lỗi 502). Chỉ dọn trong thư mục src của 2 frontend,
+# KHÔNG đụng tới backend (backend/app/uploads chứa ảnh người dùng tải lên).
+echo "Dọn các file frontend không còn trong phiên bản mới..."
+python3 - "$EXTRACT_DIR" "$PROJECT_DIR" << 'PYEOF' || echo "CANH BAO: Khong don duoc file cu, tiep tuc..."
+import os, sys
+extract_dir, project_dir = sys.argv[1], sys.argv[2]
+for rel_dir in ("website_thangdz/frontend/src", "web_quantri_thangdz/src"):
+    new_root = os.path.join(extract_dir, rel_dir)
+    old_root = os.path.join(project_dir, rel_dir)
+    if not os.path.isdir(new_root) or not os.path.isdir(old_root):
+        continue
+    for root, dirs, files in os.walk(old_root, topdown=False):
+        rel = os.path.relpath(root, old_root)
+        for name in files:
+            if not os.path.exists(os.path.join(new_root, rel, name)):
+                os.remove(os.path.join(root, name))
+                print("Da xoa file cu:", os.path.join(rel_dir, rel, name))
+        if root != old_root and not os.listdir(root):
+            os.rmdir(root)
+PYEOF
+
 # 5b. Tạo file .env.local cho Frontend nếu chưa có
 FRONTEND_ENV="$PROJECT_DIR/website_thangdz/frontend/.env.local"
 if [ ! -f "$FRONTEND_ENV" ]; then
