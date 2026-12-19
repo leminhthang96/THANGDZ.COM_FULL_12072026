@@ -269,7 +269,7 @@ const experience: Experience[] = [
       {
         title: 'Chạy quảng cáo Facebook & TikTok',
         points: [
-          'Chuyên chạy Facebook Ads và TikTok Ads cho sản phẩm, khoá học và shop online.',
+          'Chuyên chạy Facebook Ads và TikTok Ads cho nhiều ngành hàng: đồ gia dụng, mỹ phẩm, thực phẩm chức năng, khoá học, quán ăn.',
           'Lên chiến dịch, chọn tệp khách hàng, test nhiều mẫu quảng cáo rồi giữ lại mẫu hiệu quả để tối ưu chi phí trên mỗi đơn.',
           'Tạo và quản lý tài khoản quảng cáo, Business Manager (BM), fanpage; phân quyền và theo dõi ngân sách.',
         ],
@@ -277,7 +277,7 @@ const experience: Experience[] = [
       {
         title: 'Vận hành sàn thương mại điện tử',
         points: [
-          'Vận hành gian hàng trên Shopee, Lazada, TikTok Shop: đăng sản phẩm, viết tiêu đề và mô tả, làm ảnh sản phẩm.',
+          'Bán hàng trên Shopee, Lazada, TikTok Shop (đồ gia dụng, mỹ phẩm, thực phẩm chức năng): đăng sản phẩm, viết tiêu đề và mô tả, làm ảnh sản phẩm.',
           'Chạy chương trình khuyến mãi, mã giảm giá; xử lý đơn hàng, đóng gói, theo dõi vận chuyển và chăm sóc khách.',
           'Bán thêm qua Facebook, Zalo và landing page bán hàng.',
         ],
