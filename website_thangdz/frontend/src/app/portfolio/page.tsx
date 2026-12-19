@@ -220,7 +220,8 @@ type Experience = {
   current?: boolean;
   result?: string;
   subRoles?: { period: string; title: string }[];
-  points: string[];
+  points?: string[];
+  groups?: { title: string; points: string[] }[];
   tags?: string[];
 };
 
@@ -255,19 +256,42 @@ const experience: Experience[] = [
   },
   {
     period: '01/2018 – 05/2025',
-    role: 'Marketing & Thương mại điện tử',
+    role: 'Marketing, Quảng cáo & Thương mại điện tử',
     company: 'GuHappy · Edumall · CIVI',
     subRoles: [
       { period: '04/2019 – 05/2025', title: 'Chủ hộ kinh doanh TMĐT — GuHappy' },
       { period: '07/2018 – 04/2019', title: 'Chuyên viên Marketing — Edumall' },
       { period: '01/2018 – 06/2018', title: 'Nhân viên quảng cáo Facebook — CIVI' },
     ],
-    points: [
-      'Chạy quảng cáo Facebook Ads; bán hàng trên Shopee, Lazada, TikTok Shop, Facebook, Zalo.',
-      'Chỉnh sửa video, hình ảnh cho nội dung quảng cáo với CapCut, Camtasia, Canva.',
-      'Xây kênh và viết content cơ bản trên Facebook, TikTok, YouTube; làm landing page bán hàng.',
+    result:
+      'Tự vận hành trọn vòng bán hàng online: từ tạo tài khoản quảng cáo, làm nội dung, chạy ads đến bán và chăm sóc đơn trên các sàn.',
+    groups: [
+      {
+        title: 'Chạy quảng cáo Facebook & TikTok',
+        points: [
+          'Chuyên chạy Facebook Ads và TikTok Ads cho sản phẩm, khoá học và shop online.',
+          'Lên chiến dịch, chọn tệp khách hàng, test nhiều mẫu quảng cáo rồi giữ lại mẫu hiệu quả để tối ưu chi phí trên mỗi đơn.',
+          'Tạo và quản lý tài khoản quảng cáo, Business Manager (BM), fanpage; phân quyền và theo dõi ngân sách.',
+        ],
+      },
+      {
+        title: 'Vận hành sàn thương mại điện tử',
+        points: [
+          'Vận hành gian hàng trên Shopee, Lazada, TikTok Shop: đăng sản phẩm, viết tiêu đề và mô tả, làm ảnh sản phẩm.',
+          'Chạy chương trình khuyến mãi, mã giảm giá; xử lý đơn hàng, đóng gói, theo dõi vận chuyển và chăm sóc khách.',
+          'Bán thêm qua Facebook, Zalo và landing page bán hàng.',
+        ],
+      },
+      {
+        title: 'Xây kênh & sản xuất nội dung',
+        points: [
+          'Xây kênh TikTok, YouTube; lên ý tưởng và kịch bản video ngắn.',
+          'Viết content để chạy quảng cáo: tiêu đề, nội dung bài đăng, kịch bản video bán hàng.',
+          'Edit video, chỉnh sửa hình ảnh cho quảng cáo và kênh bằng CapCut, Camtasia, Canva.',
+        ],
+      },
     ],
-    tags: ['Facebook Ads', 'Shopee', 'TikTok Shop', 'CapCut', 'Canva'],
+    tags: ['Facebook Ads', 'TikTok Ads', 'Business Manager', 'Shopee', 'Lazada', 'TikTok Shop', 'YouTube', 'CapCut', 'Camtasia', 'Canva'],
   },
 ];
 
@@ -798,14 +822,33 @@ export default function PortfolioPage() {
                       {e.result}
                     </p>
                   )}
-                  <ul className="mt-3 flex flex-col gap-1.5">
-                    {e.points.map((p) => (
-                      <li key={p} className="flex gap-2.5 text-[0.93rem] leading-relaxed text-[#475569]">
-                        <span className="mt-[0.6rem] h-1 w-1 shrink-0 rounded-full bg-[#3B82F6]" />
-                        <span>{p}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  {e.points && (
+                    <ul className="mt-3 flex flex-col gap-1.5">
+                      {e.points.map((p) => (
+                        <li key={p} className="flex gap-2.5 text-[0.93rem] leading-relaxed text-[#475569]">
+                          <span className="mt-[0.6rem] h-1 w-1 shrink-0 rounded-full bg-[#3B82F6]" />
+                          <span>{p}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  {e.groups && (
+                    <div className="mt-4 flex flex-col gap-4">
+                      {e.groups.map((g) => (
+                        <div key={g.title}>
+                          <h4 className="text-[0.95rem] font-bold text-[#0F172A]">{g.title}</h4>
+                          <ul className="mt-1.5 flex flex-col gap-1.5">
+                            {g.points.map((p) => (
+                              <li key={p} className="flex gap-2.5 text-[0.93rem] leading-relaxed text-[#475569]">
+                                <span className="mt-[0.6rem] h-1 w-1 shrink-0 rounded-full bg-[#3B82F6]" />
+                                <span>{p}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
+                    </div>
+                  )}
                   {e.tags && (
                     <div className="mt-4 flex flex-wrap gap-1.5">
                       {e.tags.map((t) => (
