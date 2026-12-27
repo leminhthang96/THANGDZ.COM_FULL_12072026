@@ -1,5 +1,5 @@
 {
-  "version": "1.2.43",
+  "version": "1.2.44",
   "update_url": "https://pub-0465623ce76c44d1b5c3be680aaf56f7.r2.dev/thangdz_update",
-  "changelog": "Portfolio: ghi ro nganh hang da chay quang cao va ban tren san (do gia dung, my pham, thuc pham chuc nang, khoa hoc, quan an)."
+  "changelog": "Kho tai lieu: them bai Skill lam video doi thuong bang Claude (video mau, nut tai mien phi file zip); bai viet ho tro chen video va nut tai file."
 }

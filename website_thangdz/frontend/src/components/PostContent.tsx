@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Check, Copy } from 'lucide-react';
+import { Check, Copy, Download } from 'lucide-react';
 import { parseInline, parseMarkdown, type MdBlock } from '@/lib/markdown';
 
 function Inline({ text }: { text: string }) {
@@ -153,6 +153,31 @@ function Block({ block }: { block: MdBlock }) {
           />
           {block.alt && <figcaption className="text-center text-sm text-slate-500">{block.alt}</figcaption>}
         </figure>
+      );
+    case 'video':
+      return (
+        <figure className="flex flex-col items-center gap-2">
+          <video
+            src={`${block.src}#t=0.001`}
+            controls
+            playsInline
+            preload="metadata"
+            aria-label={block.alt || 'Video minh hoạ'}
+            className="max-h-[640px] max-w-full rounded-2xl border border-slate-200 bg-slate-100 shadow-lg"
+          />
+          {block.alt && <figcaption className="text-center text-sm text-slate-500">{block.alt}</figcaption>}
+        </figure>
+      );
+    case 'download':
+      return (
+        <a
+          href={block.href}
+          download
+          className="flex items-center justify-center gap-2.5 self-start rounded-xl bg-blue-600 px-6 py-3.5 text-base font-bold leading-snug text-white shadow-md transition-colors hover:bg-blue-700"
+        >
+          <Download className="h-5 w-5 flex-none" />
+          {block.text}
+        </a>
       );
     case 'table':
       return (

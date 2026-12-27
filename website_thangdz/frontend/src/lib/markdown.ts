@@ -1,6 +1,7 @@
 // Bộ đọc Markdown gọn nhẹ cho bài viết / hướng dẫn.
 // Hỗ trợ: tiêu đề #..####, đoạn văn, danh sách (- / 1.), trích dẫn (>),
 // khối code ```lang, bảng | a | b |, ảnh ![alt](url), đường kẻ ---.
+// Video: ![mô tả](/duong-dan.mp4) đứng riêng một dòng. Nút tải file: [Tải ...](/file.zip) đứng riêng một dòng.
 // Bản sao y hệt nằm ở web_quantri_thangdz/src/lib/markdown.ts — sửa thì sửa cả hai.
 
 export type MdBlock =
@@ -11,6 +12,8 @@ export type MdBlock =
   | { type: 'ul'; items: string[] }
   | { type: 'ol'; start: number; items: string[] }
   | { type: 'image'; src: string; alt: string }
+  | { type: 'video'; src: string; alt: string }
+  | { type: 'download'; href: string; text: string }
   | { type: 'table'; head: string[]; rows: string[][] }
   | { type: 'hr' };
 
@@ -22,6 +25,8 @@ export type MdInline =
   | { type: 'link'; text: string; href: string };
 
 const IMAGE_EXT = /\.(png|jpe?g|webp|gif|avif|svg)(\?.*)?$/i;
+const VIDEO_EXT = /\.(mp4|webm)(\?.*)?$/i;
+const FILE_EXT = /\.(zip|rar|7z|pdf|docx?|xlsx?|pptx?|json|csv|txt)(\?.*)?$/i;
 
 /** Ảnh tải lên từ admin cũ từng lưu link localhost:8000 — đổi về đường dẫn công khai. */
 export function normalizeMediaUrl(url: string): string {
@@ -87,12 +92,21 @@ export function parseMarkdown(content: string): MdBlock[] {
     // Ảnh đứng riêng một dòng
     const img = line.match(/^!\[([^\]]*)\]\(([^)\s]+)(?:\s+"[^"]*")?\)$/);
     if (img && isSafeUrl(normalizeMediaUrl(img[2]))) {
-      blocks.push({ type: 'image', alt: img[1], src: normalizeMediaUrl(img[2]) });
+      const src = normalizeMediaUrl(img[2]);
+      blocks.push({ type: VIDEO_EXT.test(src) ? 'video' : 'image', alt: img[1], src });
       i++;
       continue;
     }
     if (/^https?:\/\/\S+$/i.test(line) && IMAGE_EXT.test(line)) {
       blocks.push({ type: 'image', alt: '', src: normalizeMediaUrl(line) });
+      i++;
+      continue;
+    }
+
+    // Nút tải file: link tới file đứng riêng một dòng
+    const file = line.match(/^\[([^\]]+)\]\(([^)\s]+)\)$/);
+    if (file && FILE_EXT.test(file[2]) && isSafeUrl(normalizeMediaUrl(file[2]))) {
+      blocks.push({ type: 'download', text: file[1], href: normalizeMediaUrl(file[2]) });
       i++;
       continue;
     }

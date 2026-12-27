@@ -70,6 +70,19 @@ function Block({ b }: { b: MdBlock }) {
           {b.alt && <figcaption>{b.alt}</figcaption>}
         </figure>
       );
+    case 'video':
+      return (
+        <figure>
+          <video src={`${b.src}#t=0.001`} controls playsInline preload="metadata" />
+          {b.alt && <figcaption>{b.alt}</figcaption>}
+        </figure>
+      );
+    case 'download':
+      return (
+        <p>
+          <a href={b.href} download className="md-download">{b.text}</a>
+        </p>
+      );
     case 'table':
       return (
         <div className="md-table-wrap">
